@@ -19,7 +19,7 @@ RTL = rtl/router/input_fifo.v rtl/control/ewma_filter.v rtl/control/congestion_e
       rtl/control/transition_controller.v rtl/control/mode_switch_direct.v rtl/top/noc_top.v \
       rtl/bench/performance_monitor.v rtl/bench/traffic_generator.v rtl/bench/packet_sink.v
 
-.PHONY: all lint sim-rtl synth zynq-soc synth-clean docs help clean
+.PHONY: all lint sim-rtl synth zynq-soc zynq-proj synth-clean docs help clean
 
 all: lint
 
@@ -52,6 +52,9 @@ synth: ## run Vivado OOC synthesis + P&R for baseline, nodrain, and xy_only
 zynq-soc: ## build Zynq PS7 + AXI4-Lite PL wrapper and bitstream (xc7z020clg400-1)
 	mkdir -p fpga/build/zynq_soc
 	$(VIVADO) -mode batch -log fpga/build/zynq_soc_vivado.log -nojournal -source fpga/zynq/build_zynq_bd.tcl
+
+zynq-proj: ## generate Vivado GUI project (.xpr) for Zynq-7000 SoC
+	$(VIVADO) -mode batch -nojournal -nolog -source fpga/zynq/create_zynq_proj.tcl
 
 synth-clean: ## remove Vivado build artifacts
 	rm -rf fpga/build .Xil vivado*.log vivado*.jou vivado*.str
