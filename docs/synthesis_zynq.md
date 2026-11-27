@@ -12,20 +12,18 @@ This document records both the Out-of-Context (OOC) characterization of `noc_top
 
 | Metric | `baseline` (`SWITCH_POLICY=0`) | `nodrain` (`SWITCH_POLICY=1`) | `xy_only` (`XY_ONLY=1`) |
 |---|---:|---:|---:|
-| **Slice LUTs** (of 53,200) | 7,922 (14.89%) | 7,656 (14.39%) | 7,386 (13.88%) |
-| **LUT as Logic** | 7,154 (13.45%) | 6,888 (12.95%) | 6,618 (12.44%) |
+| **Slice LUTs** (of 53,200) | 7,919 (14.89%) | 7,672 (14.42%) | 7,378 (13.87%) |
+| **LUT as Logic** | 7,151 (13.44%) | 6,904 (12.98%) | 6,610 (12.42%) |
 | **LUT as Distributed RAM** | 768 (4.41%) | 768 (4.41%) | 768 (4.41%) |
-| **Slice Registers (FFs)** (of 106,400) | 1,781 (1.67%) | 1,423 (1.34%) | 1,755 (1.65%) |
+| **Slice Registers (FFs)** (of 106,400) | 1,785 (1.68%) | 1,428 (1.34%) | 1,754 (1.65%) |
 | **Latches / BRAM / DSP** | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
-| **WNS (@ 100 MHz)** | -12.336 ns | -11.452 ns | -1.082 ns |
-| **TNS** | -5,216.916 ns | -4,794.861 ns | -142.781 ns |
-| **Failing Setup Endpoints** | 2,664 / 8,145 | 2,722 / 7,255 | 336 / 8,083 |
-| **WHS** | +0.028 ns (0 failing) | +0.027 ns (0 failing) | +0.028 ns (0 failing) |
-| **Post-Route $F_{\max}$** | **44.77 MHz** | **46.62 MHz** | **90.24 MHz** |
-| **Total On-Chip Power** | 0.164 W | 0.175 W | 0.160 W |
-| **Dynamic / Static Power** | 0.061 W / 0.103 W | 0.071 W / 0.104 W | 0.057 W / 0.103 W |
+| **WNS (@ 100 MHz)** | -4.386 ns | -2.714 ns | -0.950 ns |
+| **TNS** | -3,150.910 ns | -2,515.976 ns | -103.628 ns |
+| **Failing Setup Endpoints** | 2,296 / 8,149 | 2,391 / 7,260 | 222 / 8,082 |
+| **WHS** | +0.027 ns (0 failing) | +0.027 ns (0 failing) | +0.038 ns (0 failing) |
+| **Post-Route $F_{\max}$** | **69.51 MHz** | **78.65 MHz** | **91.32 MHz** |
 
-The OOC utilization and $F_{\max}$ on `xc7z020-1` closely track the Artix-7 `xc7a100t-1` results (~45–47 MHz for `baseline`/`nodrain` limited by the 15-stage `max16` comparator chain in `noc_top.v`, and ~90 MHz for `xy_only`).
+The OOC utilization and $F_{\max}$ on `xc7z020-1` closely track Artix-7 `xc7a100t-1` (~70–79 MHz for `baseline`/`nodrain` with the 4-stage `max16` tree in `noc_top.v`, and ~91 MHz for `xy_only`).
 
 ---
 
@@ -44,12 +42,12 @@ To deploy `noc_top` onto a physical Zynq-7000 board without exceeding package IO
 
 | Metric | Value | Notes |
 |---|---:|---|
-| **Slice LUTs** (of 53,200) | 6,271 (11.79%) | 5,759 Logic + 512 LUTRAM (unused telemetry pruned) |
+| **Slice LUTs** (of 53,200) | 6,335 (11.91%) | 5,823 Logic + 512 LUTRAM (unused telemetry pruned) |
 | **Slice Registers (FFs)** (of 106,400) | 2,151 (2.02%) | `noc_top`: 1,524; `u_harness`: 528; `u_hysteroc_axi`: 97 |
 | **Latches / BRAM / DSP** | 0 / 0 / 0 | |
 | **F7 Muxes** | 32 (0.12%) | |
-| **WNS (@ 40 MHz)** | **+1.156 ns** | **0 failing setup endpoints** (of 9,051) |
-| **WHS** | **+0.024 ns** | **0 failing hold endpoints** (of 9,051) |
+| **WNS (@ 40 MHz)** | **+6.901 ns** | **0 failing setup endpoints** (of 9,051) |
+| **WHS** | **+0.035 ns** | **0 failing hold endpoints** (of 9,051) |
 | **WPWS** | **+11.250 ns** | 0 pulse-width violations |
 | **DRC** | **0 Errors** | `write_bitstream` succeeded |
 | **Total On-Chip Power** | 0.131 W | 0.025 W dynamic / 0.106 W static (PL estimate) |

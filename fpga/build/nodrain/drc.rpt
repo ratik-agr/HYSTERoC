@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Wed Nov 25 02:42:19 2026
+| Date         : Fri Nov 27 18:01:22 2026
 | Host         : pop-os running 64-bit Pop!_OS 24.04 LTS
 | Command      : report_drc -file /home/ratik/Projects/HYSTERoC/fpga/build/nodrain/drc.rpt
 | Design       : noc_top
@@ -45,12 +45,12 @@ g_y[0].g_x[1].u_router/g_in[2].u_fifo/proto_err_any,
 g_y[0].g_x[1].u_router/g_in[3].u_fifo/ej_data[15:0],
 g_y[0].g_x[1].u_router/g_in[3].u_fifo/ej_type[1:0],
 g_y[0].g_x[1].u_router/g_in[4].u_fifo/inj_ready[0],
-g_y[0].g_x[2].u_router/g_in[0].u_trk/alloc_err_any,
 g_y[0].g_x[2].u_router/g_in[1].u_fifo/ej_data[6:0],
 g_y[0].g_x[2].u_router/g_in[1].u_fifo/ej_type[0],
 g_y[0].g_x[2].u_router/g_in[2].u_fifo/ej_data[2:0],
 g_y[0].g_x[2].u_router/g_in[2].u_fifo/ej_type[0],
-g_y[0].g_x[2].u_router/g_in[4].u_fifo/inj_ready[0]
+g_y[0].g_x[2].u_router/g_in[4].u_fifo/inj_ready[0],
+g_y[0].g_x[2].u_router/g_in[4].u_trk/ej_data[5:0]
  (the first 15 of 72 listed).
 Related violations: <none>
 

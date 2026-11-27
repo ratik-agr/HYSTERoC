@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Wed Nov 25 02:53:00 2026
+| Date         : Fri Nov 27 18:08:58 2026
 | Host         : pop-os running 64-bit Pop!_OS 24.04 LTS
 | Command      : report_utilization -hierarchical -file /home/ratik/Projects/HYSTERoC/fpga/build/zynq_soc/utilization_hier.rpt
 | Design       : hysteroc_zynq_top
@@ -22,80 +22,78 @@ Table of Contents
 +--------------------------------+-------------------------+------------+------------+---------+------+------+--------+--------+------------+
 |            Instance            |          Module         | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
 +--------------------------------+-------------------------+------------+------------+---------+------+------+--------+--------+------------+
-| hysteroc_zynq_top              |                   (top) |       6271 |       5759 |     512 |    0 | 2151 |      0 |      0 |          0 |
+| hysteroc_zynq_top              |                   (top) |       6335 |       5823 |     512 |    0 | 2151 |      0 |      0 |          0 |
 |   (hysteroc_zynq_top)          |                   (top) |          1 |          1 |       0 |    0 |    2 |      0 |      0 |          0 |
-|   u_hysteroc_axi               |       hysteroc_axi_lite |       6270 |       5758 |     512 |    0 | 2149 |      0 |      0 |          0 |
-|     (u_hysteroc_axi)           |       hysteroc_axi_lite |         77 |         77 |       0 |    0 |   97 |      0 |      0 |          0 |
-|     u_harness                  |     hysteroc_pl_harness |       6196 |       5684 |     512 |    0 | 2052 |      0 |      0 |          0 |
-|       (u_harness)              |     hysteroc_pl_harness |        160 |        160 |       0 |    0 |  528 |      0 |      0 |          0 |
-|       u_noc                    |                 noc_top |       6036 |       5524 |     512 |    0 | 1524 |      0 |      0 |          0 |
-|         (u_noc)                |                 noc_top |         19 |         19 |       0 |    0 |    0 |      0 |      0 |          0 |
-|         g_drain_switch.u_ctrl  |   transition_controller |         95 |         95 |       0 |    0 |  166 |      0 |      0 |          0 |
-|         g_y[0].g_x[0].u_router |              noc_router |        204 |        180 |      24 |    0 |   67 |      0 |      0 |          0 |
-|           g_in[2].u_fifo       |          input_fifo_255 |         60 |         52 |       8 |    0 |    7 |      0 |      0 |          0 |
-|         g_y[0].g_x[1].u_router |            noc_router_0 |        348 |        316 |      32 |    0 |   85 |      0 |      0 |          0 |
-|           u_ewma               |         ewma_filter_246 |         62 |         62 |       0 |    0 |   11 |      0 |      0 |          0 |
-|           u_alloc              |    switch_allocator_245 |         83 |         83 |       0 |    0 |   12 |      0 |      0 |          0 |
-|         g_y[0].g_x[2].u_router |            noc_router_1 |        360 |        328 |      32 |    0 |   85 |      0 |      0 |          0 |
-|           u_alloc              |    switch_allocator_229 |         71 |         71 |       0 |    0 |   12 |      0 |      0 |          0 |
-|           g_in[1].u_fifo       |          input_fifo_221 |         62 |         54 |       8 |    0 |    7 |      0 |      0 |          0 |
+|   u_hysteroc_axi               |       hysteroc_axi_lite |       6334 |       5822 |     512 |    0 | 2149 |      0 |      0 |          0 |
+|     (u_hysteroc_axi)           |       hysteroc_axi_lite |         79 |         79 |       0 |    0 |   97 |      0 |      0 |          0 |
+|     u_harness                  |     hysteroc_pl_harness |       6259 |       5747 |     512 |    0 | 2052 |      0 |      0 |          0 |
+|       (u_harness)              |     hysteroc_pl_harness |        161 |        161 |       0 |    0 |  528 |      0 |      0 |          0 |
+|       u_noc                    |                 noc_top |       6098 |       5586 |     512 |    0 | 1524 |      0 |      0 |          0 |
+|         (u_noc)                |                 noc_top |         42 |         42 |       0 |    0 |    0 |      0 |      0 |          0 |
+|         g_drain_switch.u_ctrl  |   transition_controller |        103 |        103 |       0 |    0 |  166 |      0 |      0 |          0 |
+|         g_y[0].g_x[0].u_router |              noc_router |        237 |        213 |      24 |    0 |   67 |      0 |      0 |          0 |
+|           g_in[2].u_fifo       |          input_fifo_255 |         55 |         47 |       8 |    0 |    7 |      0 |      0 |          0 |
+|         g_y[0].g_x[1].u_router |            noc_router_0 |        329 |        297 |      32 |    0 |   85 |      0 |      0 |          0 |
+|           u_alloc              |    switch_allocator_245 |         65 |         65 |       0 |    0 |   12 |      0 |      0 |          0 |
+|           g_in[1].u_fifo       |          input_fifo_237 |         71 |         63 |       8 |    0 |    7 |      0 |      0 |          0 |
+|         g_y[0].g_x[2].u_router |            noc_router_1 |        383 |        351 |      32 |    0 |   85 |      0 |      0 |          0 |
+|           u_alloc              |    switch_allocator_229 |         72 |         72 |       0 |    0 |   12 |      0 |      0 |          0 |
+|           g_in[1].u_fifo       |          input_fifo_221 |         65 |         57 |       8 |    0 |    7 |      0 |      0 |          0 |
 |           g_in[2].u_fifo       |          input_fifo_223 |         62 |         54 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[4].u_fifo       |          input_fifo_227 |         52 |         44 |       8 |    0 |    7 |      0 |      0 |          0 |
-|         g_y[0].g_x[3].u_router |            noc_router_2 |        206 |        182 |      24 |    0 |   67 |      0 |      0 |          0 |
-|         g_y[1].g_x[0].u_router |            noc_router_3 |        409 |        377 |      32 |    0 |   82 |      0 |      0 |          0 |
-|           u_alloc              |    switch_allocator_198 |         73 |         73 |       0 |    0 |    9 |      0 |      0 |          0 |
-|           g_in[0].u_fifo       |          input_fifo_188 |         66 |         58 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[1].u_fifo       |          input_fifo_190 |         74 |         66 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[4].u_fifo       |          input_fifo_196 |         56 |         48 |       8 |    0 |    7 |      0 |      0 |          0 |
-|         g_y[1].g_x[1].u_router |            noc_router_4 |        524 |        484 |      40 |    0 |  103 |      0 |      0 |          0 |
-|           u_ewma               |         ewma_filter_182 |         52 |         52 |       0 |    0 |   11 |      0 |      0 |          0 |
-|           g_in[0].u_fifo       |          input_fifo_171 |         76 |         68 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[3].u_fifo       |          input_fifo_177 |         50 |         42 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[4].u_fifo       |          input_fifo_179 |         51 |         43 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           u_alloc              |    switch_allocator_181 |        157 |        157 |       0 |    0 |   15 |      0 |      0 |          0 |
-|         g_y[1].g_x[2].u_router |            noc_router_5 |        605 |        565 |      40 |    0 |  103 |      0 |      0 |          0 |
-|           u_alloc              |    switch_allocator_164 |        139 |        139 |       0 |    0 |   15 |      0 |      0 |          0 |
-|           g_in[0].u_fifo       |          input_fifo_154 |         86 |         78 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[1].u_fifo       |          input_fifo_156 |         56 |         48 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[2].u_fifo       |          input_fifo_158 |         73 |         65 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[3].u_fifo       |          input_fifo_160 |         72 |         64 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[4].u_fifo       |          input_fifo_162 |         79 |         71 |       8 |    0 |    7 |      0 |      0 |          0 |
-|         g_y[1].g_x[3].u_router |            noc_router_6 |        347 |        315 |      32 |    0 |   85 |      0 |      0 |          0 |
-|           u_ewma               |         ewma_filter_149 |         50 |         50 |       0 |    0 |   11 |      0 |      0 |          0 |
-|           g_in[3].u_fifo       |          input_fifo_144 |         62 |         54 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           u_alloc              |    switch_allocator_148 |         65 |         65 |       0 |    0 |   12 |      0 |      0 |          0 |
-|         g_y[2].g_x[0].u_router |            noc_router_7 |        409 |        377 |      32 |    0 |   82 |      0 |      0 |          0 |
+|           g_in[3].u_fifo       |          input_fifo_225 |         50 |         42 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[4].u_fifo       |          input_fifo_227 |         56 |         48 |       8 |    0 |    7 |      0 |      0 |          0 |
+|         g_y[0].g_x[3].u_router |            noc_router_2 |        190 |        166 |      24 |    0 |   67 |      0 |      0 |          0 |
+|         g_y[1].g_x[0].u_router |            noc_router_3 |        428 |        396 |      32 |    0 |   82 |      0 |      0 |          0 |
+|           u_ewma               |         ewma_filter_199 |         50 |         50 |       0 |    0 |   11 |      0 |      0 |          0 |
+|           g_in[0].u_fifo       |          input_fifo_188 |         67 |         59 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[1].u_fifo       |          input_fifo_190 |         75 |         67 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[4].u_fifo       |          input_fifo_196 |         57 |         49 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           u_alloc              |    switch_allocator_198 |         74 |         74 |       0 |    0 |    9 |      0 |      0 |          0 |
+|         g_y[1].g_x[1].u_router |            noc_router_4 |        516 |        476 |      40 |    0 |  103 |      0 |      0 |          0 |
+|           u_alloc              |    switch_allocator_181 |        161 |        161 |       0 |    0 |   15 |      0 |      0 |          0 |
+|           g_in[0].u_fifo       |          input_fifo_171 |         75 |         67 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[3].u_fifo       |          input_fifo_177 |         59 |         51 |       8 |    0 |    7 |      0 |      0 |          0 |
+|         g_y[1].g_x[2].u_router |            noc_router_5 |        626 |        586 |      40 |    0 |  103 |      0 |      0 |          0 |
+|           u_alloc              |    switch_allocator_164 |        172 |        172 |       0 |    0 |   15 |      0 |      0 |          0 |
+|             g_out[2].u_arb     | round_robin_arbiter_168 |         53 |         53 |       0 |    0 |    3 |      0 |      0 |          0 |
+|           g_in[0].u_fifo       |          input_fifo_154 |         81 |         73 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[1].u_fifo       |          input_fifo_156 |         60 |         52 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[2].u_fifo       |          input_fifo_158 |         65 |         57 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[3].u_fifo       |          input_fifo_160 |         73 |         65 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[4].u_fifo       |          input_fifo_162 |         69 |         61 |       8 |    0 |    7 |      0 |      0 |          0 |
+|         g_y[1].g_x[3].u_router |            noc_router_6 |        331 |        299 |      32 |    0 |   85 |      0 |      0 |          0 |
+|           u_alloc              |    switch_allocator_148 |         68 |         68 |       0 |    0 |   12 |      0 |      0 |          0 |
+|           g_in[3].u_trk        |      packet_tracker_145 |         55 |         55 |       0 |    0 |    5 |      0 |      0 |          0 |
+|         g_y[2].g_x[0].u_router |            noc_router_7 |        420 |        388 |      32 |    0 |   82 |      0 |      0 |          0 |
 |           u_alloc              |    switch_allocator_132 |         67 |         67 |       0 |    0 |    9 |      0 |      0 |          0 |
-|           g_in[0].u_fifo       |          input_fifo_122 |         57 |         49 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[0].u_fifo       |          input_fifo_122 |         58 |         50 |       8 |    0 |    7 |      0 |      0 |          0 |
 |           g_in[1].u_fifo       |          input_fifo_124 |         62 |         54 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[2].u_fifo       |          input_fifo_126 |         82 |         74 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[4].u_fifo       |          input_fifo_130 |         62 |         54 |       8 |    0 |    7 |      0 |      0 |          0 |
-|         g_y[2].g_x[1].u_router |            noc_router_8 |        534 |        494 |      40 |    0 |  103 |      0 |      0 |          0 |
-|           u_ewma               |         ewma_filter_116 |         52 |         52 |       0 |    0 |   11 |      0 |      0 |          0 |
-|           g_in[0].u_fifo       |          input_fifo_105 |         76 |         68 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[3].u_fifo       |          input_fifo_111 |         57 |         49 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[4].u_fifo       |          input_fifo_113 |         50 |         42 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           u_alloc              |    switch_allocator_115 |        139 |        139 |       0 |    0 |   15 |      0 |      0 |          0 |
-|         g_y[2].g_x[2].u_router |            noc_router_9 |        607 |        567 |      40 |    0 |  103 |      0 |      0 |          0 |
-|           u_alloc              |     switch_allocator_98 |        156 |        156 |       0 |    0 |   15 |      0 |      0 |          0 |
-|             g_out[2].u_arb     | round_robin_arbiter_102 |         50 |         50 |       0 |    0 |    3 |      0 |      0 |          0 |
-|           g_in[0].u_fifo       |           input_fifo_88 |         69 |         61 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[1].u_fifo       |           input_fifo_90 |         55 |         47 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[2].u_fifo       |           input_fifo_92 |         68 |         60 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[3].u_fifo       |           input_fifo_94 |         72 |         64 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[4].u_fifo       |           input_fifo_96 |         76 |         68 |       8 |    0 |    7 |      0 |      0 |          0 |
-|         g_y[2].g_x[3].u_router |           noc_router_10 |        353 |        321 |      32 |    0 |   85 |      0 |      0 |          0 |
-|           u_ewma               |          ewma_filter_83 |         50 |         50 |       0 |    0 |   11 |      0 |      0 |          0 |
-|           g_in[1].u_fifo       |           input_fifo_74 |         66 |         58 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[3].u_fifo       |           input_fifo_78 |         93 |         85 |       8 |    0 |    7 |      0 |      0 |          0 |
-|         g_y[3].g_x[0].u_router |           noc_router_11 |        196 |        172 |      24 |    0 |   67 |      0 |      0 |          0 |
-|         g_y[3].g_x[1].u_router |           noc_router_12 |        354 |        322 |      32 |    0 |   85 |      0 |      0 |          0 |
-|           u_alloc              |     switch_allocator_51 |         53 |         53 |       0 |    0 |   12 |      0 |      0 |          0 |
+|           g_in[2].u_fifo       |          input_fifo_126 |         83 |         75 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[4].u_fifo       |          input_fifo_130 |         63 |         55 |       8 |    0 |    7 |      0 |      0 |          0 |
+|         g_y[2].g_x[1].u_router |            noc_router_8 |        522 |        482 |      40 |    0 |  103 |      0 |      0 |          0 |
+|           u_alloc              |    switch_allocator_115 |        133 |        133 |       0 |    0 |   15 |      0 |      0 |          0 |
+|           g_in[0].u_fifo       |          input_fifo_105 |         78 |         70 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[3].u_fifo       |          input_fifo_111 |         62 |         54 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[4].u_fifo       |          input_fifo_113 |         53 |         45 |       8 |    0 |    7 |      0 |      0 |          0 |
+|         g_y[2].g_x[2].u_router |            noc_router_9 |        583 |        543 |      40 |    0 |  103 |      0 |      0 |          0 |
+|           u_alloc              |     switch_allocator_98 |        160 |        160 |       0 |    0 |   15 |      0 |      0 |          0 |
+|           g_in[0].u_fifo       |           input_fifo_88 |         66 |         58 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[1].u_fifo       |           input_fifo_90 |         52 |         44 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[2].u_fifo       |           input_fifo_92 |         57 |         49 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[3].u_fifo       |           input_fifo_94 |         60 |         52 |       8 |    0 |    7 |      0 |      0 |          0 |
+|           g_in[4].u_fifo       |           input_fifo_96 |         84 |         76 |       8 |    0 |    7 |      0 |      0 |          0 |
+|         g_y[2].g_x[3].u_router |           noc_router_10 |        337 |        305 |      32 |    0 |   85 |      0 |      0 |          0 |
+|           u_alloc              |     switch_allocator_82 |         63 |         63 |       0 |    0 |   12 |      0 |      0 |          0 |
+|           g_in[1].u_fifo       |           input_fifo_74 |         62 |         54 |       8 |    0 |    7 |      0 |      0 |          0 |
+|         g_y[3].g_x[0].u_router |           noc_router_11 |        243 |        219 |      24 |    0 |   67 |      0 |      0 |          0 |
+|           u_ewma               |          ewma_filter_68 |         62 |         62 |       0 |    0 |   11 |      0 |      0 |          0 |
+|         g_y[3].g_x[1].u_router |           noc_router_12 |        344 |        312 |      32 |    0 |   85 |      0 |      0 |          0 |
+|           u_alloc              |     switch_allocator_51 |         82 |         82 |       0 |    0 |   12 |      0 |      0 |          0 |
 |           g_in[2].u_fifo       |           input_fifo_45 |         54 |         46 |       8 |    0 |    7 |      0 |      0 |          0 |
-|           g_in[3].u_fifo       |           input_fifo_47 |         78 |         70 |       8 |    0 |    7 |      0 |      0 |          0 |
-|         g_y[3].g_x[2].u_router |           noc_router_13 |        361 |        329 |      32 |    0 |   86 |      0 |      0 |          0 |
-|           u_alloc              |     switch_allocator_35 |        136 |        136 |       0 |    0 |   12 |      0 |      0 |          0 |
-|         g_y[3].g_x[3].u_router |           noc_router_14 |        194 |        170 |      24 |    0 |   67 |      0 |      0 |          0 |
+|           g_in[3].u_fifo       |           input_fifo_47 |         53 |         45 |       8 |    0 |    7 |      0 |      0 |          0 |
+|         g_y[3].g_x[2].u_router |           noc_router_13 |        352 |        320 |      32 |    0 |   86 |      0 |      0 |          0 |
+|           u_alloc              |     switch_allocator_35 |        148 |        148 |       0 |    0 |   12 |      0 |      0 |          0 |
+|         g_y[3].g_x[3].u_router |           noc_router_14 |        179 |        155 |      24 |    0 |   67 |      0 |      0 |          0 |
 +--------------------------------+-------------------------+------------+------------+---------+------+------+--------+--------+------------+
 * Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
 

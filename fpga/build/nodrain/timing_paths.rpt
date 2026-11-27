@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Wed Nov 25 02:42:16 2026
+| Date         : Fri Nov 27 18:01:19 2026
 | Host         : pop-os running 64-bit Pop!_OS 24.04 LTS
 | Command      : report_timing -sort_by group -max_paths 5 -path_type summary -file /home/ratik/Projects/HYSTERoC/fpga/build/nodrain/timing_paths.rpt
 | Design       : noc_top
@@ -14,19 +14,21 @@ Timing Report
 
 Startpoint                     Endpoint                       Slack(ns)     
 ----------------------------------------------------------------------------
-g_y[0].g_x[0].u_router/u_ewma/S_reg[4]/C
-                               u_hys/req_mode_reg/D           -11.452       
-g_y[1].g_x[1].u_router/g_in[0].u_fifo/rd_ptr_reg[1]/C
-                               g_y[0].g_x[1].u_router/g_in[1].u_fifo/mem_reg_0_3_12_17/RAMA_D1/I
-                                                              -4.363        
-g_y[1].g_x[1].u_router/g_in[0].u_fifo/rd_ptr_reg[1]/C
-                               g_y[1].g_x[1].u_router/g_in[4].u_trk/locked_port_r_reg[2]/CE
-                                                              -4.198        
-g_y[1].g_x[1].u_router/g_in[0].u_fifo/rd_ptr_reg[1]/C
-                               g_y[1].g_x[1].u_router/g_in[4].u_trk/locked_r_reg/CE
-                                                              -4.198        
-g_y[2].g_x[1].u_router/g_in[3].u_fifo/rd_ptr_reg[0]/C
-                               u_drain/quiet_reg[0]/D         -4.187        
+g_y[2].g_x[2].u_router/g_in[2].u_fifo/rd_ptr_reg[0]/C
+                               g_y[2].g_x[1].u_router/g_in[2].u_fifo/mem_reg_0_3_0_5/RAMC_D1/I
+                                                              -2.714        
+g_y[2].g_x[2].u_router/g_in[2].u_fifo/rd_ptr_reg[0]/C
+                               g_y[2].g_x[1].u_router/g_in[2].u_fifo/mem_reg_0_3_6_11/RAMB_D1/I
+                                                              -2.707        
+g_y[2].g_x[2].u_router/g_in[2].u_fifo/rd_ptr_reg[0]/C
+                               g_y[2].g_x[1].u_router/g_in[2].u_fifo/mem_reg_0_3_12_17/RAMA_D1/I
+                                                              -2.614        
+g_y[2].g_x[2].u_router/g_in[2].u_fifo/rd_ptr_reg[0]/C
+                               g_y[2].g_x[1].u_router/g_in[2].u_fifo/mem_reg_0_3_0_5/RAMC/I
+                                                              -2.609        
+g_y[2].g_x[2].u_router/g_in[2].u_fifo/rd_ptr_reg[0]/C
+                               g_y[2].g_x[3].u_router/g_in[3].u_fifo/mem_reg_0_3_0_5/RAMA/I
+                                                              -2.573        
 
 
 

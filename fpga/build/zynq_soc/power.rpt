@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date             : Wed Nov 25 02:53:03 2026
+| Date             : Fri Nov 27 18:09:00 2026
 | Host             : pop-os running 64-bit Pop!_OS 24.04 LTS
 | Command          : report_power -file /home/ratik/Projects/HYSTERoC/fpga/build/zynq_soc/power.rpt
 | Design           : hysteroc_zynq_top
@@ -53,14 +53,14 @@ Table of Contents
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
 | Clocks                   |     0.006 |        3 |       --- |             --- |
-| Slice Logic              |     0.009 |    10760 |       --- |             --- |
-|   LUT as Logic           |     0.008 |     5759 |     53200 |           10.83 |
+| Slice Logic              |     0.009 |    10797 |       --- |             --- |
+|   LUT as Logic           |     0.008 |     5823 |     53200 |           10.95 |
 |   LUT as Distributed RAM |    <0.001 |      512 |     17400 |            2.94 |
-|   CARRY4                 |    <0.001 |      141 |     13300 |            1.06 |
+|   CARRY4                 |    <0.001 |      130 |     13300 |            0.98 |
 |   Register               |    <0.001 |     2151 |    106400 |            2.02 |
-|   F7/F8 Muxes            |    <0.001 |       32 |     53200 |            0.06 |
-|   Others                 |     0.000 |      400 |       --- |             --- |
-| Signals                  |     0.009 |     8453 |       --- |             --- |
+|   F7/F8 Muxes            |    <0.001 |       31 |     53200 |            0.06 |
+|   Others                 |     0.000 |      399 |       --- |             --- |
+| Signals                  |     0.009 |     8592 |       --- |             --- |
 | I/O                      |    <0.001 |        4 |       125 |            3.20 |
 | PS7                      |     0.000 |        1 |       --- |             --- |
 | Static Power             |     0.106 |          |           |                 |

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date             : Wed Nov 25 02:46:16 2026
+| Date             : Fri Nov 27 18:05:47 2026
 | Host             : pop-os running 64-bit Pop!_OS 24.04 LTS
 | Command          : report_power -file /home/ratik/Projects/HYSTERoC/fpga/build/xy_only/power.rpt
 | Design           : noc_top
@@ -53,13 +53,13 @@ Table of Contents
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
 | Clocks                   |     0.013 |        3 |       --- |             --- |
-| Slice Logic              |     0.019 |    11073 |       --- |             --- |
-|   LUT as Logic           |     0.017 |     6618 |     53200 |           12.44 |
+| Slice Logic              |     0.019 |    11013 |       --- |             --- |
+|   LUT as Logic           |     0.017 |     6610 |     53200 |           12.42 |
 |   LUT as Distributed RAM |     0.001 |      768 |     17400 |            4.41 |
-|   CARRY4                 |    <0.001 |      179 |     13300 |            1.35 |
-|   Register               |    <0.001 |     1755 |    106400 |            1.65 |
-|   Others                 |     0.000 |      283 |       --- |             --- |
-| Signals                  |     0.024 |     8692 |       --- |             --- |
+|   CARRY4                 |    <0.001 |      162 |     13300 |            1.22 |
+|   Register               |    <0.001 |     1754 |    106400 |            1.65 |
+|   Others                 |     0.000 |      270 |       --- |             --- |
+| Signals                  |     0.024 |     8759 |       --- |             --- |
 | Static Power             |     0.103 |          |           |                 |
 | Total                    |     0.160 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
@@ -71,7 +71,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.065 |       0.057 |      0.008 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.064 |       0.057 |      0.008 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -149,8 +149,8 @@ Table of Contents
 +--------------------------+-----------+
 | noc_top                  |     0.057 |
 |   g_drain_switch.u_ctrl  |     0.003 |
-|   g_y[0].g_x[0].u_router |     0.002 |
-|   g_y[0].g_x[1].u_router |     0.004 |
+|   g_y[0].g_x[0].u_router |     0.003 |
+|   g_y[0].g_x[1].u_router |     0.003 |
 |   g_y[0].g_x[2].u_router |     0.003 |
 |   g_y[0].g_x[3].u_router |     0.002 |
 |   g_y[1].g_x[0].u_router |     0.004 |
@@ -159,11 +159,10 @@ Table of Contents
 |   g_y[1].g_x[3].u_router |     0.003 |
 |   g_y[2].g_x[0].u_router |     0.004 |
 |   g_y[2].g_x[1].u_router |     0.005 |
-|     u_alloc              |     0.001 |
-|   g_y[2].g_x[2].u_router |     0.004 |
+|   g_y[2].g_x[2].u_router |     0.005 |
 |   g_y[2].g_x[3].u_router |     0.003 |
 |   g_y[3].g_x[0].u_router |     0.002 |
-|   g_y[3].g_x[1].u_router |     0.004 |
+|   g_y[3].g_x[1].u_router |     0.003 |
 |   g_y[3].g_x[2].u_router |     0.003 |
 |   g_y[3].g_x[3].u_router |     0.002 |
 +--------------------------+-----------+

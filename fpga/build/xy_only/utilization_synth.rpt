@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Wed Nov 25 02:44:44 2026
+| Date         : Fri Nov 27 18:04:18 2026
 | Host         : pop-os running 64-bit Pop!_OS 24.04 LTS
 | Command      : report_utilization -file /home/ratik/Projects/HYSTERoC/fpga/build/xy_only/utilization_synth.rpt
 | Design       : noc_top
@@ -31,8 +31,8 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*                | 7038 |     0 |          0 |     53200 | 13.23 |
-|   LUT as Logic             | 6270 |     0 |          0 |     53200 | 11.79 |
+| Slice LUTs*                | 7034 |     0 |          0 |     53200 | 13.22 |
+|   LUT as Logic             | 6266 |     0 |          0 |     53200 | 11.78 |
 |   LUT as Memory            |  768 |     0 |          0 |     17400 |  4.41 |
 |     LUT as Distributed RAM |  768 |     0 |            |           |       |
 |     LUT as Shift Register  |    0 |     0 |            |           |       |
@@ -153,15 +153,15 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| LUT6     | 2832 |                 LUT |
-| LUT5     | 2100 |                 LUT |
+| LUT6     | 2829 |                 LUT |
+| LUT5     | 2126 |                 LUT |
 | FDRE     | 1742 |        Flop & Latch |
 | RAMD32   | 1152 |  Distributed Memory |
-| LUT4     | 1003 |                 LUT |
-| LUT3     |  816 |                 LUT |
-| LUT2     |  544 |                 LUT |
+| LUT4     |  879 |                 LUT |
+| LUT3     |  869 |                 LUT |
+| LUT2     |  562 |                 LUT |
 | RAMS32   |  384 |  Distributed Memory |
-| CARRY4   |  179 |          CarryLogic |
+| CARRY4   |  162 |          CarryLogic |
 | LUT1     |   39 |                 LUT |
 | FDSE     |    1 |        Flop & Latch |
 +----------+------+---------------------+

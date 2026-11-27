@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Wed Nov 25 02:46:17 2026
+| Date         : Fri Nov 27 18:05:49 2026
 | Host         : pop-os running 64-bit Pop!_OS 24.04 LTS
 | Command      : report_drc -file /home/ratik/Projects/HYSTERoC/fpga/build/xy_only/drc.rpt
 | Design       : noc_top
@@ -43,13 +43,13 @@ g_drain_switch.u_ctrl/transition_busy,
 g_y[0].g_x[0].u_router/g_in[4].u_fifo/inj_ready[0],
 g_y[0].g_x[0].u_router/u_alloc/g_out[4].u_arb/ej_data[15:0],
 g_y[0].g_x[0].u_router/u_alloc/g_out[4].u_arb/ej_type[1:0],
+g_y[0].g_x[0].u_router/u_ewma/global_congestion[7:0],
 g_y[0].g_x[1].u_router/g_in[3].u_fifo/proto_err_any,
 g_y[0].g_x[1].u_router/g_in[4].u_fifo/inj_ready[0],
 g_y[0].g_x[1].u_router/u_alloc/g_out[4].u_arb/ej_data[15:0],
 g_y[0].g_x[1].u_router/u_alloc/g_out[4].u_arb/ej_type[1:0],
 g_y[0].g_x[2].u_router/g_in[4].u_fifo/inj_ready[0],
-g_y[0].g_x[2].u_router/u_alloc/g_out[4].u_arb/ej_data[15:0],
-g_y[0].g_x[2].u_router/u_alloc/g_out[4].u_arb/ej_type[1:0]
+g_y[0].g_x[2].u_router/u_alloc/g_out[4].u_arb/ej_data[15:0]
  (the first 15 of 64 listed).
 Related violations: <none>
 

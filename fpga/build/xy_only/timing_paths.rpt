@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Wed Nov 25 02:46:14 2026
+| Date         : Fri Nov 27 18:05:46 2026
 | Host         : pop-os running 64-bit Pop!_OS 24.04 LTS
 | Command      : report_timing -sort_by group -max_paths 5 -path_type summary -file /home/ratik/Projects/HYSTERoC/fpga/build/xy_only/timing_paths.rpt
 | Design       : noc_top
@@ -14,21 +14,21 @@ Timing Report
 
 Startpoint                     Endpoint                       Slack(ns)     
 ----------------------------------------------------------------------------
-g_y[3].g_x[1].u_router/g_in[3].u_fifo/rd_ptr_reg[0]/C
-                               g_drain_switch.u_ctrl/transitions_reg[20]/CE
-                                                              -1.082        
-g_y[3].g_x[1].u_router/g_in[3].u_fifo/rd_ptr_reg[0]/C
-                               g_drain_switch.u_ctrl/transitions_reg[21]/CE
-                                                              -1.082        
-g_y[3].g_x[1].u_router/g_in[3].u_fifo/rd_ptr_reg[0]/C
-                               g_drain_switch.u_ctrl/transitions_reg[22]/CE
-                                                              -1.082        
-g_y[3].g_x[1].u_router/g_in[3].u_fifo/rd_ptr_reg[0]/C
-                               g_drain_switch.u_ctrl/transitions_reg[23]/CE
-                                                              -1.082        
-g_y[3].g_x[1].u_router/g_in[3].u_fifo/rd_ptr_reg[0]/C
-                               g_drain_switch.u_ctrl/t_drained_reg[28]/CE
-                                                              -1.065        
+g_y[1].g_x[2].u_router/g_in[1].u_fifo/rd_ptr_reg[0]/C
+                               g_drain_switch.u_ctrl/t_switch_reg[14]/CE
+                                                              -0.950        
+g_y[1].g_x[2].u_router/g_in[1].u_fifo/rd_ptr_reg[0]/C
+                               g_drain_switch.u_ctrl/t_switch_reg[17]/CE
+                                                              -0.950        
+g_y[1].g_x[2].u_router/g_in[1].u_fifo/rd_ptr_reg[0]/C
+                               g_drain_switch.u_ctrl/t_switch_reg[19]/CE
+                                                              -0.950        
+g_y[1].g_x[2].u_router/g_in[1].u_fifo/rd_ptr_reg[0]/C
+                               g_drain_switch.u_ctrl/t_switch_reg[21]/CE
+                                                              -0.950        
+g_y[1].g_x[2].u_router/g_in[1].u_fifo/rd_ptr_reg[0]/C
+                               g_drain_switch.u_ctrl/transitions_reg[4]/CE
+                                                              -0.868        
 
 
 

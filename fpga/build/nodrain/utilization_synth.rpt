@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Wed Nov 25 02:41:18 2026
+| Date         : Fri Nov 27 17:59:37 2026
 | Host         : pop-os running 64-bit Pop!_OS 24.04 LTS
 | Command      : report_utilization -file /home/ratik/Projects/HYSTERoC/fpga/build/nodrain/utilization_synth.rpt
 | Design       : noc_top
@@ -31,13 +31,13 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*                | 7164 |     0 |          0 |     53200 | 13.47 |
-|   LUT as Logic             | 6396 |     0 |          0 |     53200 | 12.02 |
+| Slice LUTs*                | 7173 |     0 |          0 |     53200 | 13.48 |
+|   LUT as Logic             | 6405 |     0 |          0 |     53200 | 12.04 |
 |   LUT as Memory            |  768 |     0 |          0 |     17400 |  4.41 |
 |     LUT as Distributed RAM |  768 |     0 |            |           |       |
 |     LUT as Shift Register  |    0 |     0 |            |           |       |
-| Slice Registers            | 1423 |     0 |          0 |    106400 |  1.34 |
-|   Register as Flip Flop    | 1423 |     0 |          0 |    106400 |  1.34 |
+| Slice Registers            | 1425 |     0 |          0 |    106400 |  1.34 |
+|   Register as Flip Flop    | 1425 |     0 |          0 |    106400 |  1.34 |
 |   Register as Latch        |    0 |     0 |          0 |    106400 |  0.00 |
 | F7 Muxes                   |    0 |     0 |          0 |     26600 |  0.00 |
 | F8 Muxes                   |    0 |     0 |          0 |     13300 |  0.00 |
@@ -64,7 +64,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
 | 0     |          Yes |         Set |            - |
-| 1423  |          Yes |       Reset |            - |
+| 1425  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -153,16 +153,16 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| LUT6     | 2984 |                 LUT |
-| LUT5     | 2068 |                 LUT |
-| FDRE     | 1423 |        Flop & Latch |
+| LUT6     | 2971 |                 LUT |
+| LUT5     | 2116 |                 LUT |
+| FDRE     | 1425 |        Flop & Latch |
 | RAMD32   | 1152 |  Distributed Memory |
-| LUT4     | 1065 |                 LUT |
-| LUT3     |  738 |                 LUT |
-| LUT2     |  577 |                 LUT |
+| LUT4     |  939 |                 LUT |
+| LUT3     |  781 |                 LUT |
+| LUT2     |  598 |                 LUT |
 | RAMS32   |  384 |  Distributed Memory |
-| CARRY4   |  109 |          CarryLogic |
-| LUT1     |   17 |                 LUT |
+| CARRY4   |   98 |          CarryLogic |
+| LUT1     |   19 |                 LUT |
 +----------+------+---------------------+
 
 
