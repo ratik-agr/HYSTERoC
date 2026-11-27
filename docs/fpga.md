@@ -30,7 +30,7 @@ This document describes how to integrate the design into an FPGA target.
 
 The design registers neighbour FIFO occupancies (`occ_q`) in each router. This isolates the neighbour comparison fan-in from input arrival paths.
 
-The global maximum calculation (`global_congestion`) connects 16 values through a combinational comparator tree to the hysteresis controller. This logic meets timing at typical FPGA NoC clock frequencies.
+The global maximum calculation (`global_congestion`) connects 16 values through a 4-stage balanced combinational comparator tree (`max16` in `noc_top.v`) to the hysteresis controller. See [synthesis_zynq.md](synthesis_zynq.md) for post-route Zynq-7000 timing and SoC bitstream results.
 
 The transition FSM uses registered state transitions. If high clock frequencies require extra pipelining on global signals, register the outputs of `max16` after updating the cycle-exact model in `tb/env/hy_model.svh`.
 

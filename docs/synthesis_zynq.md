@@ -25,13 +25,19 @@ This document records both the Out-of-Context (OOC) characterization of `noc_top
 
 The OOC utilization and $F_{\max}$ on `xc7z020-1` closely track Artix-7 `xc7a100t-1` (~70–79 MHz for `baseline`/`nodrain` with the 4-stage `max16` tree in `noc_top.v`, and ~91 MHz for `xy_only`).
 
+### 1.1 `max16` 4-Stage Comparator Tree Impact (Before vs. After)
+Rewriting `max16` in `rtl/top/noc_top.v` from a 15-stage sequential loop to a cycle-exact 4-stage balanced binary tree (`8 → 4 → 2 → 1`) improved Zynq OOC timing as follows:
+* **`baseline`**: `44.77 MHz` (`WNS = -12.336 ns`) → **`69.51 MHz`** (`WNS = -4.386 ns`, **+55.3%**)
+* **`nodrain`**: `46.62 MHz` (`WNS = -11.452 ns`) → **`78.65 MHz`** (`WNS = -2.714 ns`, **+68.7%**)
+* **`xy_only`**: `90.24 MHz` (`WNS = -1.082 ns`) → **`91.32 MHz`** (`WNS = -0.950 ns`)
+
 ---
 
 ## 2. Phase 2 — Zynq PS7 SoC Wrapper & Bitstream (`hysteroc_zynq_top`)
 
 ### 2.1 Architecture
 To deploy `noc_top` onto a physical Zynq-7000 board without exceeding package IOB limits, [`fpga/zynq/hysteroc_zynq_top.v`](../fpga/zynq/hysteroc_zynq_top.v) wraps the NoC in three layers:
-1. **`PS7` Hard Macro**: Supplies `FCLKCLK[0]` (constrained at **40 MHz / 25.000 ns** for clean positive timing closure without modifying `noc_top` RTL), `FCLKRESETN[0]`, and `MAXIGP0` (32-bit AXI3 master).
+1. **`PS7` Hard Macro**: Supplies `FCLKCLK[0]` (constrained at **40 MHz / 25.000 ns** for clean positive timing closure), `FCLKRESETN[0]`, and `MAXIGP0` (32-bit AXI3 master).
 2. **`hysteroc_axi_lite`** ([`fpga/zynq/hysteroc_axi_lite.v`](../fpga/zynq/hysteroc_axi_lite.v)): AXI3/AXI4-Lite slave register interface mapped to `MAXIGP0`:
    * `0x00` (`RW`) `CTRL`: `[0]` `enable`, `[1]` `soft_rst_n` (default `1`), `[5:2]` `rate` (default `4`), `[6]` `hotspot`
    * `0x04` (`RO`) `STATUS`: `global_congestion`, `global_raw`, `ctrl_state`, `active_mode`, `req_mode`, `transition_busy`, `network_drained`, `drain_timeout`, `proto_err_any`, `alloc_err_any`

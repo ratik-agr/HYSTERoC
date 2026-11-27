@@ -4,6 +4,15 @@ This document records the version history of the HYSTERoC project. Entries appea
 
 ---
 
+## v6.2 (Zynq-7000) — Vivado OOC Synthesis, PS7 SoC Bitstream & 4-Stage `max16` Tree
+
+- **RTL timing optimization (`noc_top.v`)**: Replaced the 15-stage sequential `max16` comparator loop with a cycle-exact 4-stage balanced binary reduction tree (`8 → 4 → 2 → 1`), raising Zynq-7000 OOC $F_{\max}$ from `44.77 MHz` to `69.51 MHz` (`baseline`) and from `46.62 MHz` to `78.65 MHz` (`nodrain`).
+- **Vivado OOC & GUI flow**: Added `fpga/synth_ooc.tcl`, `fpga/noc_top_ooc.xdc`, `fpga/zynq/create_zynq_proj.tcl`, `fpga/vivado_zynq/hysteroc_zynq.xpr`, and `Makefile` targets (`synth`, `zynq-soc`, `zynq-proj`).
+- **Zynq-7000 PS7 SoC wrapper & bitstream (`xc7z020clg400-1`)**: Added `fpga/zynq/{hysteroc_zynq_top,hysteroc_axi_lite,hysteroc_pl_harness}.v`, `fpga/zynq/zynq_pynq_z2.xdc`, and `fpga/zynq/build_zynq_bd.tcl`, closing timing at `40 MHz` (`WNS = +6.901 ns`, `0` DRC errors, `hysteroc_zynq.bit`).
+- **Documentation**: Added `docs/synthesis_zynq.md` and updated `fpga/README.md` and `docs/fpga.md`.
+
+---
+
 ## v6.1 — Repository Restructure and Documentation Upgrade
 
 - **Layout reorganization**: Separated the codebase into modular directories:
