@@ -231,17 +231,22 @@ module noc_top #(
     endgenerate
 
     // ------------------------------------------------------------------
-    // global aggregation: max of 16 values (spec 6.5)
+    // global aggregation: max of 16 values (spec 6.5, 4-stage tree)
     // ------------------------------------------------------------------
     function [7:0] max16;
         input [127:0] v;
         integer k;
-        reg [7:0] m;
+        reg [63:0] s1;
+        reg [31:0] s2;
+        reg [15:0] s3;
         begin
-            m = 8'd0;
-            for (k = 0; k < 16; k = k + 1)
-                if (v[8*k +: 8] > m) m = v[8*k +: 8];
-            max16 = m;
+            for (k = 0; k < 8; k = k + 1)
+                s1[8*k +: 8] = (v[16*k +: 8] > v[16*k+8 +: 8]) ? v[16*k +: 8] : v[16*k+8 +: 8];
+            for (k = 0; k < 4; k = k + 1)
+                s2[8*k +: 8] = (s1[16*k +: 8] > s1[16*k+8 +: 8]) ? s1[16*k +: 8] : s1[16*k+8 +: 8];
+            for (k = 0; k < 2; k = k + 1)
+                s3[8*k +: 8] = (s2[16*k +: 8] > s2[16*k+8 +: 8]) ? s2[16*k +: 8] : s2[16*k+8 +: 8];
+            max16 = (s3[7:0] > s3[15:8]) ? s3[7:0] : s3[15:8];
         end
     endfunction
 
