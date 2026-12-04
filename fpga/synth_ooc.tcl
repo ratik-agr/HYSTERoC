@@ -3,7 +3,7 @@
 #
 # Usage:
 #   vivado -mode batch -nojournal -nolog -source fpga/synth_ooc.tcl \
-#     -tclargs -variant baseline -part xc7a100tcsg324-1 \
+#     -tclargs -variant baseline -part xc7z020clg400-1 \
 #              -xy_only 0 -switch_policy 0 -enable_stats 1
 # =============================================================================
 
@@ -11,7 +11,7 @@ set script_dir [file dirname [file normalize [info script]]]
 set repo_root  [file normalize [file join $script_dir ".."]]
 
 # Defaults
-set part          "xc7a100tcsg324-1"
+set part          "xc7z020clg400-1"
 set variant       "baseline"
 set xy_only       0
 set switch_policy 0
