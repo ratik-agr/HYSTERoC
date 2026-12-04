@@ -1,6 +1,6 @@
 # Zynq-7000 FPGA Synthesis, SoC Wrapper & Bitstream Report
 
-This document records both the Out-of-Context (OOC) characterization of `noc_top` and the full Zynq-7000 SoC implementation (PS7 + AXI4-Lite/AXI3 slave + synthesizable PL traffic harness + bitstream) on `xc7z020clg400-1` (PYNQ-Z2 / Arty Z7-20) using Vivado 2026.1.
+This document records both the Out-of-Context (OOC) characterization of `noc_top` and the full Zynq-7000 SoC implementation (PS7 + AXI4-Lite/AXI3 slave + synthesizable PL traffic harness + bitstream) on `xc7z020clg400-1` (PYNQ-Z2) using Vivado 2026.1.
 
 ---
 
@@ -23,7 +23,7 @@ This document records both the Out-of-Context (OOC) characterization of `noc_top
 | **WHS** | +0.027 ns (0 failing) | +0.027 ns (0 failing) | +0.038 ns (0 failing) |
 | **Post-Route $F_{\max}$** | **69.51 MHz** | **78.65 MHz** | **91.32 MHz** |
 
-The OOC utilization and $F_{\max}$ on `xc7z020-1` closely track Artix-7 `xc7a100t-1` (~70–79 MHz for `baseline`/`nodrain` with the 4-stage `max16` tree in `noc_top.v`, and ~91 MHz for `xy_only`).
+The OOC $F_{\max}$ on `xc7z020-1` reaches ~70–79 MHz for `baseline`/`nodrain` with the 4-stage `max16` tree in `noc_top.v`, and ~91 MHz for `xy_only`.
 
 ### 1.1 `max16` 4-Stage Comparator Tree Impact (Before vs. After)
 Rewriting `max16` in `rtl/top/noc_top.v` from a 15-stage sequential loop to a cycle-exact 4-stage balanced binary tree (`8 → 4 → 2 → 1`) improved Zynq OOC timing as follows:
