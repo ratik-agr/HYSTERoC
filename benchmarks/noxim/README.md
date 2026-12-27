@@ -17,7 +17,7 @@ This directory contains the reproducible **v6-matched** Noxim benchmark suite an
 
 - `noxim_v6.patch` — Unified patch for `davidepatti/noxim` (`src/Router.cpp`, `src/Main.cpp`, `bin/power.yaml`) adding `HYSTEROC_V6`, `HYSTEROC_BASE`, `HYSTEROC_EWMA1T`, `HYSTEROC_RAW1T`, and mode-switch instrumentation for `DYAD`.
 - `traffic/` — Noxim traffic tables matched to HYSTERoC RTL patterns (`transpose_nodiag.txt` = `pat=2` without diagonal self-traffic, `complement.txt` = `pat=3`).
-- `verilator/` — Verilator wrapper (`hy_wrap.v`, `sim_main.cpp`) driving `rtl/` (`noc_top`, `traffic_generator`, `packet_sink`, `performance_monitor`).
+- `rtl_harness/` — Verilator wrapper (`hy_wrap.v`, `sim_main.cpp`) driving `rtl/` (`noc_top`, `traffic_generator`, `packet_sink`, `performance_monitor`).
 - `scripts/` — Sweep runners and plot/table generators (`run_noxim_only.py`, `run_bench.py`, `analyze_noxim_only.py`, `analyze.py`, `make_plots.py`).
 - `results/` — Raw CSVs and aggregated JSON summaries (`840` same-sim Noxim runs + `560` cross-sim runs).
 - `plots/` — Generated PNG figures embedded in [docs/noxim_benchmark.md](../../docs/noxim_benchmark.md).
@@ -45,7 +45,7 @@ python3 benchmarks/noxim/scripts/analyze_noxim_only.py
 
 ### 3. Run the cross-simulator Verilator vs. Noxim sweep (560 runs)
 
-Compile the 5 Verilator models from repo root (using `benchmarks/noxim/verilator/hy_wrap.v` and `sim_main.cpp`), then run:
+Compile the 5 Verilator models from repo root (using `benchmarks/noxim/rtl_harness/hy_wrap.v` and `sim_main.cpp`), then run:
 
 ```bash
 VERILATOR_DIR=benchmarks/noxim/build NOXIM_DIR=benchmarks/noxim/noxim \
