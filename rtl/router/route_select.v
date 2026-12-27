@@ -66,50 +66,58 @@ module route_select #(
     wire w_el = oe_el[`HY_PORT_W];
     wire l_el = oe_el[`HY_PORT_L];
 
-    // Running minimum in tie-break order E, S, W, N. A later port replaces the
-    // current best only if its occupancy is STRICTLY lower, so an earlier port
-    // wins every tie.
-    reg [4:0] adapt_sel;
-    reg [2:0] best_occ;
-    reg       found;
+    // Pre-compute pairwise occupancy comparisons from registered occ_q so
+    // adaptive selection does not wait on a 4-stage serial comparator chain
+    // after header decoding.
+    wire lt_se = (occ_s < occ_e);
+    wire lt_we = (occ_w < occ_e);
+    wire lt_ne = (occ_n < occ_e);
+    wire lt_ws = (occ_w < occ_s);
+    wire lt_ns = (occ_n < occ_s);
+    wire lt_nw = (occ_n < occ_w);
 
-    always @(*) begin
-        adapt_sel = 5'b00000;
-        best_occ  = 3'd0;
-        found     = 1'b0;
-        if (e_el) begin
-            adapt_sel = `HY_PM_E; best_occ = occ_e; found = 1'b1;
-        end
-        if (s_el && (!found || occ_s < best_occ)) begin
-            adapt_sel = `HY_PM_S; best_occ = occ_s; found = 1'b1;
-        end
-        if (w_el && (!found || occ_w < best_occ)) begin
-            adapt_sel = `HY_PM_W; best_occ = occ_w; found = 1'b1;
-        end
-        if (n_el && (!found || occ_n < best_occ)) begin
-            adapt_sel = `HY_PM_N; best_occ = occ_n; found = 1'b1;
-        end
-    end
+    // Pairwise tie-broken winner in order E, S, W, N
+    wire a_e_win = e_el & (~s_el | ~lt_se) & (~w_el | ~lt_we) & (~n_el | ~lt_ne);
+    wire a_s_win = s_el & (~e_el |  lt_se) & (~w_el | ~lt_ws) & (~n_el | ~lt_ns);
+    wire a_w_win = w_el & (~e_el |  lt_we) & (~s_el |  lt_ws) & (~n_el | ~lt_nw);
+    wire a_n_win = n_el & (~e_el |  lt_ne) & (~s_el |  lt_ns) & (~w_el |  lt_nw);
+
+    wire [4:0] adapt_sel = {1'b0, a_w_win, a_e_win, a_s_win, a_n_win};
 
     // v6 relative bias towards the deterministic port (xy_port input = det port, an Odd-Even candidate
     // when DET_OE >= 1). Deviate only to a candidate that is at least ADAPT_MARGIN flits emptier.
     wire [4:0] det_el   = xy_sel & oe_el;
     wire       det_card = |det_el[3:0];
-    wire [2:0] det_occ  = ({3{det_el[`HY_PORT_N]}} & occ_n) | ({3{det_el[`HY_PORT_S]}} & occ_s) |
-                          ({3{det_el[`HY_PORT_E]}} & occ_e) | ({3{det_el[`HY_PORT_W]}} & occ_w);
-    wire [3:0] occ_lim  = {1'b0, det_occ};                 // candidate qualifies if occ + m <= det_occ
-    wire       q_e = e_el && ({1'b0, occ_e} + ADAPT_MARGIN <= occ_lim) && !det_el[`HY_PORT_E];
-    wire       q_s = s_el && ({1'b0, occ_s} + ADAPT_MARGIN <= occ_lim) && !det_el[`HY_PORT_S];
-    wire       q_w = w_el && ({1'b0, occ_w} + ADAPT_MARGIN <= occ_lim) && !det_el[`HY_PORT_W];
-    wire       q_n = n_el && ({1'b0, occ_n} + ADAPT_MARGIN <= occ_lim) && !det_el[`HY_PORT_N];
-    reg [4:0] dev_sel; reg [2:0] dev_occ; reg dev_found;
-    always @(*) begin
-        dev_sel = 5'b00000; dev_occ = 3'd0; dev_found = 1'b0;
-        if (q_e) begin dev_sel = `HY_PM_E; dev_occ = occ_e; dev_found = 1'b1; end
-        if (q_s && (!dev_found || occ_s < dev_occ)) begin dev_sel = `HY_PM_S; dev_occ = occ_s; dev_found = 1'b1; end
-        if (q_w && (!dev_found || occ_w < dev_occ)) begin dev_sel = `HY_PM_W; dev_occ = occ_w; dev_found = 1'b1; end
-        if (q_n && (!dev_found || occ_n < dev_occ)) begin dev_sel = `HY_PM_N; dev_occ = occ_n; dev_found = 1'b1; end
-    end
+
+    // Margin comparisons depend only on registered occ_q
+    wire m_es = ({1'b0, occ_e} + ADAPT_MARGIN <= {1'b0, occ_s});
+    wire m_ew = ({1'b0, occ_e} + ADAPT_MARGIN <= {1'b0, occ_w});
+    wire m_en = ({1'b0, occ_e} + ADAPT_MARGIN <= {1'b0, occ_n});
+
+    wire m_se = ({1'b0, occ_s} + ADAPT_MARGIN <= {1'b0, occ_e});
+    wire m_sw = ({1'b0, occ_s} + ADAPT_MARGIN <= {1'b0, occ_w});
+    wire m_sn = ({1'b0, occ_s} + ADAPT_MARGIN <= {1'b0, occ_n});
+
+    wire m_we = ({1'b0, occ_w} + ADAPT_MARGIN <= {1'b0, occ_e});
+    wire m_ws = ({1'b0, occ_w} + ADAPT_MARGIN <= {1'b0, occ_s});
+    wire m_wn = ({1'b0, occ_w} + ADAPT_MARGIN <= {1'b0, occ_n});
+
+    wire m_ne = ({1'b0, occ_n} + ADAPT_MARGIN <= {1'b0, occ_e});
+    wire m_ns = ({1'b0, occ_n} + ADAPT_MARGIN <= {1'b0, occ_s});
+    wire m_nw = ({1'b0, occ_n} + ADAPT_MARGIN <= {1'b0, occ_w});
+
+    wire q_e = e_el & ((det_el[`HY_PORT_S] & m_es) | (det_el[`HY_PORT_W] & m_ew) | (det_el[`HY_PORT_N] & m_en));
+    wire q_s = s_el & ((det_el[`HY_PORT_E] & m_se) | (det_el[`HY_PORT_W] & m_sw) | (det_el[`HY_PORT_N] & m_sn));
+    wire q_w = w_el & ((det_el[`HY_PORT_E] & m_we) | (det_el[`HY_PORT_S] & m_ws) | (det_el[`HY_PORT_N] & m_wn));
+    wire q_n = n_el & ((det_el[`HY_PORT_E] & m_ne) | (det_el[`HY_PORT_S] & m_ns) | (det_el[`HY_PORT_W] & m_nw));
+
+    wire d_e_win = q_e & (~q_s | ~lt_se) & (~q_w | ~lt_we) & (~q_n | ~lt_ne);
+    wire d_s_win = q_s & (~q_e |  lt_se) & (~q_w | ~lt_ws) & (~q_n | ~lt_ns);
+    wire d_w_win = q_w & (~q_e |  lt_we) & (~q_s |  lt_ws) & (~q_n | ~lt_nw);
+    wire d_n_win = q_n & (~q_e |  lt_ne) & (~q_s |  lt_ns) & (~q_w |  lt_nw);
+
+    wire       dev_found  = q_e | q_s | q_w | q_n;
+    wire [4:0] dev_sel    = {1'b0, d_w_win, d_e_win, d_s_win, d_n_win};
     wire [4:0] margin_sel = dev_found ? dev_sel : det_el;
     wire       use_margin = (ADAPT_MARGIN != 0) && det_card;
 

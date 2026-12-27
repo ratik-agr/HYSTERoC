@@ -1,0 +1,7 @@
+HYSTERoC OOC Synthesis Summary | Part: xc7z020clg400-1 | Target Period: 10.0 ns
+Config           | LUTs     | LUTRAM   | FFs      | BRAM     | DSP      | WNS(ns)   | Fmax(MHz)
+-----------------------------------------------------------------------------------------------
+p0_xy_only       | 7080     | 768      | 1391     | 0        | 0        | -2.378    | 80.79    
+p4_conv_hybrid   | 7090     | 768      | 1397     | 0        | 0        | -3.979    | 71.54    
+p1_hysteroc      | 7096     | 768      | 1397     | 0        | 0        | -3.930    | 71.79    
+p1p_nodrain_v6   | 6885     | 768      | 1359     | 0        | 0        | -3.240    | 75.53    

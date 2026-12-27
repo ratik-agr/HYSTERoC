@@ -1,0 +1,22 @@
+# Digilent Arty A7-100T (xc7a100tcsg324-1) — p1p_nodrain_v6 @ 80 MHz
+# Captured via: python3 fpga_implementation/arty/read_uart.py --port /dev/ttyUSB1 --baud 115200 --measure 40000
+# Date: 2026-12-24 (IST)
+
+pat=uniform    load=0.20 | tput=0.199 pkts=31909 tot_lat=10.36 net_lat=7.70 | sw=747 pp50=514 blk=0 drop=0 err=0
+pat=uniform    load=0.20 | tput=0.199 pkts=31909 tot_lat=10.36 net_lat=7.70 | sw=747 pp50=514 blk=0 drop=0 err=0
+pat=transpose  load=0.20 | tput=0.150 pkts=23956 tot_lat=11.16 net_lat=8.49 | sw=853 pp50=604 blk=0 drop=0 err=0
+pat=uniform    load=0.30 | tput=0.299 pkts=47891 tot_lat=11.93 net_lat=8.70 | sw=751 pp50=493 blk=0 drop=10 err=0
+pat=uniform    load=0.45 | tput=0.443 pkts=70922 tot_lat=18.09 net_lat=12.39 | sw=6 pp50=3 blk=0 drop=903 err=0
+pat=uniform    load=0.60 | tput=0.499 pkts=79866 tot_lat=36.22 net_lat=20.52 | sw=0 pp50=0 blk=0 drop=16731 err=0
+pat=transpose  load=0.20 | tput=0.150 pkts=23956 tot_lat=11.16 net_lat=8.49 | sw=853 pp50=604 blk=0 drop=0 err=0
+pat=transpose  load=0.30 | tput=0.224 pkts=35906 tot_lat=12.93 net_lat=9.62 | sw=848 pp50=600 blk=0 drop=8 err=0
+pat=transpose  load=0.45 | tput=0.333 pkts=53313 tot_lat=18.69 net_lat=12.91 | sw=26 pp50=13 blk=0 drop=593 err=0
+pat=transpose  load=0.60 | tput=0.406 pkts=64906 tot_lat=30.03 net_lat=17.76 | sw=0 pp50=0 blk=0 drop=7418 err=0
+pat=complement load=0.20 | tput=0.199 pkts=31911 tot_lat=12.11 net_lat=9.45 | sw=958 pp50=692 blk=0 drop=0 err=0
+pat=complement load=0.30 | tput=0.299 pkts=47870 tot_lat=15.49 net_lat=12.04 | sw=140 pp50=75 blk=0 drop=28 err=0
+pat=complement load=0.45 | tput=0.422 pkts=67568 tot_lat=33.95 net_lat=22.74 | sw=0 pp50=0 blk=0 drop=4429 err=0
+pat=complement load=0.60 | tput=0.485 pkts=77610 tot_lat=47.13 net_lat=27.37 | sw=0 pp50=0 blk=0 drop=19203 err=0
+pat=hotspot    load=0.20 | tput=0.198 pkts=31727 tot_lat=17.97 net_lat=13.89 | sw=490 pp50=322 blk=0 drop=253 err=0
+pat=hotspot    load=0.30 | tput=0.229 pkts=36604 tot_lat=70.45 net_lat=40.89 | sw=0 pp50=0 blk=0 drop=12025 err=0
+pat=hotspot    load=0.45 | tput=0.237 pkts=37979 tot_lat=92.28 net_lat=46.77 | sw=0 pp50=0 blk=0 drop=35508 err=0
+pat=hotspot    load=0.60 | tput=0.246 pkts=39355 tot_lat=98.95 net_lat=47.26 | sw=0 pp50=0 blk=0 drop=59289 err=0
