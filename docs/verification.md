@@ -164,6 +164,8 @@ This section records observed simulation and static verification results. Hardwa
 
 ### 8.1 UVM regression (`v6` RTL, EDA Playground)
 
+* **Detailed log report**: [tb/UVM_V6_REGRESSION_REPORT.md](../tb/UVM_V6_REGRESSION_REPORT.md) (includes full per-test banners, `hy_compare_test` per-level logs, workloads, and `[COV_HOLES]` breakdown).
+
 * **Tool**: Cadence Xcelium 25.03, UVM 1.2, EDA Playground (`https://edaplayground.com/x/vPyK`), run on **27 Dec 2026** (`-timescale 1ns/1ns -sysv`, `-access +rw +UVM_TESTNAME=<name>`).
 * **Configuration**: `v6` no-drain baseline (`SWITCH_POLICY = 1`, `DET_VARIANT = 2` (`oe_x21`), `ADAPT_MARGIN = 2`, `DUAL = 1`, `USE_EWMA = 1`, `THIGH = 160`, `TLOW = 96`, `WD = 1000`). Verified `test.sv` explicitly passes `.SWITCH_POLICY`, `.DET_VARIANT`, and `.ADAPT_MARGIN` to `noc_top`.
 * **Summary**: **18 of 18 applicable concrete UVM tests PASSED** (`0 UVM_WARNING`, `0 UVM_ERROR`, `0 UVM_FATAL`, `0` scoreboard errors, `0` protocol errors, `0` SVA failures, `0` hop-monitor errors, `0` min-latency excess over `distance + length`). `hy_watchdog_test` is skipped because it applies only to `SWITCH_POLICY = 0` (drain-and-switch).

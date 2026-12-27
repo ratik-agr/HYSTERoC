@@ -306,6 +306,7 @@ HYSTERoC/
 │   └── design.sv              RTL file include list
 │
 ├── tb/                        SystemVerilog UVM 1.2 testbench
+│   ├── UVM_V6_REGRESSION_REPORT.md  Detailed 18/18 v6 Xcelium log report
 │   ├── iface/hy_if.sv         DUT interface definition
 │   ├── pkg/                   Package definition and data structures
 │   ├── agents/                UVM agents, drivers, and monitors
@@ -332,6 +333,7 @@ HYSTERoC/
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | Module interfaces, invariants, turn model, and control logic |
 | [docs/verification.md](docs/verification.md) | UVM testbench architecture, assertions, tests, and coverage |
+| [tb/UVM_V6_REGRESSION_REPORT.md](tb/UVM_V6_REGRESSION_REPORT.md) | Detailed 18/18 v6 Xcelium UVM regression log report (`hy_compare_test` + `[COV_HOLES]`) |
 | [docs/experiments.md](docs/experiments.md) | Evaluation methodology, workloads, metrics, and comparisons |
 | [docs/noxim_benchmark.md](docs/noxim_benchmark.md) | v6-matched Noxim same-simulator (840 runs) and cross-simulator Verilator benchmarks |
 | [benchmarks/README.md](benchmarks/README.md) | Index of v6 Noxim and multi-seed Verilator benchmark suites, logs, and traces |
