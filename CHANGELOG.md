@@ -10,6 +10,7 @@ This document records the version history of the HYSTERoC project. Entries appea
 - **CI fix**: Changed `Makefile` `sim-rtl` from `@sim/*.f` to `-f sim/*.f` for Icarus Verilog compatibility.
 - **Docs**: Updated parameter-default notes in `README.md` and `docs/experiments.md`. Historical `v2` tables remain explicitly labeled as `v2 RTL`.
 - **Architecture diagram**: Added `docs/images/hysteroc_architecture.png` and embedded it in `README.md` and `docs/architecture.md`. Also aligned `ADAPT_MARGIN` default text in `docs/architecture.md` to `m = 2` (v6).
+- **FPGA baseline reports**: Added `p4_nodrain_raw_single/` reference bitstreams and timing/utilization reports under `fpga_implementation/arty/board_files/` and `fpga_implementation/z2/board_files/` for direct hardware overhead comparison against `v6`.
 
 ---
 
