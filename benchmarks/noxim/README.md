@@ -21,6 +21,7 @@ This directory contains the reproducible **v6-matched** Noxim benchmark suite an
 - `scripts/` — Sweep runners and plot/table generators (`run_noxim_only.py`, `run_bench.py`, `analyze_noxim_only.py`, `analyze.py`, `make_plots.py`).
 - `results/` — Raw CSVs and aggregated JSON summaries (`840` same-sim Noxim runs + `560` cross-sim runs).
 - `plots/` — Generated PNG figures embedded in [docs/noxim_benchmark.md](../../docs/noxim_benchmark.md).
+- `bursty/` — Constant-mean 2-state Markov-modulated (ON/OFF) bursty sweep (`864` runs, `L_ON = 1, 2, 5, 10` pkts, `ρ = 0.10/0.30/0.50`, 3 seeds), scripts, CSV/JSON results, and 3 PNG plots. See [NOXIM_BURSTY_TRAFFIC_REPORT.md](../NOXIM_BURSTY_TRAFFIC_REPORT.md).
 
 ## Reproducing
 
@@ -54,4 +55,16 @@ python3 benchmarks/noxim/scripts/analyze.py
 python3 benchmarks/noxim/scripts/make_plots.py
 ```
 
-See [docs/noxim_benchmark.md](../../docs/noxim_benchmark.md) for the full analysis, tables, plots, and caveats.
+### 4. Run the bursty Markov-modulated Noxim sweep (864 runs, 3 seeds)
+
+```bash
+NOXIM_BIN=benchmarks/noxim/noxim/bin/noxim \
+NOXIM_CFG=benchmarks/noxim/noxim/config_examples/default_configMeshNoHUB.yaml \
+NOXIM_PWR=benchmarks/noxim/noxim/bin/power.yaml \
+  python3 benchmarks/noxim/bursty/scripts/run_bursty_noxim.py
+python3 benchmarks/noxim/bursty/scripts/analyze_bursty_noxim.py
+```
+
+Note: `run_bursty_noxim.py` writes explicit 4-column `src dst R Q` traffic tables for `transpose` and `complement` because Noxim's `GlobalTrafficTable::load()` otherwise ignores global `-pir R custom Q` and defaults `por = pir`.
+
+See [docs/noxim_benchmark.md](../../docs/noxim_benchmark.md) and [NOXIM_BURSTY_TRAFFIC_REPORT.md](../NOXIM_BURSTY_TRAFFIC_REPORT.md) for the full analysis, tables, plots, and caveats.

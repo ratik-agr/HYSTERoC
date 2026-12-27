@@ -113,7 +113,18 @@ Global switching vs. Noxim `DYAD_G` (`20,000` cycles):
 
 ---
 
-## 4. Caveats and Methodological Notes
+## 4. Bursty (Markov-Modulated) Traffic Sweep (864 runs, 3 seeds)
+
+To evaluate `HYSTERoC v6` beyond stationary Poisson injection, an exact constant-mean 2-state Markov-modulated (ON/OFF Gilbert–Elliott) sweep ran in patched Noxim across `L_ON ∈ {1, 2, 5, 10}` packets (`4–40` flits/burst), `ρ ∈ {0.10, 0.30, 0.50}`, all 4 traffic patterns, 6 schemes, and 3 seeds (`864` runs, `0` errors).
+
+* **Switching stability:** `HYSTEROC_V6` cuts global mode switches by **3.5–13.0×** vs. `DYAD 0.5` across all pre-saturation points (`uniform ρ=0.30`: `5.6×` at `L=1` → **`6.8×`** at `L=10`; `transpose ρ=0.30`: `4.7×` → **`9.6×`**; `complement ρ=0.10`: `3.5–12.4×`; `hotspot ρ=0.10`: `4.6–6.5×`).
+* **Burst throughput (`ρ = 0.50`):** `HYSTEROC_V6` outperforms `DYAD 0.5` by **+31.7% to +32.8%** on `complement`, **+2.8% to +6.0%** on `transpose` (**+17.8% to +19.3%** vs. `XY`), and **+0.6% to +2.6%** on `uniform`.
+
+Full tables, plots, Markov parameter derivation, `GlobalTrafficTable` POR fix note, and ready-to-paste LaTeX snippet for `sections/results.tex`: [benchmarks/NOXIM_BURSTY_TRAFFIC_REPORT.md](../benchmarks/NOXIM_BURSTY_TRAFFIC_REPORT.md).
+
+---
+
+## 5. Caveats and Methodological Notes
 
 1. **Saturated latency (cross-simulator):** `traffic_generator.v` uses a finite 64-packet source queue (`QPTR_W = 6`), which drops excess packets above saturation and caps measured latency around `500–1,100` cycles. Noxim's PE queue is unbounded, so its saturated latency grows linearly (`3,000–7,600` cycles). Compare latency strictly **below saturation** and throughput **above saturation**.
 2. **Global vs. per-router switch counting:** `HYSTERoC v6` broadcasts a single global `active_mode` bit, whereas `DYAD` switches independently at each router. Table 2.2 reports global-OR flips for `DYAD` as the closest apples-to-apples metric; raw per-router flip counts (`DYAD router_flips`) are preserved in `benchmarks/noxim/results/*.csv`. Note that if a single global broadcast switch is multiplied by 16 routers, low-load per-router totals appear higher than `DYAD`'s localized flips.

@@ -316,8 +316,8 @@ HYSTERoC/
 │
 ├── sim/                       Simulator file lists (.f)
 ├── scripts/run_uvm.sh         Test runner script for VCS, Xcelium, and Questa
-├── benchmarks/                v6 benchmark index (README.md)
-│   ├── noxim/                 Noxim patch, Verilator wrapper, sweeps, results, plots
+├── benchmarks/                v6 benchmark index (README.md) + NOXIM_BURSTY_TRAFFIC_REPORT.md
+│   ├── noxim/                 Noxim patch, Verilator wrapper, Poisson + bursty sweeps, plots
 │   └── v6_multiseed/          Multi-seed low/mid/high Verilator v6 sweep (63 runs), logs, traces
 ├── docs/                      Architecture, verification, experiments, Noxim, and FPGA docs
 ├── fpga/                      FPGA integration notes and constraints stub
@@ -336,6 +336,7 @@ HYSTERoC/
 | [tb/UVM_V6_REGRESSION_REPORT.md](tb/UVM_V6_REGRESSION_REPORT.md) | Detailed 18/18 v6 Xcelium UVM regression log report (`hy_compare_test` + `[COV_HOLES]`) |
 | [docs/experiments.md](docs/experiments.md) | Evaluation methodology, workloads, metrics, and comparisons |
 | [docs/noxim_benchmark.md](docs/noxim_benchmark.md) | v6-matched Noxim same-simulator (840 runs) and cross-simulator Verilator benchmarks |
+| [benchmarks/NOXIM_BURSTY_TRAFFIC_REPORT.md](benchmarks/NOXIM_BURSTY_TRAFFIC_REPORT.md) | Constant-mean 2-state Markov-modulated bursty Noxim `v6` sweep (864 runs, plots, LaTeX snippet) |
 | [benchmarks/README.md](benchmarks/README.md) | Index of v6 Noxim and multi-seed Verilator benchmark suites, logs, and traces |
 | [fpga_implementation/README.md](fpga_implementation/README.md) | Arty A7, Nexys A7, and PYNQ-Z2 builds, bitstreams, reports, and hardware results |
 | [docs/fpga.md](docs/fpga.md) | Synthesis guidelines, resource usage, and clock constraints |
