@@ -147,3 +147,25 @@ Full methodology, tables, raw data, and plots are in [docs/noxim_benchmark.md](n
 ### 7.5 Cross-simulator validation: Verilated RTL vs. Noxim (560 runs)
 
 Comparing synthesizable `noc_top.v` (`HY_V6`, `HY_DRAIN`, `HY_XY`, `HY_EWMA1T`, `HY_RAW1T`) in Verilator 5.032 against Noxim (`XY`, `ODD_EVEN`, `DYAD 0.5`) normalized by each simulator's own link cap (`1.00` flit/cycle valid/ready vs. `0.50` flit/cycle ABP) confirms the same trends with `0` errors: `HY_V6` cuts global switches **2.2–4.7×** at mid-load, gains **+29.0%** over XY on Transpose (vs. `+14.4%` for `DYAD 0.5`), and holds **0.500** normalized throughput on Complement (vs. `0.275` for `DYAD 0.5` / `ODD_EVEN` and `0.401` for `HY_DRAIN`). See [docs/noxim_benchmark.md](noxim_benchmark.md) §3–4 for full tables and finite-queue caveats.
+
+### 7.6 Multi-seed & low/mid/high load Verilator `v6` RTL sweep (63 runs, 0 errors)
+
+Full raw logs and scripts are in [benchmarks/v6_multiseed/](../benchmarks/v6_multiseed/README.md) (`5` seeds on `uniform`, `transpose`, `hotspot`; `3` seeds on `complement`, `neighbour`; `2,000` warmup + `20,000` measured cycles). Automated UVM runner: `scripts/run_v6_multiseed.sh`.
+
+| Pattern | Load | Seeds | Throughput (mean ± SD, f/n/c) | Mean Latency (cycles) | Switches / 20k cyc | Errors |
+|---|---:|---:|---|---:|---:|---:|
+| `uniform` | 0.10 | 5 | `0.1000 ± 0.0004` | `9.4 ± 0.0` | `40.8 ± 6.6` | 0 |
+| `uniform` | 0.30 | 5 | `0.2997 ± 0.0007` | `11.9 ± 0.0` | `394.2 ± 22.4` | 0 |
+| `uniform` | 0.60 | 5 | `0.4973 ± 0.0025` | `492.5 ± 9.7` | `0.0 ± 0.0` | 0 |
+| `transpose` | 0.10 | 5 | `0.0747 ± 0.0009` | `10.0 ± 0.0` | `38.0 ± 9.2` | 0 |
+| `transpose` | 0.30 | 5 | `0.2240 ± 0.0013` | `13.0 ± 0.1` | `454.0 ± 22.4` | 0 |
+| `transpose` | 0.60 | 5 | `0.4164 ± 0.0024` | `257.6 ± 5.8` | `0.0 ± 0.0` | 0 |
+| `hotspot` | 0.10 | 5 | `0.1000 ± 0.0004` | `9.7 ± 0.1` | `174.0 ± 23.7` | 0 |
+| `hotspot` | 0.30 | 5 | `0.2259 ± 0.0003` | `752.3 ± 27.3` | `0.0 ± 0.0` | 0 |
+| `hotspot` | 0.60 | 5 | `0.2459 ± 0.0042` | `1037.1 ± 9.6` | `0.0 ± 0.0` | 0 |
+| `complement` | 0.10 | 3 | `0.1000 ± 0.0006` | `10.8 ± 0.0` | `70.0 ± 10.4` | 0 |
+| `complement` | 0.30 | 3 | `0.2994 ± 0.0005` | `15.6 ± 0.1` | `80.7 ± 9.2` | 0 |
+| `complement` | 0.60 | 3 | `0.5000 ± 0.0000` | `516.3 ± 1.9` | `0.0 ± 0.0` | 0 |
+| `neighbour` | 0.10 | 3 | `0.1000 ± 0.0006` | `7.8 ± 0.0` | `0.0 ± 0.0` | 0 |
+| `neighbour` | 0.30 | 3 | `0.2993 ± 0.0005` | `8.7 ± 0.0` | `0.0 ± 0.0` | 0 |
+| `neighbour` | 0.60 | 3 | `0.5981 ± 0.0040` | `13.5 ± 0.1` | `0.0 ± 0.0` | 0 |

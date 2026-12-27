@@ -12,6 +12,7 @@ This document records the version history of the HYSTERoC project. Entries appea
 - **Architecture diagram**: Added `docs/images/hysteroc_architecture.png` and embedded it in `README.md` and `docs/architecture.md`. Also aligned `ADAPT_MARGIN` default text in `docs/architecture.md` to `m = 2` (v6).
 - **FPGA baseline reports**: Added `p4_nodrain_raw_single/` reference bitstreams and timing/utilization reports under `fpga_implementation/arty/board_files/` and `fpga_implementation/z2/board_files/` for direct hardware overhead comparison against `v6`.
 - **v6-only results**: Removed legacy `v2` Xcelium run tables from `docs/verification.md` (§8.1) and `docs/experiments.md` (renumbered §7.1–7.5). Re-ran the full **18/18 applicable UVM test suite on `v6` RTL** in Cadence Xcelium 25.03 (EDA Playground, 27 Dec 2026): all 18 passed with `0` warnings, `0` errors, `0` fatals, and `0` SVA failures (`hy_regress_test`: 68/71 applicable `[COV_HOLES]` bins hit).
+- **Multi-seed & low/mid/high load automation**: Added `scripts/run_v6_multiseed.sh` (UVM: 3 seeds standard, 5 seeds × `0.10/0.30/0.60` on uniform/transpose/hotspot, with log collection) and `benchmarks/v6_multiseed/` (63 executed Verilator `v6` RTL runs, `0` errors, all individual `.log` files + `results.csv` + `summary.json`, documented in `docs/experiments.md` §7.6).
 
 ---
 
