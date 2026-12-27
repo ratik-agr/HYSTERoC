@@ -1,14 +1,14 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 27 19:40:31 2026
-| Host         : rohit-nair-LOQ-15IAX9 running 64-bit Ubuntu 26.04.1 LTS
-| Command      : report_utilization -file /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/arty/board_files/impl_utilization.rpt
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Dec 27 19:52:59 2026
+| Host         : pop-os running 64-bit Pop!_OS 24.04 LTS
+| Command      : report_utilization -file /home/ratik/Projects/HYSTERoC/fpga_implementation/arty/board_files/impl_utilization.rpt
 | Design       : fpga_top_arty
 | Device       : xc7a100tcsg324-1
 | Speed File   : -1
 | Design State : Physopt postRoute
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------
 
 Utilization Design Information
 
@@ -32,8 +32,8 @@ Table of Contents
 +----------------------------+-------+-------+------------+-----------+-------+
 |          Site Type         |  Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+-------+-------+------------+-----------+-------+
-| Slice LUTs                 | 11397 |     0 |          0 |     63400 | 17.98 |
-|   LUT as Logic             | 10309 |     0 |          0 |     63400 | 16.26 |
+| Slice LUTs                 | 11378 |     0 |          0 |     63400 | 17.95 |
+|   LUT as Logic             | 10290 |     0 |          0 |     63400 | 16.23 |
 |   LUT as Memory            |  1088 |     0 |          0 |     19000 |  5.73 |
 |     LUT as Distributed RAM |  1088 |     0 |            |           |       |
 |     LUT as Shift Register  |     0 |     0 |            |           |       |
@@ -73,13 +73,13 @@ Table of Contents
 +--------------------------------------------+-------+-------+------------+-----------+-------+
 |                  Site Type                 |  Used | Fixed | Prohibited | Available | Util% |
 +--------------------------------------------+-------+-------+------------+-----------+-------+
-| Slice                                      |  3851 |     0 |          0 |     15850 | 24.30 |
-|   SLICEL                                   |  2643 |     0 |            |           |       |
-|   SLICEM                                   |  1208 |     0 |            |           |       |
-| LUT as Logic                               | 10309 |     0 |          0 |     63400 | 16.26 |
+| Slice                                      |  3800 |     0 |          0 |     15850 | 23.97 |
+|   SLICEL                                   |  2710 |     0 |            |           |       |
+|   SLICEM                                   |  1090 |     0 |            |           |       |
+| LUT as Logic                               | 10290 |     0 |          0 |     63400 | 16.23 |
 |   using O5 output only                     |    10 |       |            |           |       |
-|   using O6 output only                     |  8240 |       |            |           |       |
-|   using O5 and O6                          |  2059 |       |            |           |       |
+|   using O6 output only                     |  8202 |       |            |           |       |
+|   using O5 and O6                          |  2078 |       |            |           |       |
 | LUT as Memory                              |  1088 |     0 |          0 |     19000 |  5.73 |
 |   LUT as Distributed RAM                   |  1088 |     0 |            |           |       |
 |     using O5 output only                   |     0 |       |            |           |       |
@@ -90,10 +90,10 @@ Table of Contents
 |     using O6 output only                   |     0 |       |            |           |       |
 |     using O5 and O6                        |     0 |       |            |           |       |
 | Slice Registers                            |  6405 |     0 |          0 |    126800 |  5.05 |
-|   Register driven from within the Slice    |  4795 |       |            |           |       |
-|   Register driven from outside the Slice   |  1610 |       |            |           |       |
-|     LUT in front of the register is unused |   402 |       |            |           |       |
-|     LUT in front of the register is used   |  1208 |       |            |           |       |
+|   Register driven from within the Slice    |  4771 |       |            |           |       |
+|   Register driven from outside the Slice   |  1634 |       |            |           |       |
+|     LUT in front of the register is unused |   329 |       |            |           |       |
+|     LUT in front of the register is used   |  1305 |       |            |           |       |
 +--------------------------------------------+-------+-------+------------+-----------+-------+
 
 

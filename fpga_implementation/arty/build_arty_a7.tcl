@@ -72,6 +72,7 @@ phys_opt_design -directive AggressiveExplore
 
 report_utilization -file [file join $out_dir impl_utilization.rpt]
 report_timing_summary -file [file join $out_dir impl_timing.rpt]
+report_power -file [file join $out_dir impl_power.rpt]
 
 set wns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]]
 puts "=== Arty A7 Implementation ($cfg_name) WNS = $wns ns ==="
