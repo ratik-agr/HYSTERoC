@@ -102,17 +102,7 @@ A successful experimental evaluation must show:
 
 This section summarizes simulation results collected under no-drain switching (`SWITCH_POLICY = 1`). Hardware synthesis results are not included here.
 
-### 7.1 Hysteresis vs. single-threshold EWMA (`hy_compare_test`, EDA Playground)
-
-* **Setup**: Cadence Xcelium 25.03, UVM 1.2, 7 Nov 2026 (v2 RTL). Both controllers use EWMA (`USE_EWMA = 1`): hysteresis (`160/96`) vs. single threshold (`128`). Load ramps `0.100 → 0.350 → 0.100` flits/node/cycle in `0.025` steps, 2,000 cycles per step (42,000 cycles).
-
-| Pattern | Seeds | Mode Changes: Single | Mode Changes: Hysteresis (Mean, Range) | Reduction | Accepted Throughput (Single / Hyst) | Mean Latency, Cycles (Single / Hyst) |
-|---|---:|---:|---|---:|---|---|
-| Uniform | 5 | 2,046 (49 / 1k cyc) | 596 (538–630; 14 / 1k cyc) | **3.4×** | 0.224 / 0.224 | 8.09 / 8.09 |
-| Transpose | 5 | 1,910 (45 / 1k cyc) | 690 (654–708; 16 / 1k cyc) | **2.8×** | 0.168 / 0.168 | 8.38 / 8.42 |
-| Hotspot | 3 | 319 (8 / 1k cyc) | 182 (179–184; 4 / 1k cyc) | **1.8×** | 0.148 / 0.148 | 39.45 / 39.39 |
-
-### 7.2 v6 fixed-load comparison (Verilator, 60,000 cycles)
+### 7.1 v6 fixed-load comparison (Verilator, 60,000 cycles)
 
 * **Setup**: v6 baseline (`SWITCH_POLICY = 1`, `DET_VARIANT = 2`, `ADAPT_MARGIN = 2`), comparing hysteresis (`160/96`), EWMA single threshold (`128`), and raw single threshold (`128`). Cases where all three controllers switch once and stay adaptive (hotspot, and load ≥ 0.60) are omitted.
 
@@ -126,7 +116,7 @@ This section summarizes simulation results collected under no-drain switching (`
 
 Across all 48 runs (4 patterns × 4 loads × 3 controllers), hysteresis cuts mode changes by **2.2–5×** vs. raw single threshold and **2.2–34×** vs. EWMA single threshold, with throughput within `0.004` flits/node/cycle, mean latency within `2%`, and `0` errors.
 
-### 7.3 Threshold sensitivity (preliminary, seed 1, `200–800` ramp)
+### 7.2 Threshold sensitivity (preliminary, seed 1, `200–800` ramp)
 
 | Pattern | `160/96` Switches | `192/128` Switches | `224/160` Switches | Accepted Throughput |
 |---|---:|---:|---:|---|
@@ -136,7 +126,7 @@ Across all 48 runs (4 patterns × 4 loads × 3 controllers), hysteresis cuts mod
 
 Raising thresholds to `224/160` cuts mode changes by 31–55% with throughput within `0.01` flits/node/cycle and latency within `0.4` cycles; multi-seed tuning is still required.
 
-### 7.4 Simulation comparison with DyAD (indicative)
+### 7.3 Simulation comparison with DyAD (indicative)
 
 Compared against published DyAD (Hu and Marculescu, DAC 2004: 6×6 mesh, 5-flit packets, C++ simulator), HYSTERoC v6 (4×4 mesh, 4-flit packets, Verilator, 60,000 cycles, saturation load `0.80` / low load `0.30`) is evaluated by each design's gain over its own XY baseline:
 * **Transpose (saturation)**: v6 gains **+28.5%** throughput (`0.340 → 0.437` flits/node/cycle) and **−20%** latency (`47.98 → 38.33` cycles); DyAD reports **+61.7%** throughput.
@@ -145,7 +135,7 @@ Compared against published DyAD (Hu and Marculescu, DAC 2004: 6×6 mesh, 5-flit 
 * **Complement (saturation)**: v6 matches XY throughput (`0.499`, `+9%` latency).
 * **Low-load latency**: Both match deterministic routing closely (v6: Uniform `+1.6%`, Complement `+3.6%`, Transpose `−21%`).
 
-### 7.5 Same-simulator Noxim v6 benchmark (`4×4`, 840 runs, 3 seeds)
+### 7.4 Same-simulator Noxim v6 benchmark (`4×4`, 840 runs, 3 seeds)
 
 Full methodology, tables, raw data, and plots are in [docs/noxim_benchmark.md](noxim_benchmark.md) and [benchmarks/noxim/](../benchmarks/noxim/README.md). `HYSTEROC_V6` (`oe_x21`, `ADAPT_MARGIN = 2`, EWMA `α = 1/8`, `160/96`, global max, deterministic `E→S→W→N` tie-break) was patched directly into `davidepatti/noxim` alongside `HYSTEROC_BASE` (`oe_fixed`, margin `0`), `HYSTEROC_EWMA1T`, `HYSTEROC_RAW1T`, `XY`, `ODD_EVEN`, and `DYAD 0.5`:
 
@@ -154,6 +144,6 @@ Full methodology, tables, raw data, and plots are in [docs/noxim_benchmark.md](n
 * **Low-load latency (`ρ = 0.05`):** Matches `XY` within `0.01–0.10` cycles across all 4 patterns.
 * **Ablation insight:** `HYSTEROC_BASE` matches `V6`'s switching reduction (and peaks highest on Transpose at `0.501` normalized), isolating EWMA + hysteresis as the ping-pong fix while `oe_x21` + `ADAPT_MARGIN = 2` protects Complement.
 
-### 7.6 Cross-simulator validation: Verilated RTL vs. Noxim (560 runs)
+### 7.5 Cross-simulator validation: Verilated RTL vs. Noxim (560 runs)
 
 Comparing synthesizable `noc_top.v` (`HY_V6`, `HY_DRAIN`, `HY_XY`, `HY_EWMA1T`, `HY_RAW1T`) in Verilator 5.032 against Noxim (`XY`, `ODD_EVEN`, `DYAD 0.5`) normalized by each simulator's own link cap (`1.00` flit/cycle valid/ready vs. `0.50` flit/cycle ABP) confirms the same trends with `0` errors: `HY_V6` cuts global switches **2.2–4.7×** at mid-load, gains **+29.0%** over XY on Transpose (vs. `+14.4%` for `DYAD 0.5`), and holds **0.500** normalized throughput on Complement (vs. `0.275` for `DYAD 0.5` / `ODD_EVEN` and `0.401` for `HY_DRAIN`). See [docs/noxim_benchmark.md](noxim_benchmark.md) §3–4 for full tables and finite-queue caveats.

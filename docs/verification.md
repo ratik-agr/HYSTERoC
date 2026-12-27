@@ -162,28 +162,21 @@ Before marking a configuration complete, confirm:
 
 This section records observed simulation and static verification results. Hardware synthesis results are tracked separately.
 
-### 8.1 UVM regression (`SWITCH_POLICY = 1`, EDA Playground)
+### 8.1 UVM regression status (`v6` RTL)
 
-* **Tool**: Cadence Xcelium 25.03, UVM 1.2, seed 1, run on 6 Nov 2026 (v2 RTL).
-* **Configuration**: `SWITCH_POLICY = 1` (no-drain), `THIGH = 160`, `TLOW = 96`.
-* **Summary**: 12 of 12 applicable tests passed (`0 UVM_ERROR`, `0 UVM_FATAL`, `0` scoreboard errors, `0` SVA failures). Minimum latency excess over the zero-load bound (`distance + 4`) was 0 across all runs.
+Previous Xcelium 25.03 regression results from 6 Nov 2026 were run on `v2` RTL (prior to `oe_x21` and `ADAPT_MARGIN = 2`) and have been removed so this repository reports `v6` verification results only.
 
-| Test | Packets Injected | Packets Delivered | Mode Changes | Result | Notes |
-|---|---:|---:|---:|---|---|
-| `hy_nodrain_test` | 5,405 | 5,405 | 36 | PASS | Alternating heavy/light load; 0 packets lost |
-| `hy_smoke_test` | 1 | 1 | 0 | PASS | Basic end-to-end path |
-| `hy_zero_load_test` | 4 | 4 | 0 | PASS | Matches zero-load latency floor |
-| `hy_all_pairs_test` | 480 | 480 | 2 | PASS | Covers all 240 source–destination flows |
-| `hy_uniform_test` | 1,985 | 1,985 | 2 | PASS | Uniform traffic delivered intact |
-| `hy_hotspot_test` | 2,009 | 2,009 | 88 | PASS | Intact delivery under 88 mode switches |
-| `hy_transpose_test` | 1,550 | 1,550 | 0 | PASS | Deterministic mode at this load |
-| `hy_bubble_test` | 2,319 | 2,319 | 146 | PASS | Sink stalls handled across 146 switches |
-| `hy_backpressure_test` | 3,246 | 3,246 | 44 | PASS | Dynamic backpressure across 44 switches |
-| `hy_reset_test` | 4,341 | 4,331 | 56 | PASS | 10 in-flight packets flushed by reset (by design) |
-| `hy_regress_test` | 21,044 | 21,044 | 426 | PASS | Largest run; 426 switches, 0 errors |
-| `hy_watchdog_test` | — | — | — | Skipped | Not applicable under `SWITCH_POLICY = 1` (no drain) |
+**Not yet tested/verified on `v6` RTL (`SWITCH_POLICY = 1`, `DET_VARIANT = 2`, `ADAPT_MARGIN = 2`):**
 
-* **Notes**: One testbench checker bug found during these runs (latency floor assumed 4-flit packets only) was fixed in the testbench without RTL changes. Functional coverage is implemented in `hy_coverage.svh` but was not collected in these runs.
+| Category | Tests pending `v6` UVM re-run | Count |
+|---|---|---:|
+| Previously passed on `v2` only (need `v6` re-run) | `hy_smoke_test`, `hy_zero_load_test`, `hy_all_pairs_test`, `hy_uniform_test`, `hy_hotspot_test`, `hy_transpose_test`, `hy_nodrain_test`, `hy_bubble_test`, `hy_backpressure_test`, `hy_reset_test`, `hy_regress_test` | 11 |
+| Never included in the prior regression | `hy_flow_test`, `hy_phased_test`, `hy_oscillate_test`, `hy_compare_test`, `hy_patterns_all_test`, `hy_lengths_test`, `hy_loopback_test` | 7 |
+| Not applicable under `SWITCH_POLICY = 1` (no-drain) | `hy_watchdog_test` *(only applies when overridden to `SWITCH_POLICY = 0`)* | 1 |
+| **Total concrete UVM tests** | *(excluding abstract base classes `hy_base_test`, `hy_pattern_test`)* | **19** |
+
+* Functional coverage (`hy_coverage.svh`) has also **not yet been collected** on `v6` RTL.
+* Note: `tb/env/test.sv`, `tb/env/hy_sva.sv`, and `scripts/run_uvm.sh` all default to `v6` (`SWITCH_POLICY = 1`, `DET_VARIANT = 2`, `ADAPT_MARGIN = 2`), so running `./scripts/run_uvm.sh` in VCS, Xcelium, or Questa executes directly against `v6`.
 
 ### 8.2 Block-level tests (Icarus Verilog and Verilator)
 
