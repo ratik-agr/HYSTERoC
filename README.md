@@ -114,6 +114,10 @@ Refer to [docs/architecture.md](docs/architecture.md) for full technical details
 
 ### 3.1 One picture
 
+![HYSTERoC 4×4 Mesh NoC Architecture](docs/images/hysteroc_architecture.png)
+
+*(Global control-path summary in `noc_top.v` — one shared hysteresis controller driven by the global max of all 16 routers' EWMA estimates:)*
+
 ```
  16× source ── inj ──► ┌─────────────────────────────────┐
                         │ 16× noc_router (5-port wormhole)│── ej ──► 16× sink

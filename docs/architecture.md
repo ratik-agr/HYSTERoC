@@ -6,6 +6,10 @@ Conventions:
 * **FROZEN**: Set by specification. Do not modify these values. Modifications invalidate calibration and test vectors.
 * **DEFAULT**: Configurable parameter with a standard preset.
 
+![HYSTERoC 4×4 Mesh NoC Architecture](images/hysteroc_architecture.png)
+
+> **Note:** In `noc_top.v`, the `hysteresis_controller` is instantiated **once globally** (driven by the max of all 16 routers' EWMA estimates), not per router; the single-router view in the diagram is conceptual.
+
 ---
 
 ## 1. Network model
@@ -69,7 +73,7 @@ Selects an output port for each header flit:
 
 Ports outside mesh boundaries are masked to unavailable. Selection may update while a header flit waits for arbitration.
 
-Optional margin (`ADAPT_MARGIN = m`): In adaptive mode, retains the deterministic port unless another candidate has at least `m` fewer flits. Default `m = 0` (disabled).
+Optional margin (`ADAPT_MARGIN = m`): In adaptive mode, retains the deterministic port unless another candidate has at least `m` fewer flits. Default `m = 2` (v6; `0` = disabled).
 
 #### `round_robin_arbiter` (`round_robin_arbiter.v`)
 Arbiter for a single output port. Priority starts at pointer `ptr`. Requests evaluate in cyclic order starting from `ptr`. The pointer updates only when `advance` indicates an accepted transfer. The winner receives lowest priority in the subsequent cycle.

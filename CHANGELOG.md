@@ -9,6 +9,7 @@ This document records the version history of the HYSTERoC project. Entries appea
 - **Aligned all defaults to v6**: Updated `noc_top.v`, `noc_router.v`, `route_select.v`, `hy_sva.sv`, and `scripts/run_uvm.sh` to default to `SWITCH_POLICY = 1`, `DET_VARIANT = 2` (`DET_OE = 3`, `oe_x21`), and `ADAPT_MARGIN = 2`. Legacy `v1` drain-and-switch and ablation modes remain selectable via parameter/CLI overrides.
 - **CI fix**: Changed `Makefile` `sim-rtl` from `@sim/*.f` to `-f sim/*.f` for Icarus Verilog compatibility.
 - **Docs**: Updated parameter-default notes in `README.md` and `docs/experiments.md`. Historical `v2` tables remain explicitly labeled as `v2 RTL`.
+- **Architecture diagram**: Added `docs/images/hysteroc_architecture.png` and embedded it in `README.md` and `docs/architecture.md`. Also aligned `ADAPT_MARGIN` default text in `docs/architecture.md` to `m = 2` (v6).
 
 ---
 
