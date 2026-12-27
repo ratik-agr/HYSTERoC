@@ -315,8 +315,9 @@ HYSTERoC/
 │
 ├── sim/                       Simulator file lists (.f)
 ├── scripts/run_uvm.sh         Test runner script for VCS, Xcelium, and Questa
-├── benchmarks/noxim/          v6-matched Noxim patch, Verilator wrapper, sweeps, results, plots
-├── benchmarks/v6_multiseed/   Multi-seed low/mid/high Verilator v6 sweep (63 runs) and logs
+├── benchmarks/                v6 benchmark index (README.md)
+│   ├── noxim/                 Noxim patch, Verilator wrapper, sweeps, results, plots
+│   └── v6_multiseed/          Multi-seed low/mid/high Verilator v6 sweep (63 runs), logs, traces
 ├── docs/                      Architecture, verification, experiments, Noxim, and FPGA docs
 ├── fpga/                      FPGA integration notes and constraints stub
 └── .github/workflows/ci.yml   Continuous integration workflow

@@ -169,3 +169,7 @@ Full raw logs and scripts are in [benchmarks/v6_multiseed/](../benchmarks/v6_mul
 | `neighbour` | 0.10 | 3 | `0.1000 ± 0.0006` | `7.8 ± 0.0` | `0.0 ± 0.0` | 0 |
 | `neighbour` | 0.30 | 3 | `0.2993 ± 0.0005` | `8.7 ± 0.0` | `0.0 ± 0.0` | 0 |
 | `neighbour` | 0.60 | 3 | `0.5981 ± 0.0040` | `13.5 ± 0.1` | `0.0 ± 0.0` | 0 |
+
+Cycle-by-cycle `v6` congestion and mode-switch trace (800 post-warmup cycles at `0.30` f/n/c, raw CSVs in [benchmarks/v6_multiseed/traces/](../benchmarks/v6_multiseed/traces/)):
+
+![HYSTERoC v6 cycle-by-cycle hysteresis trace](../benchmarks/v6_multiseed/traces/fig_hysteresis_trace.png)

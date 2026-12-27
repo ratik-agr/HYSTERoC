@@ -64,7 +64,7 @@ def run_job(pat_name, pat_id, load, seed):
     d = json.loads(out)
     log_path = os.path.join(log_dir, f"{pat_name}_l{int(round(load*100)):02d}_s{seed}.log")
     with open(log_path, "w") as lf:
-        lf.write(f"CMD: {' '.join(cmd)}\n")
+        lf.write(f"CMD: ./build/ms/s{seed}/Vhy_wrap --rate {rate} --pat {pat_id} --hotnode 5 --hotpct 64 --warmup {WARMUP} --measure {MEASURE}\n")
         lf.write(f"CFG: v6 SWITCH_POLICY=1 DET_VARIANT=2 ADAPT_MARGIN=2 DUAL=1 USE_EWMA=1 THIGH=160 TLOW=96 SEED={seed}\n")
         lf.write(f"PAT: {pat_name} (id={pat_id}) offered_load={offered:.5f} f/n/c warmup={WARMUP} measure={MEASURE}\n")
         lf.write(f"RESULT: {out}\n")

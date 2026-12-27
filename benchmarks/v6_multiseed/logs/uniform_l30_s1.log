@@ -1,4 +1,4 @@
-CMD: /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/build/ms/s1/Vhy_wrap --rate 4915 --pat 0 --hotnode 5 --hotpct 64 --warmup 2000 --measure 20000
+CMD: ./build/ms/s1/Vhy_wrap --rate 4915 --pat 0 --hotnode 5 --hotpct 64 --warmup 2000 --measure 20000
 CFG: v6 SWITCH_POLICY=1 DET_VARIANT=2 ADAPT_MARGIN=2 DUAL=1 USE_EWMA=1 THIGH=160 TLOW=96 SEED=1
 PAT: uniform (id=0) offered_load=0.29999 f/n/c warmup=2000 measure=20000
 RESULT: {"pkts":23994,"ej_flits":95979,"inj_flits":95961,"meas_cycles":20000,"thr_agg":4.798950,"thr_ip":0.299934,"avg_lat_tot":11.9677,"std_lat_tot":4.5496,"max_lat_tot":64,"avg_lat_net":8.7194,"max_lat_net":57,"switches":431,"pp50":305,"pp100":388,"pp200":419,"pp400":430,"blocked":0,"adapt_cyc":14614,"drain_cnt":0,"dropped":0,"bad":0,"proto_err":0,"alloc_err":0,"drain_to":0,"stall_max":3,"stall_flag":0}
