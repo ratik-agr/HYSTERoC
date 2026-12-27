@@ -162,21 +162,35 @@ Before marking a configuration complete, confirm:
 
 This section records observed simulation and static verification results. Hardware synthesis results are tracked separately.
 
-### 8.1 UVM regression status (`v6` RTL)
+### 8.1 UVM regression (`v6` RTL, EDA Playground)
 
-Previous Xcelium 25.03 regression results from 6 Nov 2026 were run on `v2` RTL (prior to `oe_x21` and `ADAPT_MARGIN = 2`) and have been removed so this repository reports `v6` verification results only.
+* **Tool**: Cadence Xcelium 25.03, UVM 1.2, EDA Playground (`https://edaplayground.com/x/vPyK`), run on **27 Dec 2026** (`-timescale 1ns/1ns -sysv`, `-access +rw +UVM_TESTNAME=<name>`).
+* **Configuration**: `v6` no-drain baseline (`SWITCH_POLICY = 1`, `DET_VARIANT = 2` (`oe_x21`), `ADAPT_MARGIN = 2`, `DUAL = 1`, `USE_EWMA = 1`, `THIGH = 160`, `TLOW = 96`, `WD = 1000`). Verified `test.sv` explicitly passes `.SWITCH_POLICY`, `.DET_VARIANT`, and `.ADAPT_MARGIN` to `noc_top`.
+* **Summary**: **18 of 18 applicable concrete UVM tests PASSED** (`0 UVM_WARNING`, `0 UVM_ERROR`, `0 UVM_FATAL`, `0` scoreboard errors, `0` protocol errors, `0` SVA failures, `0` hop-monitor errors, `0` min-latency excess over `distance + length`). `hy_watchdog_test` is skipped because it applies only to `SWITCH_POLICY = 0` (drain-and-switch).
 
-**Not yet tested/verified on `v6` RTL (`SWITCH_POLICY = 1`, `DET_VARIANT = 2`, `ADAPT_MARGIN = 2`):**
+| Test | Packets Injected | Packets Delivered | Mode Changes (in-flight) | Header Hops | Result | Notes |
+|---|---:|---:|---:|---:|---|---|
+| `hy_smoke_test` | 1 | 1 | 0 (0) | 7 | PASS | Basic end-to-end path |
+| `hy_zero_load_test` | 4 | 4 | 0 (0) | 17 | PASS | 4 zero-load flows; 0 excess latency |
+| `hy_all_pairs_test` | 480 | 480 | 2 (2) | 1,760 | PASS | All 240 source–destination flows |
+| `hy_flow_test` | 200 | 200 | 0 (0) | 1,400 | PASS | Targeted single-flow stress |
+| `hy_uniform_test` | 1,985 | 1,985 | 2 (2) | 7,248 | PASS | Uniform `0.100` f/n/c, 5,000 cyc |
+| `hy_hotspot_test` | 2,009 | 2,009 | 90 (87) | 6,929 | PASS | Hotspot `0.100` f/n/c, 5,000 cyc |
+| `hy_transpose_test` | 1,550 | 1,550 | 0 (0) | 6,766 | PASS | Transpose `0.100` f/n/c, 5,000 cyc |
+| `hy_phased_test` | 7,253 | 7,253 | 58 (58) | 26,676 | PASS | 5-phase ramp `0.04→0.195→0.35→0.195→0.04` |
+| `hy_oscillate_test` | 5,508 | 5,508 | 30 (23) | 20,178 | PASS | 24-phase `0.400/0.040`, 300 cyc/phase |
+| `hy_nodrain_test` | 5,508 | 5,508 | 30 (23) | 20,178 | PASS | Alternating heavy/light load; 0 lost |
+| `hy_compare_test` | 37,853 | 37,853 | 564 (564) | 138,752 | PASS | Ramp `0.10→0.35→0.10`; `mean_lat=8.09`, `accepted=0.224`, `13 / 1k cyc` |
+| `hy_patterns_all_test` | 7,615 | 7,615 | 134 (134) | 29,326 | PASS | All 6 patterns at `0.250` f/n/c |
+| `hy_lengths_test` | 1,084 | 1,084 | 102 (94) | 4,069 | PASS | Variable lengths (`9,852` flits) |
+| `hy_loopback_test` | 64 | 64 | 0 (0) | 64 | PASS | Local loopback (`dist.d0`, `xdist.d0_xy`) |
+| `hy_bubble_test` | 2,320 | 2,320 | 160 (160) | 8,485 | PASS | Sink stalls across 160 switches |
+| `hy_backpressure_test` | 3,273 | 3,273 | 58 (58) | 11,952 | PASS | Dynamic backpressure across 58 switches |
+| `hy_reset_test` | 4,341 | 4,332 | 46 (46) | 15,860 | PASS | 9 in-flight packets flushed by reset (by design) |
+| `hy_regress_test` | 21,127 | 21,127 | 444 (434) | 78,708 | PASS | Combined 33-phase regression (`90,110` flits) |
+| `hy_watchdog_test` | — | — | — | — | Skipped | Not applicable under `SWITCH_POLICY = 1` (no drain) |
 
-| Category | Tests pending `v6` UVM re-run | Count |
-|---|---|---:|
-| Previously passed on `v2` only (need `v6` re-run) | `hy_smoke_test`, `hy_zero_load_test`, `hy_all_pairs_test`, `hy_uniform_test`, `hy_hotspot_test`, `hy_transpose_test`, `hy_nodrain_test`, `hy_bubble_test`, `hy_backpressure_test`, `hy_reset_test`, `hy_regress_test` | 11 |
-| Never included in the prior regression | `hy_flow_test`, `hy_phased_test`, `hy_oscillate_test`, `hy_compare_test`, `hy_patterns_all_test`, `hy_lengths_test`, `hy_loopback_test` | 7 |
-| Not applicable under `SWITCH_POLICY = 1` (no-drain) | `hy_watchdog_test` *(only applies when overridden to `SWITCH_POLICY = 0`)* | 1 |
-| **Total concrete UVM tests** | *(excluding abstract base classes `hy_base_test`, `hy_pattern_test`)* | **19** |
-
-* Functional coverage (`hy_coverage.svh`) has also **not yet been collected** on `v6` RTL.
-* Note: `tb/env/test.sv`, `tb/env/hy_sva.sv`, and `scripts/run_uvm.sh` all default to `v6` (`SWITCH_POLICY = 1`, `DET_VARIANT = 2`, `ADAPT_MARGIN = 2`), so running `./scripts/run_uvm.sh` in VCS, Xcelium, or Questa executes directly against `v6`.
+* **Coverage tracker (`[COV_HOLES]`)**: `hy_regress_test` hit **68 of 78** tracked bins (**68 of 71 = 95.8%** of `SWITCH_POLICY = 1` applicable bins). The 10 unhit bins are the 7 drain-and-switch FSM transitions (`step.*`, N/A for no-drain) plus 3 boundary cross bins prevented by hysteresis (`xcong.saturated_xy`, `xfull.many_xy`, `xcong.zero_adapt`). Note: Xcelium emitted `*N,COVNSM` because simulator covergroup collection (`-coverage`) was not enabled in the EDA Playground compile options.
 
 ### 8.2 Block-level tests (Icarus Verilog and Verilator)
 
