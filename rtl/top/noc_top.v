@@ -34,12 +34,12 @@
 //                   RUN (no transitions)
 //   DUAL/USE_EWMA/THIGH/TLOW/THRESH_SINGLE   hysteresis_controller variants
 //   WATCHDOG_LIMIT_CYCLES, POST_RESUME_MASK_CYCLES, ENABLE_STATS, DRAIN_CONFIRM
-//   SWITCH_POLICY  0 = global drain-and-switch (default, the v1 baseline: XY <-> adaptive Odd-Even)
-//                  1 = no drain: modes are deterministic Odd-Even (oe_fixed) <-> adaptive Odd-Even,
+//   SWITCH_POLICY  1 = no drain (default, v6 baseline): modes are deterministic Odd-Even <-> adaptive Odd-Even,
 //                      active_mode follows req_mode directly (mode_switch_direct), the injection
 //                      block / ack handshake and the watchdog are unused. XY_ONLY = 1 still means
 //                      plain XY, always.
-//   DET_VARIANT    (SWITCH_POLICY = 1 only) 0 = oe_fixed (v2), 1 = oe_par: source-parity route (v3)
+//                  0 = global drain-and-switch (legacy v1 baseline: XY <-> adaptive Odd-Even)
+//   DET_VARIANT    (SWITCH_POLICY = 1 only) 0 = oe_fixed (v2), 1 = oe_par (v3), 2 = oe_x21 (v5/v6 default)
 // Verilog-2001.
 // =============================================================================
 `include "hysteroc.vh"
@@ -56,10 +56,10 @@ module noc_top #(
     parameter       POST_RESUME_MASK_CYCLES  = `HY_POST_RESUME_MASK_DEFAULT,
     parameter       ENABLE_STATS             = 1,
     parameter       DRAIN_CONFIRM            = 2,
-    parameter       ADAPT_MARGIN             = 0,   // v6: relative bias to the deterministic port in adaptive mode (0 off)
-    parameter       DET_VARIANT              = 0,   // SWITCH_POLICY=1 only: deterministic mode 0 = oe_fixed (v2), 1 = oe_par (v3, source-parity)
-    parameter       SWITCH_POLICY            = 0    // 0: drain-and-switch (XY <-> Odd-Even, v1 baseline)
-                                                    // 1: no drain; non-adaptive mode is deterministic Odd-Even
+    parameter       ADAPT_MARGIN             = 2,   // v6 default: relative bias to the deterministic port in adaptive mode (0 off)
+    parameter       DET_VARIANT              = 2,   // SWITCH_POLICY=1 only: 0 = oe_fixed (v2), 1 = oe_par (v3), 2 = oe_x21 (v5/v6 default)
+    parameter       SWITCH_POLICY            = 1    // 1: no drain (v6 default; non-adaptive mode is deterministic Odd-Even)
+                                                    // 0: drain-and-switch (legacy v1 baseline: XY <-> Odd-Even)
 ) (
     input  wire          clk,
     input  wire          rst_n,

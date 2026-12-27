@@ -4,6 +4,14 @@ This document records the version history of the HYSTERoC project. Entries appea
 
 ---
 
+## v6.3 — Strict v6 Defaults and CI Fix
+
+- **Aligned all defaults to v6**: Updated `noc_top.v`, `noc_router.v`, `route_select.v`, `hy_sva.sv`, and `scripts/run_uvm.sh` to default to `SWITCH_POLICY = 1`, `DET_VARIANT = 2` (`DET_OE = 3`, `oe_x21`), and `ADAPT_MARGIN = 2`. Legacy `v1` drain-and-switch and ablation modes remain selectable via parameter/CLI overrides.
+- **CI fix**: Changed `Makefile` `sim-rtl` from `@sim/*.f` to `-f sim/*.f` for Icarus Verilog compatibility.
+- **Docs**: Updated parameter-default notes in `README.md` and `docs/experiments.md`. Historical `v2` tables remain explicitly labeled as `v2 RTL`.
+
+---
+
 ## v6.2 — v6-Matched Noxim & Verilator Benchmark Suite
 
 - **Noxim extension (`benchmarks/noxim/noxim_v6.patch`)**: Added `HYSTEROC_V6` (global max EWMA `α = 1/8`, `THIGH/TLOW = 160/96`, `oe_x21`, `ADAPT_MARGIN = 2`, deterministic `E→S→W→N` tie-break) plus ablations `HYSTEROC_BASE`, `HYSTEROC_EWMA1T`, `HYSTEROC_RAW1T`, and mode-switch counters for `DYAD`.

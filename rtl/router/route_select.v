@@ -35,7 +35,7 @@
 `include "hysteroc.vh"
 
 module route_select #(
-    parameter ADAPT_MARGIN = 0    // v6: 0 = off. m>0: in adaptive mode keep the deterministic port unless another candidate's neighbour FIFO holds at least m flits fewer
+    parameter ADAPT_MARGIN = 2    // v6 default: 2. 0 = off. m>0: in adaptive mode keep the deterministic port unless another candidate's neighbour FIFO holds at least m flits fewer
 ) (
     input  wire        active_mode,        // 0 = XY, 1 = adaptive Odd-Even
     input  wire [4:0]  xy_port,            // from route_compute

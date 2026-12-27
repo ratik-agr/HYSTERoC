@@ -6,7 +6,7 @@ This document defines the evaluation methodology for HYSTERoC. Follow this proto
 
 ## 1. Configuration points
 
-Evaluate the complete ablation matrix for all reported experimental data. Note the distinction between defaults: `noc_top.v` defaults to `SWITCH_POLICY=0, DET_VARIANT=0, ADAPT_MARGIN=0`, whereas `tb/env/test.sv` and the v6 evaluation baseline use `SWITCH_POLICY=1, DET_VARIANT=2, ADAPT_MARGIN=2` (Point 1′). Always label reported tables with the exact RTL version, parameters, simulator, and seed count.
+Evaluate the complete ablation matrix for all reported experimental data. All entry points (`noc_top.v`, `noc_router.v`, `route_select.v`, `tb/env/test.sv`, `tb/env/hy_sva.sv`, and `scripts/run_uvm.sh`) now default to the v6 no-drain baseline: `SWITCH_POLICY=1, DET_VARIANT=2, ADAPT_MARGIN=2` (Point 1′). Always label reported tables with the exact RTL version, parameters, simulator, and seed count (legacy Point 0–4 drain-and-switch ablations remain selectable by overriding `SWITCH_POLICY=0, DET_VARIANT=0, ADAPT_MARGIN=0`).
 
 | # | Name | `DUAL` | `USE_EWMA` | Thresholds | `SWITCH_POLICY` | Evaluation Purpose |
 |---|---|---|---|---|---|---|

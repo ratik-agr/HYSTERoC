@@ -187,7 +187,7 @@ Signals hold stable while stalled; ready does not depend combinationally on vali
 
 ## 4. Configuration matrix (one DUT, all ablation points)
 
-Top-level parameters of `noc_top` (note: `noc_top.v` defaults to `SWITCH_POLICY=0, DET_VARIANT=0, ADAPT_MARGIN=0`, while the UVM testbench `tb/env/test.sv` and v6 no-drain evaluation baseline default to `SWITCH_POLICY=1, DET_VARIANT=2, ADAPT_MARGIN=2`):
+Top-level parameters of `noc_top` (aligned with the v6 no-drain baseline in `tb/env/test.sv` and `scripts/run_uvm.sh`: `SWITCH_POLICY=1, DET_VARIANT=2, ADAPT_MARGIN=2`):
 
 | Parameter | Default | Function |
 |---|---|---|
@@ -200,9 +200,9 @@ Top-level parameters of `noc_top` (note: `noc_top.v` defaults to `SWITCH_POLICY=
 | `WATCHDOG_LIMIT_CYCLES` | 1000 | Maximum drain duration before timeout (≥ 4) |
 | `POST_RESUME_MASK_CYCLES` | 0 | Cycles to hold controller frozen after switch |
 | `DRAIN_CONFIRM` | 2 | Required idle cycles before `network_drained` asserts |
-| `SWITCH_POLICY` | 0 | 0 = drain-and-switch; 1 = no-drain |
-| `DET_VARIANT` | 0 | No-drain deterministic route: 0 = `oe_fixed`, 1 = `oe_par`, 2 = `oe_x21` |
-| `ADAPT_MARGIN` | 0 | Adaptive bias toward deterministic port (0 = disabled) |
+| `SWITCH_POLICY` | 1 | 1 = no-drain (v6 default); 0 = drain-and-switch (legacy v1) |
+| `DET_VARIANT` | 2 | No-drain deterministic route: 2 = `oe_x21` (v6 default), 1 = `oe_par`, 0 = `oe_fixed` |
+| `ADAPT_MARGIN` | 2 | Adaptive bias toward deterministic port (2 = v6 default, 0 = disabled) |
 | `ENABLE_STATS` | 1 | 0 = remove transition statistics registers |
 
 Four primary evaluation points:

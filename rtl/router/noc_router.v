@@ -43,8 +43,8 @@
 
 module noc_router #(
     parameter SAMPLE_PERIOD = `HY_SAMPLE_PERIOD_DEFAULT,
-    parameter ADAPT_MARGIN  = 0,     // v6 relative bias (0 = off)
-    parameter DET_OE        = 0      // non-adaptive mode: 0 XY, 1 oe_fixed (v2), 2 oe_par (v3), 3 oe_x21 (v5)
+    parameter ADAPT_MARGIN  = 2,     // v6 relative bias default (0 = off)
+    parameter DET_OE        = 3      // non-adaptive mode: 0 XY, 1 oe_fixed (v2), 2 oe_par (v3), 3 oe_x21 (v5/v6 default)
 ) (
     input  wire         clk,
     input  wire         rst_n,

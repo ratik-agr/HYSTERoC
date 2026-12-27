@@ -27,7 +27,7 @@ lint: ## elaborate the full design (synthesisable + bench) with iverilog
 	iverilog -g2005-sv $(INCDIRS) -o /tmp/hysteroc.vvp $(RTL)
 
 sim-rtl: ## elaboration via sim/ file lists (iverilog only)
-	iverilog -g2005-sv $(INCDIRS) -o /tmp/hysteroc.f.vvp @sim/hysteroc.f @sim/hysteroc_bench.f
+	iverilog -g2005-sv $(INCDIRS) -o /tmp/hysteroc.f.vvp -f sim/hysteroc.f -f sim/hysteroc_bench.f
 
 docs: ## check README/docs relative links resolve
 	python3 scripts/check_links.py

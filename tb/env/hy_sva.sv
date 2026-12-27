@@ -10,7 +10,7 @@
     NAME: assert property (@(posedge vif.clk) disable iff (!vif.rst_n) PROP) \
           else begin vif.sva_hit(); $error("SVA %s: %s", `"NAME`", MSG); end
 
-module hy_sva #(parameter SWITCH_POLICY = 0) (hy_if vif);
+module hy_sva #(parameter SWITCH_POLICY = 1) (hy_if vif);
 
     // ---- control plane
     `HY_ASSERT(a_blk_implies_busy, (vif.inject_block_req |-> vif.transition_busy),

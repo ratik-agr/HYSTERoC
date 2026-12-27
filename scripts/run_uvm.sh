@@ -12,14 +12,14 @@
 #   ./scripts/run_uvm.sh --sim xrun   --campaign        # everything, summary
 #
 # DUT options (echoed to the test via UVM config_db; see tb/env/test.sv):
-#   --policy 0|1     SWITCH_POLICY   0 drain-and-switch, 1 no-drain (default 0)
-#   --det 0|1|2      DET_VARIANT     0 oe_fixed, 1 oe_par, 2 oe_x21 (default 0)
+#   --policy 0|1     SWITCH_POLICY   0 drain-and-switch, 1 no-drain (default 1, v6)
+#   --det 0|1|2      DET_VARIANT     0 oe_fixed, 1 oe_par, 2 oe_x21 (default 2, v6)
 #   --dual 0|1       DUAL            1 dual threshold (default 1)
 #   --ewma 0|1       USE_EWMA        1 hysteresis on EWMA value (default 1)
 #   --thigh/--tlow   THIGH/TLOW       160 / 96
 #   --thresh-single  THRESH_SINGLE    128
 #   --xy-only        XY_ONLY=1 (reference point; overrides the rest)
-#   --margin N       ADAPT_MARGIN    0 (v6 relative bias)
+#   --margin N       ADAPT_MARGIN    2 (v6 default relative bias; 0 = off)
 #   --watchdog/--mask/--sample/--drain-confirm/--stats N/0/1/2/1
 #
 # Workload plusargs:
@@ -45,8 +45,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 SIM=vcs; TEST=hy_smoke_test; CAMPAIGN=0
-POLICY=0; DET=0; DUAL=1; EWMA=1; THIGH=160; TLOW=96; THRESH_SINGLE=128
-XY_ONLY=0; MARGIN=0; WATCHDOG=1000; MASK=0; SAMPLE=1; DRAIN_CONFIRM=2; STATS=1
+POLICY=1; DET=2; DUAL=1; EWMA=1; THIGH=160; TLOW=96; THRESH_SINGLE=128
+XY_ONLY=0; MARGIN=2; WATCHDOG=1000; MASK=0; SAMPLE=1; DRAIN_CONFIRM=2; STATS=1
 LOAD=100; CYCLES=5000; PAT=0; TIMEOUT=3000000; ALLPAIRS=0
 
 usage() { sed -n '2,30p' "$0"; }
