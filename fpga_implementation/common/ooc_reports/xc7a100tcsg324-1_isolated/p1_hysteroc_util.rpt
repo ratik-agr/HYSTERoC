@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 27 20:30:58 2026
+| Date         : Sun Dec 27 20:43:36 2026
 | Host         : rohit-nair-LOQ-15IAX9 running 64-bit Ubuntu 26.04.1 LTS
 | Command      : report_utilization -file /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/p1_hysteroc_util.rpt
 | Design       : noc_top_ooc_wrap

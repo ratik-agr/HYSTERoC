@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 27 20:31:04 2026
+| Date         : Sun Dec 27 20:43:43 2026
 | Host         : rohit-nair-LOQ-15IAX9 running 64-bit Ubuntu 26.04.1 LTS
 | Command      : report_timing_summary -file /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/p1_hysteroc_timing.rpt
 | Design       : noc_top_ooc_wrap
@@ -138,10 +138,10 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-     -4.020     -697.310                    902                 7404        0.240        0.000                      0                 7404        3.750        0.000                       0                  2932  
+      0.266        0.000                      0                 7404        0.240        0.000                      0                 7404        5.893        0.000                       0                  2932  
 
 
-Timing constraints are not met.
+All user specified timing constraints are met.
 
 
 ------------------------------------------------------------------------------------------------
@@ -151,7 +151,7 @@ Timing constraints are not met.
 
 Clock   Waveform(ns)       Period(ns)      Frequency(MHz)
 -----   ------------       ----------      --------------
-sysclk  {0.000 5.000}      10.000          100.000         
+sysclk  {0.000 7.143}      14.286          69.999          
 
 
 ------------------------------------------------------------------------------------------------
@@ -161,7 +161,7 @@ sysclk  {0.000 5.000}      10.000          100.000
 
 Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-sysclk             -4.020     -697.310                    902                 7404        0.240        0.000                      0                 7404        3.750        0.000                       0                  2932  
+sysclk              0.266        0.000                      0                 7404        0.240        0.000                      0                 7404        5.893        0.000                       0                  2932  
 
 
 ------------------------------------------------------------------------------------------------
@@ -192,26 +192,26 @@ Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing 
 From Clock:  sysclk
   To Clock:  sysclk
 
-Setup :          902  Failing Endpoints,  Worst Slack       -4.020ns,  Total Violation     -697.310ns
+Setup :            0  Failing Endpoints,  Worst Slack        0.266ns,  Total Violation        0.000ns
 Hold  :            0  Failing Endpoints,  Worst Slack        0.240ns,  Total Violation        0.000ns
-PW    :            0  Failing Endpoints,  Worst Slack        3.750ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        5.893ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (VIOLATED) :        -4.020ns  (required time - arrival time)
+Slack (MET) :             0.266ns  (required time - arrival time)
   Source:                 u_dut/g_y[2].g_x[2].u_router/g_in[0].u_fifo/rd_ptr_reg[0]/C
-                            (rising edge-triggered cell FDRE clocked by sysclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+                            (rising edge-triggered cell FDRE clocked by sysclk  {rise@0.000ns fall@7.143ns period=14.286ns})
   Destination:            u_dut/g_drain_switch.u_ctrl/mask_cnt_reg[0]/CE
-                            (rising edge-triggered cell FDRE clocked by sysclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+                            (rising edge-triggered cell FDRE clocked by sysclk  {rise@0.000ns fall@7.143ns period=14.286ns})
   Path Group:             sysclk
   Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            10.000ns  (sysclk rise@10.000ns - sysclk rise@0.000ns)
+  Requirement:            14.286ns  (sysclk rise@14.286ns - sysclk rise@0.000ns)
   Data Path Delay:        13.734ns  (logic 2.509ns (18.269%)  route 11.225ns (81.731%))
   Logic Levels:           15  (LUT4=1 LUT5=3 LUT6=10 RAMD32=1)
   Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Destination Clock Delay (DCD):    0.924ns = ( 15.210 - 14.286 ) 
     Source Clock Delay      (SCD):    0.973ns
     Clock Pessimism Removal (CPR):    0.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
@@ -263,18 +263,18 @@ Slack (VIOLATED) :        -4.020ns  (required time - arrival time)
                          FDRE                                         r  u_dut/g_drain_switch.u_ctrl/mask_cnt_reg[0]/CE
   -------------------------------------------------------------------    -------------------
 
-                         (clock sysclk rise edge)    10.000    10.000 r  
-                                                      0.000    10.000 r  clk (IN)
-                         net (fo=2931, unset)         0.924    10.924    u_dut/g_drain_switch.u_ctrl/clk
+                         (clock sysclk rise edge)    14.286    14.286 r  
+                                                      0.000    14.286 r  clk (IN)
+                         net (fo=2931, unset)         0.924    15.210    u_dut/g_drain_switch.u_ctrl/clk
                          FDRE                                         r  u_dut/g_drain_switch.u_ctrl/mask_cnt_reg[0]/C
-                         clock pessimism              0.000    10.924    
-                         clock uncertainty           -0.035    10.889    
-                         FDRE (Setup_fdre_C_CE)      -0.202    10.687    u_dut/g_drain_switch.u_ctrl/mask_cnt_reg[0]
+                         clock pessimism              0.000    15.210    
+                         clock uncertainty           -0.035    15.175    
+                         FDRE (Setup_fdre_C_CE)      -0.202    14.973    u_dut/g_drain_switch.u_ctrl/mask_cnt_reg[0]
   -------------------------------------------------------------------
-                         required time                         10.687    
+                         required time                         14.973    
                          arrival time                         -14.707    
   -------------------------------------------------------------------
-                         slack                                 -4.020    
+                         slack                                  0.266    
 
 
 
@@ -284,9 +284,9 @@ Min Delay Paths
 --------------------------------------------------------------------------------------
 Slack (MET) :             0.240ns  (arrival time - required time)
   Source:                 u_dut/g_y[0].g_x[0].u_router/g_in[1].u_fifo/wr_ptr_reg[1]/C
-                            (rising edge-triggered cell FDRE clocked by sysclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+                            (rising edge-triggered cell FDRE clocked by sysclk  {rise@0.000ns fall@7.143ns period=14.286ns})
   Destination:            u_dut/g_y[0].g_x[0].u_router/g_in[1].u_fifo/mem_reg_0_3_0_5/RAMA/WADR1
-                            (rising edge-triggered cell RAMD32 clocked by sysclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+                            (rising edge-triggered cell RAMD32 clocked by sysclk  {rise@0.000ns fall@7.143ns period=14.286ns})
   Path Group:             sysclk
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (sysclk rise@0.000ns - sysclk rise@0.000ns)
@@ -329,14 +329,14 @@ Slack (MET) :             0.240ns  (arrival time - required time)
 Pulse Width Checks
 --------------------------------------------------------------------------------------
 Clock Name:         sysclk
-Waveform(ns):       { 0.000 5.000 }
-Period(ns):         10.000
+Waveform(ns):       { 0.000 7.143 }
+Period(ns):         14.286
 Sources:            { clk }
 
 Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
-Min Period        n/a     FDRE/C      n/a            1.000         10.000      9.000                u_dut/g_drain_switch.u_ctrl/FSM_sequential_state_reg[0]/C
-Low Pulse Width   Slow    RAMD32/CLK  n/a            1.250         5.000       3.750                u_dut/g_y[0].g_x[0].u_router/g_in[1].u_fifo/mem_reg_0_3_0_5/RAMA/CLK
-High Pulse Width  Slow    RAMD32/CLK  n/a            1.250         5.000       3.750                u_dut/g_y[0].g_x[0].u_router/g_in[1].u_fifo/mem_reg_0_3_0_5/RAMA/CLK
+Min Period        n/a     FDRE/C      n/a            1.000         14.286      13.286               u_dut/g_drain_switch.u_ctrl/FSM_sequential_state_reg[0]/C
+Low Pulse Width   Slow    RAMD32/CLK  n/a            1.250         7.143       5.893                u_dut/g_y[0].g_x[0].u_router/g_in[1].u_fifo/mem_reg_0_3_0_5/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            1.250         7.143       5.893                u_dut/g_y[0].g_x[0].u_router/g_in[1].u_fifo/mem_reg_0_3_0_5/RAMA/CLK
 
 
 

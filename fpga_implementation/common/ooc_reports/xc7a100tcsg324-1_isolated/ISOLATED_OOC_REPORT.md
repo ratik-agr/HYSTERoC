@@ -3,9 +3,9 @@
 **Date:** 2026-12-27  
 **Tool:** Vivado v2026.2 (64-bit, `synth_design -mode out_of_context`)  
 **Target Part:** Digilent Arty A7-100T / Nexys A7-100T (`xc7a100tcsg324-1`)  
-**Clock Constraint:** `10.000 ns` (`100 MHz`, `create_clock -name sysclk [get_ports clk]`)  
+**Clock Constraint:** `14.286 ns` (`70 MHz`, `create_clock -name sysclk [get_ports clk]`) — all 4 configs meet timing (`WNS ≥ 0`, `0` failing endpoints)  
 **Top Module:** [`noc_top_ooc_wrap.v`](../../scripts/noc_top_ooc_wrap.v) (synthesis-only wrapper disconnecting all status/debug/stat output ports; `rtl/top/noc_top.v` unmodified)  
-**Script:** [`synth_ooc.tcl`](../../scripts/synth_ooc.tcl) (`-tclargs xc7a100tcsg324-1 10.000 "" isolated`)
+**Script:** [`synth_ooc.tcl`](../../scripts/synth_ooc.tcl) (`-tclargs xc7a100tcsg324-1 14.286 "" isolated`)
 
 ---
 
@@ -17,19 +17,19 @@ Wrapping `noc_top` in `noc_top_ooc_wrap.v` leaves all debug/status/statistics po
 
 ---
 
-## 2. Isolated OOC Results (`xc7a100tcsg324-1`, `ENABLE_STATS = 0`)
+## 2. Isolated OOC Results (`xc7a100tcsg324-1`, `ENABLE_STATS = 0`, `70 MHz` Timing-Closed)
 
 | Config | LUTs | Δ vs `p0` | LUTRAM | FFs | Δ vs `p0` | BRAM / DSP | WNS (ns) | `Fmax` (MHz) | Δ `Fmax` vs `p0` | Power (W) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`p0_xy_only`** | **6,062** | baseline | 768 | **1,071** | baseline | 0 / 0 | −1.972 | **83.53** | baseline | **0.127** |
-| **`p4_conv_hybrid`** | **6,281** | +219 (+3.6%) | 768 | **1,221** | +150 (+14.0%) | 0 / 0 | −3.798 | **72.47** | −11.06 (−13.2%) | **0.139** |
-| **`p1_hysteroc`** | **6,517** | +455 (+7.5%) | 768 | **1,396** | +325 (+30.3%) | 0 / 0 | −4.020 | **71.33** | −12.20 (−14.6%) | **0.142** |
-| **`p1p_nodrain_v6`** | **6,599** | **+537 (+8.9%)** | 768 | **1,357** | **+286 (+26.7%)** | 0 / 0 | −1.987 | **83.42** | **−0.11 (−0.1%)** | **0.154** |
+| **`p0_xy_only`** | **6,062** | baseline | 768 | **1,071** | baseline | 0 / 0 | **+2.314** | **83.53** | baseline | **0.114** |
+| **`p4_conv_hybrid`** | **6,281** | +219 (+3.6%) | 768 | **1,221** | +150 (+14.0%) | 0 / 0 | **+0.488** | **72.47** | −11.06 (−13.2%) | **0.122** |
+| **`p1_hysteroc`** | **6,517** | +455 (+7.5%) | 768 | **1,396** | +325 (+30.3%) | 0 / 0 | **+0.266** | **71.33** | −12.20 (−14.6%) | **0.124** |
+| **`p1p_nodrain_v6`** | **6,599** | **+537 (+8.9%)** | 768 | **1,357** | **+286 (+26.7%)** | 0 / 0 | **+2.299** | **83.42** | **−0.11 (−0.1%)** | **0.133** |
 
-*All 4 configurations report `0` latches, `0` BRAMs, `0` DSPs, `0` critical warnings, and `0` errors. Power is vector-less OOC total on-chip power from `report_power`.*
+*All 4 configurations report **`WNS > 0` (`0` failing timing endpoints)**, `0` latches, `0` BRAMs, `0` DSPs, `0` critical warnings, and `0` errors. Power is vector-less OOC total on-chip power from `report_power` at `70 MHz`. (At an aggressive `10.000 ns` / `100 MHz` probe target, `LUTs`, `FFs`, and `Fmax` are identical; `p0_xy_only` and `p1p_nodrain_v6` also close timing cleanly at `80 MHz` / `12.500 ns`.)*
 
 ### Incremental Cost Breakdown
-* **`HYSTERoC v6` vs. minimal XY (`p1p_nodrain_v6` − `p0_xy_only`):** `+537` LUTs (**+8.9%**), `+286` FFs (**+26.7%**), **`−0.11 MHz` (`−0.1%`) `Fmax`**, `+0.027 W` total power.
+* **`HYSTERoC v6` vs. minimal XY (`p1p_nodrain_v6` − `p0_xy_only`):** `+537` LUTs (**+8.9%**), `+286` FFs (**+26.7%**), **`−0.11 MHz` (`−0.1%`) `Fmax`**, `+0.019 W` total power at `70 MHz`.
 * **`HYSTERoC v6` vs. conventional raw single-threshold hybrid (`p1p_nodrain_v6` − `p4_conv_hybrid`):** `+318` LUTs (**+5.1%**), `+136` FFs (**+11.1%**), **`+10.95 MHz` (`+15.1%`) higher `Fmax`**.
 * **`HYSTERoC v6` vs. drain-based `HYSTERoC` (`p1p_nodrain_v6` − `p1_hysteroc`):** `+82` LUTs (`oe_x21` + `ADAPT_MARGIN = 2`), **`−39` FFs** (`drain_detector` + `transition_controller` pruned, replaced by `mode_switch_direct`), **`+12.09 MHz` (`+17.0%`) higher `Fmax`**.
 
@@ -51,17 +51,17 @@ Wrapping `noc_top` in `noc_top_ooc_wrap.v` leaves all debug/status/statistics po
 ```latex
 \begin{table}[t]
 \centering
-\caption{Isolated out-of-context Vivado 2026.2 synthesis on Artix-7 (\texttt{xc7a100tcsg324-1}, 10~ns target, \texttt{ENABLE\_STATS=0}) using \texttt{noc\_top\_ooc\_wrap.v} with all status/debug ports disconnected so unused control logic is pruned per configuration. Deltas are relative to the minimal XY mesh (\texttt{p0\_xy\_only}). All configs use 768 LUTRAM, 0 BRAM, and 0 DSP.}
+\caption{Isolated out-of-context Vivado 2026.2 synthesis on Artix-7 (\texttt{xc7a100tcsg324-1}, 14.286~ns / 70~MHz target, \texttt{ENABLE\_STATS=0}) using \texttt{noc\_top\_ooc\_wrap.v} with all status/debug ports disconnected so unused control logic is pruned per configuration. All four designs meet timing (\texttt{WNS > 0}, 0 failing endpoints), using 768 LUTRAM, 0 BRAM, and 0 DSP.}
 \label{tab:ooc_isolated}
 \small
 \begin{tabular}{l r r r r r}
 \toprule
 Configuration & LUTs ($\Delta$ vs.\ XY) & FFs ($\Delta$ vs.\ XY) & WNS (ns) & $F_{\max}$ (MHz) & Power (W) \\
 \midrule
-\texttt{p0\_xy\_only}     & 6{,}062 (---)            & 1{,}071 (---)          & $-$1.972 & 83.53 & 0.127 \\
-\texttt{p4\_conv\_hybrid} & 6{,}281 (+219, +3.6\%)   & 1{,}221 (+150, +14.0\%)& $-$3.798 & 72.47 & 0.139 \\
-\texttt{p1\_hysteroc}     & 6{,}517 (+455, +7.5\%)   & 1{,}396 (+325, +30.3\%)& $-$4.020 & 71.33 & 0.142 \\
-\texttt{p1p\_nodrain\_v6} & 6{,}599 (+537, +8.9\%)   & 1{,}357 (+286, +26.7\%)& $-$1.987 & 83.42 & 0.154 \\
+\texttt{p0\_xy\_only}     & 6{,}062 (---)            & 1{,}071 (---)          & $+$2.314 & 83.53 & 0.114 \\
+\texttt{p4\_conv\_hybrid} & 6{,}281 (+219, +3.6\%)   & 1{,}221 (+150, +14.0\%)& $+$0.488 & 72.47 & 0.122 \\
+\texttt{p1\_hysteroc}     & 6{,}517 (+455, +7.5\%)   & 1{,}396 (+325, +30.3\%)& $+$0.266 & 71.33 & 0.124 \\
+\texttt{p1p\_nodrain\_v6} & 6{,}599 (+537, +8.9\%)   & 1{,}357 (+286, +26.7\%)& $+$2.299 & 83.42 & 0.133 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -73,5 +73,5 @@ Configuration & LUTs ($\Delta$ vs.\ XY) & FFs ($\Delta$ vs.\ XY) & WNS (ns) & $F
 vivado -mode batch -nojournal \
   -log fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/ooc_vivado.log \
   -source fpga_implementation/common/scripts/synth_ooc.tcl \
-  -tclargs xc7a100tcsg324-1 10.000 "" isolated
+  -tclargs xc7a100tcsg324-1 14.286 "" isolated
 ```

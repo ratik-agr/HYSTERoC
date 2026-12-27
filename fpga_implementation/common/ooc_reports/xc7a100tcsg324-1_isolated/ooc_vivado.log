@@ -4,23 +4,23 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
 # IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
 # SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
-# Start of session at: Sun Dec 27 20:22:38 2026
-# Process ID         : 78145
-# Current directory  : /tmp/vivado_ooc_isolated
-# Command line       : vivado -mode batch -nojournal -log /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/ooc_vivado.log -source /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/scripts/synth_ooc.tcl -tclargs xc7a100tcsg324-1 10.000  isolated
+# Start of session at: Sun Dec 27 20:35:15 2026
+# Process ID         : 79158
+# Current directory  : /tmp/vivado_ooc_isolated_70m
+# Command line       : vivado -mode batch -nojournal -log /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/ooc_vivado.log -source /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/scripts/synth_ooc.tcl -tclargs xc7a100tcsg324-1 14.286  isolated
 # Log file           : /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/ooc_vivado.log
 # Journal file       : 
 # Running On         : rohit-nair-LOQ-15IAX9
 # Platform           : Ubuntu
 # Operating System   : Ubuntu 26.04.1 LTS
 # Processor Detail   : 12th Gen Intel(R) Core(TM) i5-12450HX
-# CPU Frequency      : 3182.270 MHz
+# CPU Frequency      : 2966.834 MHz
 # CPU Physical cores : 8
 # CPU Logical cores  : 12
 # Host memory        : 15919 MB
 # Swap memory        : 25139 MB
 # Total Virtual      : 41059 MB
-# Available Virtual  : 35636 MB
+# Available Virtual  : 35698 MB
 #-----------------------------------------------------------
 source /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/scripts/synth_ooc.tcl
 # set script_dir [file dirname [file normalize [info script]]]
@@ -136,9 +136,9 @@ Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a10
 INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a100t'
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 78175
+INFO: [Synth 8-7075] Helper process launched with PID 79188
 ---------------------------------------------------------------------------------
-Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2323.184 ; gain = 528.367 ; free physical = 4713 ; free virtual = 32735
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2323.875 ; gain = 531.062 ; free physical = 4796 ; free virtual = 32786
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'noc_top_ooc_wrap' [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/scripts/noc_top_ooc_wrap.v:21]
 	Parameter XY_ONLY bound to: 1 - type: integer 
@@ -227,10 +227,10 @@ WARNING: [Synth 8-7129] Port head_data[2] in module packet_tracker is either unc
 WARNING: [Synth 8-7129] Port head_data[1] in module packet_tracker is either unconnected or has no load [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/rtl/router/packet_tracker.v:40]
 WARNING: [Synth 8-7129] Port head_data[0] in module packet_tracker is either unconnected or has no load [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/rtl/router/packet_tracker.v:40]
 ---------------------------------------------------------------------------------
-Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2424.121 ; gain = 629.305 ; free physical = 4540 ; free virtual = 32612
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2431.812 ; gain = 639.000 ; free physical = 4612 ; free virtual = 32651
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2438.965 ; gain = 644.148 ; free physical = 4538 ; free virtual = 32609
+Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2446.656 ; gain = 653.844 ; free physical = 4613 ; free virtual = 32651
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -238,7 +238,7 @@ Start Loading Part and Timing Information
 Loading part: xc7a100tcsg324-1
 INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2438.965 ; gain = 644.148 ; free physical = 4538 ; free virtual = 32610
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2446.656 ; gain = 653.844 ; free physical = 4613 ; free virtual = 32652
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'transition_controller'
 ---------------------------------------------------------------------------------------------------
@@ -254,7 +254,7 @@ INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'trans
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'transition_controller'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2471.887 ; gain = 677.070 ; free physical = 4498 ; free virtual = 32573
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2471.578 ; gain = 678.766 ; free physical = 4582 ; free virtual = 32624
 ---------------------------------------------------------------------------------
 No constraint files found.
 ---------------------------------------------------------------------------------
@@ -332,7 +332,7 @@ WARNING: [Synth 8-13374] Removed Unreachable instance u_dut/\g_y[3].g_x[2].u_rou
 WARNING: [Synth 8-13374] Removed Unreachable instance u_dut/\g_y[3].g_x[3].u_router /i_1 containing BRAMs/URAMs in constant propagation
 WARNING: [Synth 8-13374] Removed Unreachable instance u_dut/\g_y[3].g_x[3].u_router /i_2 containing BRAMs/URAMs in constant propagation
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:28 ; elapsed = 00:02:29 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2154 ; free virtual = 30165
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:26 ; elapsed = 00:02:28 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2270 ; free virtual = 30271
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -417,7 +417,7 @@ No constraint files found.
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:02:30 ; elapsed = 00:02:31 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2153 ; free virtual = 30163
+Finished Timing Optimization : Time (s): cpu = 00:02:28 ; elapsed = 00:02:29 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2269 ; free virtual = 30271
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -500,7 +500,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:02:32 ; elapsed = 00:02:33 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2156 ; free virtual = 30166
+Finished Technology Mapping : Time (s): cpu = 00:02:30 ; elapsed = 00:02:31 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2268 ; free virtual = 30271
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -518,37 +518,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:02:34 ; elapsed = 00:02:35 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2163 ; free virtual = 30174
+Finished IO Insertion : Time (s): cpu = 00:02:32 ; elapsed = 00:02:34 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2267 ; free virtual = 30270
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:02:34 ; elapsed = 00:02:35 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2165 ; free virtual = 30176
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:32 ; elapsed = 00:02:34 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2267 ; free virtual = 30270
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:34 ; elapsed = 00:02:35 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2166 ; free virtual = 30177
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:32 ; elapsed = 00:02:34 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2269 ; free virtual = 30272
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:02:34 ; elapsed = 00:02:36 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2165 ; free virtual = 30176
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2269 ; free virtual = 30273
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:02:34 ; elapsed = 00:02:36 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2165 ; free virtual = 30176
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2270 ; free virtual = 30273
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:02:34 ; elapsed = 00:02:36 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2165 ; free virtual = 30176
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2271 ; free virtual = 30274
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -842,44 +842,44 @@ Report Instance Areas:
 |260   |    u_drain                  |drain_detector          |     9|
 +------+-----------------------------+------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:02:34 ; elapsed = 00:02:36 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2163 ; free virtual = 30174
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2267 ; free virtual = 30270
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 42 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:02:34 ; elapsed = 00:02:36 . Memory (MB): peak = 4954.160 ; gain = 3159.344 ; free physical = 2163 ; free virtual = 30174
-Synthesis Optimization Complete : Time (s): cpu = 00:02:34 ; elapsed = 00:02:36 . Memory (MB): peak = 4954.168 ; gain = 3159.344 ; free physical = 2163 ; free virtual = 30174
-INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4954.168 ; gain = 0.000 ; free physical = 2163 ; free virtual = 30174 . Actual Allocated Memory (MB) = 1391.25 ; Actual Memory Gain (MB) = 0.71 .
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 4953.883 ; gain = 3161.070 ; free physical = 2267 ; free virtual = 30270
+Synthesis Optimization Complete : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 4953.891 ; gain = 3161.070 ; free physical = 2267 ; free virtual = 30270
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4953.891 ; gain = 0.000 ; free physical = 2266 ; free virtual = 30269 . Actual Allocated Memory (MB) = 1391.25 ; Actual Memory Gain (MB) = 0.71 .
 INFO: [Project 1-571] Translating synthesized netlist
-INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.31 . Memory (MB): peak = 4954.168 ; gain = 0.000 ; free physical = 2327 ; free virtual = 30338 . Actual Allocated Memory (MB) = 1409.02 ; Actual Memory Gain (MB) = 17.47 .
-INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4954.168 ; gain = 0.000 ; free physical = 2327 ; free virtual = 30338 . Actual Allocated Memory (MB) = 1409.02 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.31 . Memory (MB): peak = 4954.168 ; gain = 0.000 ; free physical = 2327 ; free virtual = 30338 . Actual Allocated Memory (MB) = 1409.02 ; Actual Memory Gain (MB) = 17.47 .
-INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4954.168 ; gain = 0.000 ; free physical = 2327 ; free virtual = 30338 . Actual Allocated Memory (MB) = 1409.02 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4954.168 ; gain = 0.000 ; free physical = 2327 ; free virtual = 30338 . Actual Allocated Memory (MB) = 1409.02 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.3 . Memory (MB): peak = 4953.891 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1409.02 ; Actual Memory Gain (MB) = 17.47 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4953.891 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1409.02 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.3 . Memory (MB): peak = 4953.891 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1409.02 ; Actual Memory Gain (MB) = 17.47 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4953.891 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1409.02 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4953.891 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1409.02 ; Actual Memory Gain (MB) = 0.00 .
 INFO: [Constraints 18-14654] Skipping HD inserted LUT1 Buffers
-Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5002.184 ; gain = 48.016 ; free physical = 2327 ; free virtual = 30339
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5001.906 ; gain = 48.016 ; free physical = 2422 ; free virtual = 30426
 INFO: [Netlist 29-17] Analyzing 200 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
-INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.08 . Memory (MB): peak = 5002.184 ; gain = 0.000 ; free physical = 2329 ; free virtual = 30341 . Actual Allocated Memory (MB) = 1413.23 ; Actual Memory Gain (MB) = 2.31 .
-INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5002.184 ; gain = 0.000 ; free physical = 2330 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1414.21 ; Actual Memory Gain (MB) = 0.98 .
-INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.12 . Memory (MB): peak = 5002.184 ; gain = 0.000 ; free physical = 2330 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1414.71 ; Actual Memory Gain (MB) = 3.80 .
-INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.5 . Memory (MB): peak = 5002.184 ; gain = 48.016 ; free physical = 2330 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1414.71 ; Actual Memory Gain (MB) = 24.18 .
-INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5002.184 ; gain = 0.000 ; free physical = 2330 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1414.71 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:00.68 ; elapsed = 00:00:00.68 . Memory (MB): peak = 5002.184 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1431.10 ; Actual Memory Gain (MB) = 16.39 .
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.09 . Memory (MB): peak = 5001.906 ; gain = 0.000 ; free physical = 2422 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1413.21 ; Actual Memory Gain (MB) = 2.31 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 5001.906 ; gain = 0.000 ; free physical = 2421 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1414.19 ; Actual Memory Gain (MB) = 0.98 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.13 . Memory (MB): peak = 5001.906 ; gain = 0.000 ; free physical = 2411 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1414.70 ; Actual Memory Gain (MB) = 3.80 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.51 . Memory (MB): peak = 5001.906 ; gain = 48.016 ; free physical = 2411 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1414.69 ; Actual Memory Gain (MB) = 24.16 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5001.906 ; gain = 0.000 ; free physical = 2411 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1414.69 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:00.67 ; elapsed = 00:00:00.67 . Memory (MB): peak = 5001.906 ; gain = 0.000 ; free physical = 2411 ; free virtual = 30427 . Actual Allocated Memory (MB) = 1431.08 ; Actual Memory Gain (MB) = 16.39 .
 INFO: [Project 1-570] Preparing netlist for logic optimization
-INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5002.184 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1431.10 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00.26 ; elapsed = 00:00:00.26 . Memory (MB): peak = 5012.723 ; gain = 10.539 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1521.66 ; Actual Memory Gain (MB) = 90.57 .
-INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5012.723 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1521.66 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5012.723 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30345 . Actual Allocated Memory (MB) = 1521.67 ; Actual Memory Gain (MB) = 0.01 .
-INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00.26 ; elapsed = 00:00:00.08 . Memory (MB): peak = 5068.750 ; gain = 56.027 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1522.37 ; Actual Memory Gain (MB) = 0.70 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00.23 ; elapsed = 00:00:00.22 . Memory (MB): peak = 5068.750 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30345 . Actual Allocated Memory (MB) = 1522.37 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.750 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30345 . Actual Allocated Memory (MB) = 1522.37 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.750 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30345 . Actual Allocated Memory (MB) = 1522.37 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.750 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30345 . Actual Allocated Memory (MB) = 1522.37 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.750 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30345 . Actual Allocated Memory (MB) = 1522.37 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5001.906 ; gain = 0.000 ; free physical = 2411 ; free virtual = 30427 . Actual Allocated Memory (MB) = 1431.08 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.27 . Memory (MB): peak = 5012.445 ; gain = 10.539 ; free physical = 2409 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1521.65 ; Actual Memory Gain (MB) = 90.57 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5012.445 ; gain = 0.000 ; free physical = 2409 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1521.65 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5012.445 ; gain = 0.000 ; free physical = 2409 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1521.65 ; Actual Memory Gain (MB) = 0.01 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00.28 ; elapsed = 00:00:00.08 . Memory (MB): peak = 5068.473 ; gain = 56.027 ; free physical = 2409 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1522.35 ; Actual Memory Gain (MB) = 0.70 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00.22 ; elapsed = 00:00:00.22 . Memory (MB): peak = 5068.473 ; gain = 0.000 ; free physical = 2409 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1522.35 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.473 ; gain = 0.000 ; free physical = 2409 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1522.35 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.473 ; gain = 0.000 ; free physical = 2409 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1522.35 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.473 ; gain = 0.000 ; free physical = 2409 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1522.35 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.473 ; gain = 0.000 ; free physical = 2409 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1522.35 ; Actual Memory Gain (MB) = 0.00 .
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.05 . Memory (MB): peak = 5068.750 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1522.92 ; Actual Memory Gain (MB) = 0.54 .
-INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:00.83 ; elapsed = 00:00:00.64 . Memory (MB): peak = 5068.750 ; gain = 66.566 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1522.92 ; Actual Memory Gain (MB) = 91.82 .
-INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.750 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1522.99 ; Actual Memory Gain (MB) = 0.04 .
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5068.750 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30344
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 5068.473 ; gain = 0.000 ; free physical = 2408 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1522.90 ; Actual Memory Gain (MB) = 0.54 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:00.85 ; elapsed = 00:00:00.65 . Memory (MB): peak = 5068.473 ; gain = 66.566 ; free physical = 2408 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1522.90 ; Actual Memory Gain (MB) = 91.82 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.473 ; gain = 0.000 ; free physical = 2408 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1522.97 ; Actual Memory Gain (MB) = 0.04 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5068.473 ; gain = 0.000 ; free physical = 2408 ; free virtual = 30425
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 192 instances were transformed.
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 192 instances
@@ -888,15 +888,15 @@ Synth Design complete | Checksum: ea158567
 INFO: [Common 17-83] Releasing license: Vivado_Synthesis
 70 Infos, 42 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:02:39 ; elapsed = 00:02:39 . Memory (MB): peak = 5068.785 ; gain = 3276.938 ; free physical = 2330 ; free virtual = 30344
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 4444.775; main = 4300.330; forked = 347.884
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6081.734; main = 5068.754; forked = 1127.570
+synth_design: Time (s): cpu = 00:02:38 ; elapsed = 00:02:37 . Memory (MB): peak = 5068.508 ; gain = 3279.664 ; free physical = 2407 ; free virtual = 30424
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 4445.393; main = 4301.410; forked = 347.877
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6081.461; main = 5068.477; forked = 1127.574
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
 INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
 WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
 Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
-report_timing_summary: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 5068.785 ; gain = 0.000 ; free physical = 2311 ; free virtual = 30340
+report_timing_summary: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 5068.508 ; gain = 0.000 ; free physical = 2400 ; free virtual = 30415
 Command: report_power -file /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/p0_xy_only_power.rpt
 Running Vector-less Activity Propagation...
 
@@ -918,7 +918,7 @@ Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a10
 INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a100t'
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 ---------------------------------------------------------------------------------
-Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2172 ; free virtual = 30187
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2222 ; free virtual = 30229
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'noc_top_ooc_wrap' [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/scripts/noc_top_ooc_wrap.v:21]
 	Parameter XY_ONLY bound to: 0 - type: integer 
@@ -1007,17 +1007,17 @@ WARNING: [Synth 8-7129] Port head_data[2] in module packet_tracker is either unc
 WARNING: [Synth 8-7129] Port head_data[1] in module packet_tracker is either unconnected or has no load [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/rtl/router/packet_tracker.v:40]
 WARNING: [Synth 8-7129] Port head_data[0] in module packet_tracker is either unconnected or has no load [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/rtl/router/packet_tracker.v:40]
 ---------------------------------------------------------------------------------
-Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2167 ; free virtual = 30184
+Finished Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2212 ; free virtual = 30220
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2167 ; free virtual = 30183
+Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2212 ; free virtual = 30220
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2167 ; free virtual = 30184
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2212 ; free virtual = 30220
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'transition_controller'
 ---------------------------------------------------------------------------------------------------
@@ -1033,7 +1033,7 @@ INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'trans
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'transition_controller'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2132 ; free virtual = 30153
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2209 ; free virtual = 30222
 ---------------------------------------------------------------------------------
 No constraint files found.
 ---------------------------------------------------------------------------------
@@ -1111,7 +1111,7 @@ WARNING: [Synth 8-13374] Removed Unreachable instance u_dut/\g_y[3].g_x[2].u_rou
 WARNING: [Synth 8-13374] Removed Unreachable instance u_dut/\g_y[3].g_x[3].u_router /i_1 containing BRAMs/URAMs in constant propagation
 WARNING: [Synth 8-13374] Removed Unreachable instance u_dut/\g_y[3].g_x[3].u_router /i_2 containing BRAMs/URAMs in constant propagation
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:26 ; elapsed = 00:02:27 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2255 ; free virtual = 30260
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:28 ; elapsed = 00:02:29 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2254 ; free virtual = 30261
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -1196,7 +1196,7 @@ No constraint files found.
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:02:29 ; elapsed = 00:02:29 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2208 ; free virtual = 30225
+Finished Timing Optimization : Time (s): cpu = 00:02:30 ; elapsed = 00:02:31 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2267 ; free virtual = 30267
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -1279,7 +1279,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:02:31 ; elapsed = 00:02:32 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2209 ; free virtual = 30225
+Finished Technology Mapping : Time (s): cpu = 00:02:32 ; elapsed = 00:02:33 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2255 ; free virtual = 30259
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -1297,37 +1297,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2223 ; free virtual = 30233
+Finished IO Insertion : Time (s): cpu = 00:02:34 ; elapsed = 00:02:35 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2255 ; free virtual = 30254
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2222 ; free virtual = 30232
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:35 ; elapsed = 00:02:35 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2254 ; free virtual = 30254
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2223 ; free virtual = 30234
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:35 ; elapsed = 00:02:36 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2254 ; free virtual = 30254
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2223 ; free virtual = 30233
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:35 ; elapsed = 00:02:36 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2254 ; free virtual = 30254
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2224 ; free virtual = 30235
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:35 ; elapsed = 00:02:36 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2254 ; free virtual = 30254
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:02:34 ; elapsed = 00:02:34 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2223 ; free virtual = 30234
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:35 ; elapsed = 00:02:36 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2254 ; free virtual = 30254
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -1355,43 +1355,43 @@ Report Cell Usage:
 |10    |FDSE   |     1|
 +------+-------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:02:34 ; elapsed = 00:02:34 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2224 ; free virtual = 30235
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:35 ; elapsed = 00:02:36 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2254 ; free virtual = 30254
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 42 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:02:34 ; elapsed = 00:02:34 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2224 ; free virtual = 30235
-Synthesis Optimization Complete : Time (s): cpu = 00:02:34 ; elapsed = 00:02:34 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2224 ; free virtual = 30235
-INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2224 ; free virtual = 30235 . Actual Allocated Memory (MB) = 1449.19 ; Actual Memory Gain (MB) = 0.02 .
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:35 ; elapsed = 00:02:36 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2253 ; free virtual = 30254
+Synthesis Optimization Complete : Time (s): cpu = 00:02:35 ; elapsed = 00:02:36 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2253 ; free virtual = 30254
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2253 ; free virtual = 30254 . Actual Allocated Memory (MB) = 1449.17 ; Actual Memory Gain (MB) = 0.02 .
 INFO: [Project 1-571] Translating synthesized netlist
-INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.29 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2362 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1467.04 ; Actual Memory Gain (MB) = 17.85 .
-INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2362 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1467.04 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.29 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2362 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1467.04 ; Actual Memory Gain (MB) = 17.85 .
-INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2362 ; free virtual = 30376 . Actual Allocated Memory (MB) = 1467.04 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2362 ; free virtual = 30376 . Actual Allocated Memory (MB) = 1467.04 ; Actual Memory Gain (MB) = 0.00 .
-Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2354 ; free virtual = 30376
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.28 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2425 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1467.02 ; Actual Memory Gain (MB) = 17.85 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2425 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1467.02 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.28 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2425 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1467.02 ; Actual Memory Gain (MB) = 17.85 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2425 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1467.02 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2425 ; free virtual = 30426 . Actual Allocated Memory (MB) = 1467.02 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2424 ; free virtual = 30425
 INFO: [Netlist 29-17] Analyzing 217 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
-INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.09 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2352 ; free virtual = 30374 . Actual Allocated Memory (MB) = 1469.75 ; Actual Memory Gain (MB) = 2.30 .
-INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2352 ; free virtual = 30374 . Actual Allocated Memory (MB) = 1470.77 ; Actual Memory Gain (MB) = 1.02 .
-INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.12 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2353 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1471.27 ; Actual Memory Gain (MB) = 3.82 .
-INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.43 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2353 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1471.27 ; Actual Memory Gain (MB) = 22.10 .
-INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2353 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1471.27 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:00.65 ; elapsed = 00:00:00.65 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2352 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1487.03 ; Actual Memory Gain (MB) = 15.76 .
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.09 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2424 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1469.75 ; Actual Memory Gain (MB) = 2.30 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2424 ; free virtual = 30424 . Actual Allocated Memory (MB) = 1470.77 ; Actual Memory Gain (MB) = 1.02 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.13 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30424 . Actual Allocated Memory (MB) = 1471.27 ; Actual Memory Gain (MB) = 3.82 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.43 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30424 . Actual Allocated Memory (MB) = 1471.27 ; Actual Memory Gain (MB) = 22.12 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30424 . Actual Allocated Memory (MB) = 1471.27 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:00.65 ; elapsed = 00:00:00.65 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2422 ; free virtual = 30423 . Actual Allocated Memory (MB) = 1487.03 ; Actual Memory Gain (MB) = 15.76 .
 INFO: [Project 1-570] Preparing netlist for logic optimization
-INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2352 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1487.03 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00.26 ; elapsed = 00:00:00.26 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2349 ; free virtual = 30372 . Actual Allocated Memory (MB) = 1577.39 ; Actual Memory Gain (MB) = 90.36 .
-INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2349 ; free virtual = 30372 . Actual Allocated Memory (MB) = 1577.39 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2349 ; free virtual = 30372 . Actual Allocated Memory (MB) = 1577.39 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00.26 ; elapsed = 00:00:00.08 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2349 ; free virtual = 30373 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.67 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.23 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2350 ; free virtual = 30374 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2350 ; free virtual = 30374 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2350 ; free virtual = 30374 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2350 ; free virtual = 30374 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2350 ; free virtual = 30374 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2422 ; free virtual = 30423 . Actual Allocated Memory (MB) = 1487.03 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00.26 ; elapsed = 00:00:00.26 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2425 ; free virtual = 30427 . Actual Allocated Memory (MB) = 1577.39 ; Actual Memory Gain (MB) = 90.36 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2425 ; free virtual = 30427 . Actual Allocated Memory (MB) = 1577.39 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2425 ; free virtual = 30427 . Actual Allocated Memory (MB) = 1577.39 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00.25 ; elapsed = 00:00:00.08 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.67 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.23 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1578.06 ; Actual Memory Gain (MB) = 0.00 .
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2349 ; free virtual = 30373 . Actual Allocated Memory (MB) = 1578.00 ; Actual Memory Gain (MB) = -0.06 .
-INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:00.83 ; elapsed = 00:00:00.64 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2349 ; free virtual = 30373 . Actual Allocated Memory (MB) = 1578.00 ; Actual Memory Gain (MB) = 90.97 .
-INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2349 ; free virtual = 30373 . Actual Allocated Memory (MB) = 1578.07 ; Actual Memory Gain (MB) = 0.04 .
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2349 ; free virtual = 30373
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2422 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1578.00 ; Actual Memory Gain (MB) = -0.06 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:00.82 ; elapsed = 00:00:00.64 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2422 ; free virtual = 30425 . Actual Allocated Memory (MB) = 1578.00 ; Actual Memory Gain (MB) = 90.97 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2422 ; free virtual = 30424 . Actual Allocated Memory (MB) = 1578.07 ; Actual Memory Gain (MB) = 0.04 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2422 ; free virtual = 30424
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 192 instances were transformed.
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 192 instances
@@ -1400,15 +1400,15 @@ Synth Design complete | Checksum: 9492e4c9
 INFO: [Common 17-83] Releasing license: Vivado_Synthesis
 66 Infos, 42 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:02:39 ; elapsed = 00:02:37 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2348 ; free virtual = 30372
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 4485.031; main = 4317.256; forked = 347.794
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6239.383; main = 5111.812; forked = 1127.570
+synth_design: Time (s): cpu = 00:02:40 ; elapsed = 00:02:39 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2423 ; free virtual = 30426
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 4485.296; main = 4315.953; forked = 347.796
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6239.109; main = 5111.535; forked = 1127.574
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
 INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
 WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
 Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
-report_timing_summary: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 5143.824 ; gain = 0.000 ; free physical = 2315 ; free virtual = 30362
+report_timing_summary: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 5143.547 ; gain = 0.000 ; free physical = 2401 ; free virtual = 30405
 Command: report_power -file /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/p4_conv_hybrid_power.rpt
 Running Vector-less Activity Propagation...
 
@@ -1430,7 +1430,7 @@ Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a10
 INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a100t'
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 ---------------------------------------------------------------------------------
-Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2161 ; free virtual = 30181
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2209 ; free virtual = 30214
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'noc_top_ooc_wrap' [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/scripts/noc_top_ooc_wrap.v:21]
 	Parameter XY_ONLY bound to: 0 - type: integer 
@@ -1519,17 +1519,17 @@ WARNING: [Synth 8-7129] Port head_data[2] in module packet_tracker is either unc
 WARNING: [Synth 8-7129] Port head_data[1] in module packet_tracker is either unconnected or has no load [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/rtl/router/packet_tracker.v:40]
 WARNING: [Synth 8-7129] Port head_data[0] in module packet_tracker is either unconnected or has no load [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/rtl/router/packet_tracker.v:40]
 ---------------------------------------------------------------------------------
-Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2159 ; free virtual = 30180
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2194 ; free virtual = 30208
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2166 ; free virtual = 30187
+Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2193 ; free virtual = 30207
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2166 ; free virtual = 30187
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2193 ; free virtual = 30207
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'transition_controller'
 ---------------------------------------------------------------------------------------------------
@@ -1545,7 +1545,7 @@ INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'trans
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'transition_controller'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2145 ; free virtual = 30170
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2191 ; free virtual = 30207
 ---------------------------------------------------------------------------------
 No constraint files found.
 ---------------------------------------------------------------------------------
@@ -1623,7 +1623,7 @@ WARNING: [Synth 8-13374] Removed Unreachable instance u_dut/\g_y[3].g_x[2].u_rou
 WARNING: [Synth 8-13374] Removed Unreachable instance u_dut/\g_y[3].g_x[3].u_router /i_1 containing BRAMs/URAMs in constant propagation
 WARNING: [Synth 8-13374] Removed Unreachable instance u_dut/\g_y[3].g_x[3].u_router /i_2 containing BRAMs/URAMs in constant propagation
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:30 ; elapsed = 00:02:31 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2205 ; free virtual = 30221
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:31 ; elapsed = 00:02:32 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2176 ; free virtual = 30191
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -1708,7 +1708,7 @@ No constraint files found.
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:02:32 ; elapsed = 00:02:33 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2197 ; free virtual = 30210
+Finished Timing Optimization : Time (s): cpu = 00:02:33 ; elapsed = 00:02:34 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2190 ; free virtual = 30200
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -1791,7 +1791,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:02:35 ; elapsed = 00:02:36 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2205 ; free virtual = 30214
+Finished Technology Mapping : Time (s): cpu = 00:02:36 ; elapsed = 00:02:37 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2164 ; free virtual = 30183
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -1809,37 +1809,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:02:37 ; elapsed = 00:02:38 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2211 ; free virtual = 30218
+Finished IO Insertion : Time (s): cpu = 00:02:38 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2172 ; free virtual = 30187
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:02:37 ; elapsed = 00:02:38 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2210 ; free virtual = 30217
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:38 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2172 ; free virtual = 30187
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:37 ; elapsed = 00:02:38 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2211 ; free virtual = 30218
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:38 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2173 ; free virtual = 30188
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:02:37 ; elapsed = 00:02:38 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2210 ; free virtual = 30218
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:38 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2184 ; free virtual = 30194
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:02:37 ; elapsed = 00:02:38 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2210 ; free virtual = 30218
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:38 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2184 ; free virtual = 30194
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:02:38 ; elapsed = 00:02:38 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2210 ; free virtual = 30218
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:38 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2184 ; free virtual = 30194
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -1867,43 +1867,43 @@ Report Cell Usage:
 |10    |FDSE   |     1|
 +------+-------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:02:38 ; elapsed = 00:02:38 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2210 ; free virtual = 30218
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:39 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2184 ; free virtual = 30193
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 42 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:02:38 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2210 ; free virtual = 30218
-Synthesis Optimization Complete : Time (s): cpu = 00:02:38 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2210 ; free virtual = 30218
-INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2210 ; free virtual = 30218 . Actual Allocated Memory (MB) = 1459.44 ; Actual Memory Gain (MB) = 0.02 .
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:39 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2184 ; free virtual = 30193
+Synthesis Optimization Complete : Time (s): cpu = 00:02:39 ; elapsed = 00:02:39 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2184 ; free virtual = 30193
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2184 ; free virtual = 30193 . Actual Allocated Memory (MB) = 1459.43 ; Actual Memory Gain (MB) = 0.02 .
 INFO: [Project 1-571] Translating synthesized netlist
-INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.3 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1478.03 ; Actual Memory Gain (MB) = 18.60 .
-INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1478.03 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.3 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1478.03 ; Actual Memory Gain (MB) = 18.60 .
-INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1478.03 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1478.03 ; Actual Memory Gain (MB) = 0.00 .
-Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.3 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2352 ; free virtual = 30362 . Actual Allocated Memory (MB) = 1478.03 ; Actual Memory Gain (MB) = 18.60 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2352 ; free virtual = 30362 . Actual Allocated Memory (MB) = 1478.03 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.3 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2352 ; free virtual = 30362 . Actual Allocated Memory (MB) = 1478.03 ; Actual Memory Gain (MB) = 18.60 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2351 ; free virtual = 30362 . Actual Allocated Memory (MB) = 1478.03 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2351 ; free virtual = 30362 . Actual Allocated Memory (MB) = 1478.03 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2351 ; free virtual = 30362
 INFO: [Netlist 29-17] Analyzing 265 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
-INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.09 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1480.81 ; Actual Memory Gain (MB) = 2.31 .
-INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1481.88 ; Actual Memory Gain (MB) = 1.07 .
-INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.12 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1482.38 ; Actual Memory Gain (MB) = 3.88 .
-INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.44 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1482.38 ; Actual Memory Gain (MB) = 22.96 .
-INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1482.38 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:00.65 ; elapsed = 00:00:00.65 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1498.15 ; Actual Memory Gain (MB) = 15.77 .
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.1 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2351 ; free virtual = 30361 . Actual Allocated Memory (MB) = 1480.81 ; Actual Memory Gain (MB) = 2.31 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2351 ; free virtual = 30361 . Actual Allocated Memory (MB) = 1481.87 ; Actual Memory Gain (MB) = 1.07 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.13 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2351 ; free virtual = 30361 . Actual Allocated Memory (MB) = 1482.37 ; Actual Memory Gain (MB) = 3.88 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.44 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2351 ; free virtual = 30361 . Actual Allocated Memory (MB) = 1482.37 ; Actual Memory Gain (MB) = 22.96 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2351 ; free virtual = 30361 . Actual Allocated Memory (MB) = 1482.37 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:00.66 ; elapsed = 00:00:00.67 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2350 ; free virtual = 30360 . Actual Allocated Memory (MB) = 1498.14 ; Actual Memory Gain (MB) = 15.77 .
 INFO: [Project 1-570] Preparing netlist for logic optimization
-INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2371 ; free virtual = 30377 . Actual Allocated Memory (MB) = 1498.15 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.28 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2369 ; free virtual = 30376 . Actual Allocated Memory (MB) = 1588.51 ; Actual Memory Gain (MB) = 90.36 .
-INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2369 ; free virtual = 30376 . Actual Allocated Memory (MB) = 1588.51 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2369 ; free virtual = 30376 . Actual Allocated Memory (MB) = 1588.51 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00.28 ; elapsed = 00:00:00.1 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2368 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1589.24 ; Actual Memory Gain (MB) = 0.73 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.24 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2368 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1589.24 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2368 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1589.24 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2368 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1589.24 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2368 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1589.24 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2368 ; free virtual = 30375 . Actual Allocated Memory (MB) = 1589.24 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2350 ; free virtual = 30360 . Actual Allocated Memory (MB) = 1498.14 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00.26 ; elapsed = 00:00:00.26 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2347 ; free virtual = 30358 . Actual Allocated Memory (MB) = 1588.50 ; Actual Memory Gain (MB) = 90.36 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2347 ; free virtual = 30358 . Actual Allocated Memory (MB) = 1588.50 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2347 ; free virtual = 30358 . Actual Allocated Memory (MB) = 1588.50 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.11 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2346 ; free virtual = 30358 . Actual Allocated Memory (MB) = 1589.23 ; Actual Memory Gain (MB) = 0.73 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.24 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2346 ; free virtual = 30357 . Actual Allocated Memory (MB) = 1589.23 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2346 ; free virtual = 30357 . Actual Allocated Memory (MB) = 1589.23 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2346 ; free virtual = 30357 . Actual Allocated Memory (MB) = 1589.23 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2346 ; free virtual = 30357 . Actual Allocated Memory (MB) = 1589.23 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2346 ; free virtual = 30357 . Actual Allocated Memory (MB) = 1589.23 ; Actual Memory Gain (MB) = 0.00 .
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.04 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2368 ; free virtual = 30376 . Actual Allocated Memory (MB) = 1589.18 ; Actual Memory Gain (MB) = -0.06 .
-INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:00.87 ; elapsed = 00:00:00.68 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2368 ; free virtual = 30376 . Actual Allocated Memory (MB) = 1589.18 ; Actual Memory Gain (MB) = 91.03 .
-INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2368 ; free virtual = 30376 . Actual Allocated Memory (MB) = 1589.24 ; Actual Memory Gain (MB) = 0.04 .
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2368 ; free virtual = 30376
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2345 ; free virtual = 30357 . Actual Allocated Memory (MB) = 1589.17 ; Actual Memory Gain (MB) = -0.06 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:00.87 ; elapsed = 00:00:00.68 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2345 ; free virtual = 30357 . Actual Allocated Memory (MB) = 1589.17 ; Actual Memory Gain (MB) = 91.03 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2345 ; free virtual = 30357 . Actual Allocated Memory (MB) = 1589.23 ; Actual Memory Gain (MB) = 0.04 .
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2345 ; free virtual = 30357
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 192 instances were transformed.
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 192 instances
@@ -1912,15 +1912,15 @@ Synth Design complete | Checksum: bbd4ecdc
 INFO: [Common 17-83] Releasing license: Vivado_Synthesis
 66 Infos, 42 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:02:43 ; elapsed = 00:02:42 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2367 ; free virtual = 30375
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 4485.112; main = 4314.764; forked = 347.783
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6247.387; main = 5119.816; forked = 1127.570
+synth_design: Time (s): cpu = 00:02:44 ; elapsed = 00:02:42 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2346 ; free virtual = 30358
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 4485.313; main = 4317.504; forked = 347.794
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6247.105; main = 5119.539; forked = 1127.566
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
 INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
 WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
 Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
-report_timing_summary: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 5159.832 ; gain = 0.000 ; free physical = 2366 ; free virtual = 30375
+report_timing_summary: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 5159.555 ; gain = 0.000 ; free physical = 2342 ; free virtual = 30355
 Command: report_power -file /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/p1_hysteroc_power.rpt
 Running Vector-less Activity Propagation...
 
@@ -1942,7 +1942,7 @@ Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a10
 INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a100t'
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 ---------------------------------------------------------------------------------
-Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2201 ; free virtual = 30209
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2123 ; free virtual = 30153
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'noc_top_ooc_wrap' [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/scripts/noc_top_ooc_wrap.v:21]
 	Parameter XY_ONLY bound to: 0 - type: integer 
@@ -2046,20 +2046,20 @@ WARNING: [Synth 8-7129] Port head_data[2] in module packet_tracker is either unc
 WARNING: [Synth 8-7129] Port head_data[1] in module packet_tracker is either unconnected or has no load [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/rtl/router/packet_tracker.v:40]
 WARNING: [Synth 8-7129] Port head_data[0] in module packet_tracker is either unconnected or has no load [/home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/rtl/router/packet_tracker.v:40]
 ---------------------------------------------------------------------------------
-Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2193 ; free virtual = 30203
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2139 ; free virtual = 30159
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2193 ; free virtual = 30203
+Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2142 ; free virtual = 30162
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2193 ; free virtual = 30203
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2142 ; free virtual = 30162
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2187 ; free virtual = 30200
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2130 ; free virtual = 30151
 ---------------------------------------------------------------------------------
 No constraint files found.
 ---------------------------------------------------------------------------------
@@ -2124,7 +2124,7 @@ WARNING: [Synth 8-13374] Removed Unreachable instance \g_y[3].g_x[2].u_router /i
 WARNING: [Synth 8-13374] Removed Unreachable instance \g_y[3].g_x[3].u_router /i_1 containing BRAMs/URAMs in constant propagation
 WARNING: [Synth 8-13374] Removed Unreachable instance \g_y[3].g_x[3].u_router /i_2 containing BRAMs/URAMs in constant propagation
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:40 ; elapsed = 00:01:41 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2226 ; free virtual = 30230
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:42 ; elapsed = 00:01:43 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2150 ; free virtual = 30156
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -2209,7 +2209,7 @@ No constraint files found.
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:01:40 ; elapsed = 00:01:41 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2221 ; free virtual = 30238
+Finished Timing Optimization : Time (s): cpu = 00:01:42 ; elapsed = 00:01:43 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2133 ; free virtual = 30152
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -2292,7 +2292,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:01:42 ; elapsed = 00:01:43 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2229 ; free virtual = 30245
+Finished Technology Mapping : Time (s): cpu = 00:01:44 ; elapsed = 00:01:45 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2151 ; free virtual = 30168
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -2310,37 +2310,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:01:45 ; elapsed = 00:01:46 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2239 ; free virtual = 30249
+Finished IO Insertion : Time (s): cpu = 00:01:46 ; elapsed = 00:01:47 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2163 ; free virtual = 30176
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:01:45 ; elapsed = 00:01:46 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2237 ; free virtual = 30247
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:47 ; elapsed = 00:01:47 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2163 ; free virtual = 30176
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:45 ; elapsed = 00:01:46 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2236 ; free virtual = 30246
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:47 ; elapsed = 00:01:48 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2162 ; free virtual = 30176
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:01:45 ; elapsed = 00:01:46 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2234 ; free virtual = 30245
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:47 ; elapsed = 00:01:48 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2162 ; free virtual = 30176
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:01:45 ; elapsed = 00:01:46 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2234 ; free virtual = 30245
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:47 ; elapsed = 00:01:48 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2162 ; free virtual = 30176
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:01:45 ; elapsed = 00:01:46 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2235 ; free virtual = 30245
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:47 ; elapsed = 00:01:48 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2162 ; free virtual = 30176
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -2367,43 +2367,43 @@ Report Cell Usage:
 |9     |FDRE   |  1357|
 +------+-------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:01:45 ; elapsed = 00:01:46 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2235 ; free virtual = 30245
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:47 ; elapsed = 00:01:48 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2162 ; free virtual = 30176
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 50 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:01:45 ; elapsed = 00:01:46 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2235 ; free virtual = 30245
-Synthesis Optimization Complete : Time (s): cpu = 00:01:45 ; elapsed = 00:01:46 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2235 ; free virtual = 30245
-INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2235 ; free virtual = 30245 . Actual Allocated Memory (MB) = 1472.33 ; Actual Memory Gain (MB) = 0.02 .
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:47 ; elapsed = 00:01:48 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2162 ; free virtual = 30176
+Synthesis Optimization Complete : Time (s): cpu = 00:01:47 ; elapsed = 00:01:48 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2162 ; free virtual = 30176
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2162 ; free virtual = 30176 . Actual Allocated Memory (MB) = 1472.32 ; Actual Memory Gain (MB) = 0.02 .
 INFO: [Project 1-571] Translating synthesized netlist
-INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.33 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30408 . Actual Allocated Memory (MB) = 1491.53 ; Actual Memory Gain (MB) = 19.20 .
-INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30408 . Actual Allocated Memory (MB) = 1491.53 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.33 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30408 . Actual Allocated Memory (MB) = 1491.53 ; Actual Memory Gain (MB) = 19.20 .
-INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1491.53 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1491.53 ; Actual Memory Gain (MB) = 0.00 .
-Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30407
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.33 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1491.52 ; Actual Memory Gain (MB) = 19.20 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1491.52 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.33 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1491.52 ; Actual Memory Gain (MB) = 19.20 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1491.52 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1491.52 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30344
 INFO: [Netlist 29-17] Analyzing 259 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
-INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.09 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2396 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1494.28 ; Actual Memory Gain (MB) = 2.31 .
-INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30408 . Actual Allocated Memory (MB) = 1495.39 ; Actual Memory Gain (MB) = 1.11 .
-INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00.16 ; elapsed = 00:00:00.13 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30408 . Actual Allocated Memory (MB) = 1495.89 ; Actual Memory Gain (MB) = 3.92 .
-INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.48 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30408 . Actual Allocated Memory (MB) = 1495.89 ; Actual Memory Gain (MB) = 23.58 .
-INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30408 . Actual Allocated Memory (MB) = 1495.89 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:00.65 ; elapsed = 00:00:00.66 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2396 ; free virtual = 30408 . Actual Allocated Memory (MB) = 1511.66 ; Actual Memory Gain (MB) = 15.77 .
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.09 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1494.27 ; Actual Memory Gain (MB) = 2.31 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1495.38 ; Actual Memory Gain (MB) = 1.11 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.13 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1495.88 ; Actual Memory Gain (MB) = 3.92 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.48 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1495.88 ; Actual Memory Gain (MB) = 23.58 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2331 ; free virtual = 30344 . Actual Allocated Memory (MB) = 1495.88 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:00.65 ; elapsed = 00:00:00.65 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2329 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1511.65 ; Actual Memory Gain (MB) = 15.77 .
 INFO: [Project 1-570] Preparing netlist for logic optimization
-INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2396 ; free virtual = 30408 . Actual Allocated Memory (MB) = 1511.66 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.27 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2404 ; free virtual = 30412 . Actual Allocated Memory (MB) = 1602.02 ; Actual Memory Gain (MB) = 90.36 .
-INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2404 ; free virtual = 30412 . Actual Allocated Memory (MB) = 1602.02 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2404 ; free virtual = 30412 . Actual Allocated Memory (MB) = 1602.02 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00.31 ; elapsed = 00:00:00.13 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2402 ; free virtual = 30410 . Actual Allocated Memory (MB) = 1602.78 ; Actual Memory Gain (MB) = 0.76 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00.35 ; elapsed = 00:00:00.34 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2399 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1602.78 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2398 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1602.79 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2398 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1602.79 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2398 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1602.79 ; Actual Memory Gain (MB) = 0.00 .
-INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2398 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1602.78 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2329 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1511.65 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.27 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2333 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.01 ; Actual Memory Gain (MB) = 90.36 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2333 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.01 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2333 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.01 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.1 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30341 . Actual Allocated Memory (MB) = 1602.77 ; Actual Memory Gain (MB) = 0.76 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00.25 ; elapsed = 00:00:00.25 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.77 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.78 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.78 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.78 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.77 ; Actual Memory Gain (MB) = 0.00 .
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.06 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2398 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1602.72 ; Actual Memory Gain (MB) = -0.06 .
-INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.82 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2398 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1602.72 ; Actual Memory Gain (MB) = 91.06 .
-INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2398 ; free virtual = 30407 . Actual Allocated Memory (MB) = 1602.79 ; Actual Memory Gain (MB) = 0.04 .
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2398 ; free virtual = 30407
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.71 ; Actual Memory Gain (MB) = -0.06 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:00.88 ; elapsed = 00:00:00.68 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.71 ; Actual Memory Gain (MB) = 91.06 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30342 . Actual Allocated Memory (MB) = 1602.78 ; Actual Memory Gain (MB) = 0.04 .
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2332 ; free virtual = 30342
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 192 instances were transformed.
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 192 instances
@@ -2412,15 +2412,15 @@ Synth Design complete | Checksum: 87a38360
 INFO: [Common 17-83] Releasing license: Vivado_Synthesis
 64 Infos, 50 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:01:51 ; elapsed = 00:01:50 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2397 ; free virtual = 30406
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 4485.944; main = 4316.729; forked = 347.803
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6255.391; main = 5127.820; forked = 1127.570
+synth_design: Time (s): cpu = 00:01:52 ; elapsed = 00:01:51 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2330 ; free virtual = 30340
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 4486.192; main = 4317.965; forked = 347.782
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6255.113; main = 5127.543; forked = 1127.570
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
 INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
 WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
 Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
-report_timing_summary: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 5167.836 ; gain = 0.000 ; free physical = 2395 ; free virtual = 30405
+report_timing_summary: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 5167.559 ; gain = 0.000 ; free physical = 2312 ; free virtual = 30323
 Command: report_power -file /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/p1p_nodrain_v6_power.rpt
 Running Vector-less Activity Propagation...
 
@@ -2440,13 +2440,13 @@ report_drc completed successfully
 === Summary written to /home/rohit-nair/.gemini/antigravity/scratch/hysteroc-noxim-bench/HYSTERoC/fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/summary.txt ===
 # set fh [open $summary_path r]
 # puts [read $fh]
-HYSTERoC OOC Synthesis Summary | Part: xc7a100tcsg324-1 | Top: noc_top_ooc_wrap (isolated) | Target Period: 10.0 ns
+HYSTERoC OOC Synthesis Summary | Part: xc7a100tcsg324-1 | Top: noc_top_ooc_wrap (isolated) | Target Period: 14.286 ns
 Config           | LUTs     | LUTRAM   | FFs      | BRAM     | DSP      | WNS(ns)   | Fmax(MHz) | Power(W) 
 -----------------------------------------------------------------------------------------------------------
-p0_xy_only       | 6062     | 768      | 1071     | 0        | 0        | -1.972    | 83.53     | 0.127    
-p4_conv_hybrid   | 6281     | 768      | 1221     | 0        | 0        | -3.798    | 72.47     | 0.139    
-p1_hysteroc      | 6517     | 768      | 1396     | 0        | 0        | -4.020    | 71.33     | 0.142    
-p1p_nodrain_v6   | 6599     | 768      | 1357     | 0        | 0        | -1.987    | 83.42     | 0.154    
+p0_xy_only       | 6062     | 768      | 1071     | 0        | 0        | 2.314     | 83.53     | 0.114    
+p4_conv_hybrid   | 6281     | 768      | 1221     | 0        | 0        | 0.488     | 72.47     | 0.122    
+p1_hysteroc      | 6517     | 768      | 1396     | 0        | 0        | 0.266     | 71.33     | 0.124    
+p1p_nodrain_v6   | 6599     | 768      | 1357     | 0        | 0        | 2.299     | 83.42     | 0.133    
 
 # close $fh
-INFO: [Common 17-206] Exiting Vivado at Sun Dec 27 20:33:06 2026...
+INFO: [Common 17-206] Exiting Vivado at Sun Dec 27 20:45:46 2026...
