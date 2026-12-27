@@ -46,6 +46,7 @@ sim/                          Compile file lists (hysteroc.f, hysteroc_bench.f, 
 scripts/run_uvm.sh            Simulation runner script for VCS, Xcelium, and Questa
 docs/                         Architecture, verification, experiments, FPGA, FAQ, glossary
 fpga/                         FPGA integration notes and constraints stub
+graphify-out/                 Generated knowledge graph (graph.json, graph.html, GRAPH_REPORT.md)
 .github/workflows/ci.yml      CI workflow: Icarus Verilog, Verilator, docs link checker
 ```
 
@@ -91,6 +92,11 @@ Compilation order: `hy_if.sv` → `hy_pkg.sv` → `hy_tests_pkg.sv` → `testben
 - **Use Conventional Commits** formatting (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`).
 - **Run validation commands**: Always execute `make lint && make docs` before you commit.
 
+### 3.5 Knowledge graph (`graphify`)
+
+- **Query the graph first**: For questions about architecture, module relationships, control/data flow, or repository structure, check `graphify-out/graph.json` first. Use `graphify query "<question>"`, `graphify path "<A>" "<B>"`, or `graphify explain "<node>"` (or read `graphify-out/GRAPH_REPORT.md`) before doing broad file scans or reading many files individually.
+- **Keep the graph up to date**: After significant code or documentation changes, run `graphify update` (or `/graphify --update` in chat when docs/images changed) so `graphify-out/` stays accurate.
+
 ---
 
 ## 4. Common commands
@@ -102,6 +108,10 @@ make docs          # Verify Markdown relative links
 ./scripts/run_uvm.sh --sim xrun  --test hy_oscillate_test --load 400 --cycles 300
 ./scripts/run_uvm.sh --sim xrun  --test hy_nodrain_test  --policy 1 --det 1
 ./scripts/run_uvm.sh --help      # Show options and parameter flags
+graphify query "<question>"      # Query the repository knowledge graph
+graphify path "<A>" "<B>"        # Find shortest path between two nodes
+graphify explain "<node>"        # Explain a node and its connections
+graphify update                  # Incrementally rebuild graph after code changes
 ```
 
 ---
