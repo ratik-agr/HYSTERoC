@@ -15,6 +15,7 @@ This document records the version history of the HYSTERoC project. Entries appea
 - **Multi-seed & low/mid/high load automation**: Added `scripts/run_v6_multiseed.sh` (UVM: 3 seeds standard, 5 seeds × `0.10/0.30/0.60` on uniform/transpose/hotspot, with log collection) and `benchmarks/v6_multiseed/` (63 executed Verilator `v6` RTL runs, `0` errors, all individual `.log` files + `results.csv` + `summary.json`, documented in `docs/experiments.md` §7.6).
 - **Arty A7-100T OOC & full Vivado reports**: Generated `xc7a100tcsg324-1` OOC reports (`p0_xy_only`, `p4_conv_hybrid`, `p1_hysteroc`, `p1p_nodrain_v6` at `82.30 MHz` / `6,885` LUTs / `1,359` FFs / `0.164 W`, plus `p1p_nodrain_v6_synth.dcp`, `summary.txt`, `ooc_vivado.log`) and full Arty A7 `v6` reports (`impl_util_hier.rpt`, `impl_timing_paths.rpt`, `impl_power.rpt` `0.259 W`, `impl_drc.rpt`, `post_synth.dcp`, `post_route.dcp`, `vivado_arty_v6.log`).
 - **Xcelium functional coverage closure**: Re-ran `hy_regress_test` with `-coverage functional -covoverwrite` on EDA Playground (`COVNSM` resolved): `pkt 100.0%`, `hop 100.0%`, `cfg 100.0%`, `dir 100.0%`, `net 87.8%`, `ctrl 70.6%` (`68/71` applicable `[COV_HOLES]` bins). Updated `tb/UVM_V6_REGRESSION_REPORT.md`, `docs/verification.md`, and `README.md`.
+- **License update**: Relicensed repository from MIT License to **Apache License 2.0** (`LICENSE`, `README.md`).
 
 ---
 

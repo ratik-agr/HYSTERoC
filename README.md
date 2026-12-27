@@ -294,7 +294,7 @@ HYSTERoC/
 ├── README.md                  Project overview, quick start, architecture summary
 ├── DECISIONS.md               Design decisions and rationales
 ├── CHANGELOG.md               Version history
-├── LICENSE                    MIT License
+├── LICENSE                    Apache License 2.0
 ├── Makefile                   Convenience targets for lint and checks
 │
 ├── rtl/                       Synthesisable Verilog-2001 (excluding bench/)
@@ -359,7 +359,7 @@ HYSTERoC/
 
 ## 10. Citation and licence
 
-This project is released under the **MIT License**. See [LICENSE](LICENSE) for terms.
+This project is released under the **Apache License 2.0**. See [LICENSE](LICENSE) for terms.
 
 If you use this design in research publications, cite this repository and state the evaluated parameter configurations.
 
