@@ -134,4 +134,4 @@ graphify update                  # Incrementally rebuild graph after code change
 2. The 4-flit packet length is a source contract. Routers do not enforce length limits.
 3. Latency counters wrap at 16 bits (65536 cycles).
 4. RTL does not harden against X-propagation in hardware. Assertions check for X values in simulation.
-5. Board-specific FPGA builds and reports live in `fpga_implementation/` (`arty/`, `nexys/`, `z2/`, `common/`); Arty A7-specific OOC, power, and DRC reports are not yet checked in.
+5. Board-specific FPGA builds, OOC reports (`xc7z020clg400-1` and `xc7a100tcsg324-1`), and full Arty A7 power/DRC/DCP/log reports live in `fpga_implementation/` (`arty/`, `nexys/`, `z2/`, `common/`).

@@ -352,7 +352,7 @@ HYSTERoC/
 2. **Fixed packet length is a source contract:** Routers route flits based on flit type bits (header to tail). Routers do not count flits. Packet sinks detect malformed packets.
 3. **Congestion signal uses neighbour FIFO occupancy only:** The controller does not measure link utilisation or packet wait times.
 4. **No hardware protection against X propagation:** SVA assertions check for unknown (X) values in simulation, but RTL does not contain hardware recovery logic.
-5. **FPGA builds:** Board-specific Vivado scripts, bitstreams, timing/utilization reports, and Arty A7 hardware sweep results live in [fpga_implementation/](fpga_implementation/README.md) (`arty/`, `nexys/`, `z2/`, `common/`). Arty A7-specific OOC, power, and DRC reports are not yet checked in.
+5. **FPGA builds:** Board-specific Vivado scripts, bitstreams, OOC synthesis (`xc7z020clg400-1` and `xc7a100tcsg324-1`), full implementation reports (timing, utilization, hierarchical utilization, power, DRC, `.dcp`, `.log`), and Arty A7 hardware sweep results live in [fpga_implementation/](fpga_implementation/README.md) (`arty/`, `nexys/`, `z2/`, `common/`).
 6. **Modulo 16-bit latency counters:** Latency measurements roll over at 65536 cycles. Simulation runs must finish before this limit.
 
 ---
