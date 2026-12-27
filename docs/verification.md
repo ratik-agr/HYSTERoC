@@ -192,7 +192,7 @@ This section records observed simulation and static verification results. Hardwa
 | `hy_regress_test` | 21,127 | 21,127 | 444 (434) | 78,708 | PASS | Combined 33-phase regression (`90,110` flits) |
 | `hy_watchdog_test` | — | — | — | — | Skipped | Not applicable under `SWITCH_POLICY = 1` (no drain) |
 
-* **Coverage tracker (`[COV_HOLES]`)**: `hy_regress_test` hit **68 of 78** tracked bins (**68 of 71 = 95.8%** of `SWITCH_POLICY = 1` applicable bins). The 10 unhit bins are the 7 drain-and-switch FSM transitions (`step.*`, N/A for no-drain) plus 3 boundary cross bins prevented by hysteresis (`xcong.saturated_xy`, `xfull.many_xy`, `xcong.zero_adapt`). Note: Xcelium emitted `*N,COVNSM` because simulator covergroup collection (`-coverage`) was not enabled in the EDA Playground compile options.
+* **Functional coverage (`-coverage functional -covoverwrite`, Xcelium 25.03)**: `hy_regress_test` achieved **`pkt 100.0% · hop 100.0% · cfg 100.0% · dir 100.0% · net 87.8% · ctrl 70.6%`** (`COVNSM` resolved; `ctrl`/`net` gaps are only the N/A drain-and-switch FSM states under `SWITCH_POLICY = 1` plus the 3 hysteresis-prevented boundary crosses). Built-in `[COV_HOLES]` tracker hit **68 of 78** bins (**68 of 71 = 95.8%** applicable). See [tb/UVM_V6_REGRESSION_REPORT.md](../tb/UVM_V6_REGRESSION_REPORT.md) §5 for full `[COV_DETAIL]`.
 
 ### 8.2 Block-level tests (Icarus Verilog and Verilator)
 

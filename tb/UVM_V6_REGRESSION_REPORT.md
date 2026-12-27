@@ -98,9 +98,20 @@ Notes:
 
 ---
 
-## 5. Coverage Tracker (`[COV_HOLES]`) — Batch 3 Logs
+## 5. Functional Coverage Closure (Xcelium 25.03 `-coverage functional`)
 
-Xcelium reported `xmsim: *N,COVNSM` because simulator-side covergroup collection (`-coverage`) was not enabled in EDA Playground compile options, so SystemVerilog `[COV]` printed `0.0%`. The testbench's built-in **`[COV_HOLES]`** tracker (78 bins total) logged exact hit counts:
+Re-ran `hy_regress_test` with `-coverage functional` (compile) and `-covoverwrite` (run), **completely eliminating `*N,COVNSM`** (`0` warnings, `0` errors, `0` fatals, `0` SVA failures, `31s` wall time, database saved to `./cov_work/scope/test/icc_00000000_686435cc.ucd`):
+
+| Covergroup | Coverage | Detail (`[COV_DETAIL]`) |
+|---|---:|---|
+| **`pkt`** | **100.0%** | `src 100 · dst 100 · x_src_dst 100 · dist 100 · len 100 · x_dist_mode 100` |
+| **`hop`** | **100.0%** | `router 100 · port 100 · x_port_mode 100 · x_router_port 100 · x_choice 100` |
+| **`cfg`** | **100.0%** | All `v6` configuration bins hit |
+| **`dir`** | **100.0%** | All direction bins hit |
+| **`net`** | **87.8%** | `full 100 · busy 100 · stall 100 · x_full_mode 90 · x_busy_mode 100 · x_stall_mode 100 · x_state_stall 50` *(drain FSM states N/A)* |
+| **`ctrl`** | **70.6%** | `state 14 · step 0 · mode 100 · req 100 · cong 100 · x_cong_mode 80 · x_req_mode 100` *(only `RUN` state active in no-drain)* |
+
+### `[COV_HOLES]` Built-in Bin Tracker (78 bins total)
 
 | Test | Unhit Bins (of 78) | Hit / 78 | Applicable (`SWITCH_POLICY = 1`, of 71) | Key Unhit Bins |
 |---|---:|---:|---:|---|
@@ -111,7 +122,7 @@ Xcelium reported `xmsim: *N,COVNSM` because simulator-side covergroup collection
 | `hy_reset_test` | 30 | 48 (61.5%) | 48 / 71 (67.6%) | — |
 | `hy_loopback_test` | 63 | 15 (19.2%) | 15 / 71 (21.1%) | Hits `dist.d0`, `xdist.d0_xy` |
 
-*(The 7 `step.*` bins — `run_to_quiesce`, `quiesce_to_wait`, `wait_to_drain`, `drain_to_switch`, `switch_to_resume`, `resume_to_run`, `to_error` — belong exclusively to the legacy `SWITCH_POLICY = 0` drain-and-switch FSM.)*
+*(The 7 `step.*` bins — `run_to_quiesce`, `quiesce_to_wait`, `wait_to_drain`, `drain_to_switch`, `switch_to_resume`, `resume_to_run`, `to_error` — belong exclusively to the legacy `SWITCH_POLICY = 0` drain-and-switch FSM; `xcong.saturated_xy`, `xfull.many_xy`, and `xcong.zero_adapt` are intentionally avoided by hysteresis switching out of XY before saturation and out of adaptive at zero congestion.)*
 
 ---
 
