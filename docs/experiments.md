@@ -144,3 +144,16 @@ Compared against published DyAD (Hu and Marculescu, DAC 2004: 6×6 mesh, 5-flit 
 * **Hotspot (saturation)**: v6 loses **−4.3%** throughput (`+13%` latency), whereas DyAD reports a gain (open item).
 * **Complement (saturation)**: v6 matches XY throughput (`0.499`, `+9%` latency).
 * **Low-load latency**: Both match deterministic routing closely (v6: Uniform `+1.6%`, Complement `+3.6%`, Transpose `−21%`).
+
+### 7.5 Same-simulator Noxim v6 benchmark (`4×4`, 840 runs, 3 seeds)
+
+Full methodology, tables, raw data, and plots are in [docs/noxim_benchmark.md](noxim_benchmark.md) and [benchmarks/noxim/](../benchmarks/noxim/README.md). `HYSTEROC_V6` (`oe_x21`, `ADAPT_MARGIN = 2`, EWMA `α = 1/8`, `160/96`, global max, deterministic `E→S→W→N` tie-break) was patched directly into `davidepatti/noxim` alongside `HYSTEROC_BASE` (`oe_fixed`, margin `0`), `HYSTEROC_EWMA1T`, `HYSTEROC_RAW1T`, `XY`, `ODD_EVEN`, and `DYAD 0.5`:
+
+* **Peak throughput vs. `DYAD 0.5`:** `HYSTEROC_V6` wins across all 4 patterns — Uniform **+2.5%**, Transpose **+13.5%** (**+29.8%** vs. XY), Complement **+25.0%**, Hotspot **+1.0%**.
+* **Global mode switches (`20,000` cycles, mean of 3 seeds):** `HYSTEROC_V6` cuts global flips vs. `DYAD 0.5` (global OR) by **5.6×** (Uniform `ρ = 0.30`: `365` vs `2,040`), **4.7×** (Transpose `ρ = 0.30`: `354` vs `1,660`), **2.6×** (Complement `ρ = 0.20`: `418` vs `1,080`), and **5.6×** (Hotspot `ρ = 0.20`: `83` vs `461`).
+* **Low-load latency (`ρ = 0.05`):** Matches `XY` within `0.01–0.10` cycles across all 4 patterns.
+* **Ablation insight:** `HYSTEROC_BASE` matches `V6`'s switching reduction (and peaks highest on Transpose at `0.501` normalized), isolating EWMA + hysteresis as the ping-pong fix while `oe_x21` + `ADAPT_MARGIN = 2` protects Complement.
+
+### 7.6 Cross-simulator validation: Verilated RTL vs. Noxim (560 runs)
+
+Comparing synthesizable `noc_top.v` (`HY_V6`, `HY_DRAIN`, `HY_XY`, `HY_EWMA1T`, `HY_RAW1T`) in Verilator 5.032 against Noxim (`XY`, `ODD_EVEN`, `DYAD 0.5`) normalized by each simulator's own link cap (`1.00` flit/cycle valid/ready vs. `0.50` flit/cycle ABP) confirms the same trends with `0` errors: `HY_V6` cuts global switches **2.2–4.7×** at mid-load, gains **+29.0%** over XY on Transpose (vs. `+14.4%` for `DYAD 0.5`), and holds **0.500** normalized throughput on Complement (vs. `0.275` for `DYAD 0.5` / `ODD_EVEN` and `0.401` for `HY_DRAIN`). See [docs/noxim_benchmark.md](noxim_benchmark.md) §3–4 for full tables and finite-queue caveats.

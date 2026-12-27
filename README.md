@@ -279,6 +279,7 @@ Tests pass when `UVM_ERROR` and `UVM_FATAL` counts equal zero.
 * **UVM regression (`SWITCH_POLICY = 1`)**: 12 of 12 applicable tests pass in Cadence Xcelium 25.03 (UVM 1.2) with `0 UVM_ERROR`, `0 UVM_FATAL`, `0` scoreboard errors, and `0` SVA failures (`hy_watchdog_test` is skipped under no-drain). See [docs/verification.md](docs/verification.md) §8.
 * **Block & deadlock checks**: All block-level unit tests pass with seeded mutants; RTL `route_select` produces `0` Odd–Even violations across 13.6M checked combinations, the RTL-derived dependency graph is acyclic (86 dependencies), and 18 forced-toggle stress runs complete with `0` errors.
 * **Ping-pong reduction**: Hysteresis (`160/96`) reduces mode changes by **1.8–3.4×** vs. single-threshold EWMA (`hy_compare_test`) and **2.2–5×** vs. raw single-threshold (v6 Verilator) at equal throughput and latency. See [docs/experiments.md](docs/experiments.md) §7.
+* **Noxim v6 benchmark**: Inside patched Noxim (`4×4`, 3 seeds, 840 runs), `HYSTEROC_V6` beats `DYAD 0.5` on peak throughput across all 4 patterns (**+2.5%** uniform, **+13.5%** transpose, **+25.0%** complement, **+1.0%** hotspot) and cuts global mode switches by **2.6–6.5×** at mid-load (up to **25×** at light load). Cross-simulator Verilated RTL vs. Noxim sweeps (560 runs, `0` errors) confirm the same trends. See [docs/noxim_benchmark.md](docs/noxim_benchmark.md).
 
 ---
 
@@ -310,7 +311,8 @@ HYSTERoC/
 │
 ├── sim/                       Simulator file lists (.f)
 ├── scripts/run_uvm.sh         Test runner script for VCS, Xcelium, and Questa
-├── docs/                      Architecture, verification, experiments, and FPGA documentation
+├── benchmarks/noxim/          v6-matched Noxim patch, Verilator wrapper, sweeps, results, plots
+├── docs/                      Architecture, verification, experiments, Noxim, and FPGA docs
 ├── fpga/                      FPGA integration notes and constraints stub
 └── .github/workflows/ci.yml   Continuous integration workflow
 ```
@@ -324,6 +326,7 @@ HYSTERoC/
 | [docs/architecture.md](docs/architecture.md) | Module interfaces, invariants, turn model, and control logic |
 | [docs/verification.md](docs/verification.md) | UVM testbench architecture, assertions, tests, and coverage |
 | [docs/experiments.md](docs/experiments.md) | Evaluation methodology, workloads, metrics, and comparisons |
+| [docs/noxim_benchmark.md](docs/noxim_benchmark.md) | v6-matched Noxim same-simulator (840 runs) and cross-simulator Verilator benchmarks |
 | [docs/fpga.md](docs/fpga.md) | Synthesis guidelines, resource usage, and clock constraints |
 | [docs/faq.md](docs/faq.md) | Frequently asked questions and troubleshooting |
 | [docs/glossary.md](docs/glossary.md) | Definitions of domain terms and abbreviations |

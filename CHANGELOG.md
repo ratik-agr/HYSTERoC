@@ -4,6 +4,14 @@ This document records the version history of the HYSTERoC project. Entries appea
 
 ---
 
+## v6.2 — v6-Matched Noxim & Verilator Benchmark Suite
+
+- **Noxim extension (`benchmarks/noxim/noxim_v6.patch`)**: Added `HYSTEROC_V6` (global max EWMA `α = 1/8`, `THIGH/TLOW = 160/96`, `oe_x21`, `ADAPT_MARGIN = 2`, deterministic `E→S→W→N` tie-break) plus ablations `HYSTEROC_BASE`, `HYSTEROC_EWMA1T`, `HYSTEROC_RAW1T`, and mode-switch counters for `DYAD`.
+- **Reproducible sweeps and plots (`benchmarks/noxim/`)**: Added RTL-matched traffic tables (`transpose_nodiag.txt`, `complement.txt`), Verilator wrapper (`hy_wrap.v`, `sim_main.cpp`), sweep/analysis scripts, CSV/JSON results (`840` same-sim Noxim runs + `560` cross-sim Verilator vs. Noxim runs, `0` errors), and 7 PNG figures.
+- **Documentation**: Added `docs/noxim_benchmark.md` and `benchmarks/noxim/README.md`; updated `README.md` and `docs/experiments.md` (§7.5–7.6).
+
+---
+
 ## v6.1 — Repository Restructure and Documentation Upgrade
 
 - **Layout reorganization**: Separated the codebase into modular directories:

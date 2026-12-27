@@ -1,0 +1,302 @@
+--- a/src/Router.cpp
++++ b/src/Router.cpp
+@@ -16,12 +16,158 @@
+ 	return (n ^ (1 << (k-1)));
+ }
+ 
++
++#include <cstdint>
++#include <algorithm>
++#include "routingAlgorithms/RoutingAlgorithms.h"
++
++namespace {
++struct DummyHysterocAlg : public RoutingAlgorithm {
++    vector<int> route(Router * router, const RouteData & routeData) override {
++        return {DIRECTION_LOCAL};
++    }
++};
++static DummyHysterocAlg s_hy_v6_alg, s_hy_e1_alg, s_hy_r1_alg, s_hy_base_alg;
++static RoutingAlgorithmsRegister s_reg_v6("HYSTEROC_V6", &s_hy_v6_alg);
++static RoutingAlgorithmsRegister s_reg_e1("HYSTEROC_EWMA1T", &s_hy_e1_alg);
++static RoutingAlgorithmsRegister s_reg_r1("HYSTEROC_RAW1T", &s_hy_r1_alg);
++static RoutingAlgorithmsRegister s_reg_bs("HYSTEROC_BASE", &s_hy_base_alg);
++
++static inline bool is_hysteroc_alg(const std::string &a) {
++    return a == "HYSTEROC_V6" || a == "HYSTEROC_EWMA1T" ||
++           a == "HYSTEROC_RAW1T" || a == "HYSTEROC_BASE";
++}
++
++static inline int occ_to_cong(int occ) {
++    static const int lut[5] = {0, 64, 128, 192, 255};
++    if (occ < 0) occ = 0;
++    if (occ > 4) occ = 4;
++    return lut[occ];
++}
++
++static uint32_t s_ewma_s[256] = {0};
++static int s_cur_ewma[256] = {0};
++static int s_cur_raw[256] = {0};
++static bool s_dyad_init[256] = {false};
++static bool s_dyad_prev[256] = {false};
++static int64_t s_dyad_last_flip[256] = {0};
++
++static int64_t s_cur_cyc = -1;
++static uint64_t s_cur_dyad_mask = 0;
++static bool s_glob_init = false;
++static bool s_glob_prev = false;
++static int64_t s_glob_last_flip = -1000000;
++static bool s_active_mode = false; // 0 = det, 1 = adaptive
++static bool s_prev_mode = false;
++static bool s_mode_init = false;
++static int64_t s_mode_last_flip = -1000000;
++static int s_n_seen = 0;
++} // namespace
++
++uint64_t g_sw_global_flips = 0;
++uint64_t g_sw_global_pp50 = 0;
++uint64_t g_sw_global_pp100 = 0;
++uint64_t g_sw_router_flips = 0;
++uint64_t g_sw_router_pp50 = 0;
++uint64_t g_sw_router_pp100 = 0;
++uint64_t g_sw_global_adapt_cyc = 0;
++uint64_t g_sw_router_adapt_cyc = 0;
++
++static void finalize_cycle(int64_t finished_cyc, bool in_meas) {
++    const std::string &alg = GlobalParams::routing_algorithm;
++    if (is_hysteroc_alg(alg)) {
++        int max_e = 0, max_r = 0;
++        for (int i = 0; i < s_n_seen; i++) {
++            if (s_cur_ewma[i] > max_e) max_e = s_cur_ewma[i];
++            if (s_cur_raw[i] > max_r) max_r = s_cur_raw[i];
++        }
++        bool next_mode = s_active_mode;
++        if (alg == "HYSTEROC_V6" || alg == "HYSTEROC_BASE") {
++            if (max_e >= 160) next_mode = true;
++            else if (max_e <= 96) next_mode = false;
++        } else if (alg == "HYSTEROC_EWMA1T") {
++            next_mode = (max_e >= 128);
++        } else if (alg == "HYSTEROC_RAW1T") {
++            next_mode = (max_r >= 128);
++        }
++        if (in_meas) {
++            if (s_active_mode) g_sw_global_adapt_cyc++;
++            if (s_mode_init && next_mode != s_prev_mode) {
++                g_sw_global_flips++;
++                if (finished_cyc - s_mode_last_flip <= 50) g_sw_global_pp50++;
++                if (finished_cyc - s_mode_last_flip <= 100) g_sw_global_pp100++;
++                s_mode_last_flip = finished_cyc;
++            }
++            s_prev_mode = next_mode;
++            s_mode_init = true;
++        }
++        s_active_mode = next_mode;
++    } else if (alg == "DYAD") {
++        if (in_meas) {
++            bool g = (s_cur_dyad_mask != 0);
++            if (g) g_sw_global_adapt_cyc++;
++            if (s_glob_init && g != s_glob_prev) {
++                g_sw_global_flips++;
++                if (finished_cyc - s_glob_last_flip <= 50) g_sw_global_pp50++;
++                if (finished_cyc - s_glob_last_flip <= 100) g_sw_global_pp100++;
++                s_glob_last_flip = finished_cyc;
++            }
++            s_glob_prev = g;
++            s_glob_init = true;
++        }
++    }
++}
++
+ void Router::process()
+ {
++    if (!reset.read()) {
++        int64_t cyc = (int64_t)(sc_time_stamp().to_double() / GlobalParams::clock_period_ps) - (int64_t)GlobalParams::reset_time;
++        bool in_meas = (cyc >= (int64_t)GlobalParams::stats_warm_up_time);
++        if (cyc != s_cur_cyc) {
++            if (s_cur_cyc >= 0) {
++                bool prev_meas = (s_cur_cyc >= (int64_t)GlobalParams::stats_warm_up_time);
++                finalize_cycle(s_cur_cyc, prev_meas);
++            }
++            s_cur_cyc = cyc;
++            s_cur_dyad_mask = 0;
++            s_n_seen = 0;
++        }
++        if (local_id >= s_n_seen && local_id < 256) s_n_seen = local_id + 1;
++
++        const std::string &alg = GlobalParams::routing_algorithm;
++        if (is_hysteroc_alg(alg) && local_id < 256) {
++            int max_occ = 0;
++            for (int d = 0; d < DIRECTIONS; d++) {
++                int fs = free_slots_neighbor[d].read();
++                if (fs == NOT_VALID) continue;
++                int occ = GlobalParams::buffer_depth - fs;
++                if (occ > max_occ) max_occ = occ;
++            }
++            int c = occ_to_cong(max_occ);
++            uint32_t s = s_ewma_s[local_id];
++            s = s - (s >> 3) + (uint32_t)c;
++            s_ewma_s[local_id] = s;
++            s_cur_ewma[local_id] = (int)(s >> 3);
++            s_cur_raw[local_id] = c;
++        } else if (alg == "DYAD" && in_meas && local_id < 256) {
++            bool c = inCongestion();
++            if (local_id < 64 && c) s_cur_dyad_mask |= (1ULL << local_id);
++            if (c) g_sw_router_adapt_cyc++;
++            if (s_dyad_init[local_id] && c != s_dyad_prev[local_id]) {
++                g_sw_router_flips++;
++                if (cyc - s_dyad_last_flip[local_id] <= 50) g_sw_router_pp50++;
++                if (cyc - s_dyad_last_flip[local_id] <= 100) g_sw_router_pp100++;
++                s_dyad_last_flip[local_id] = cyc;
++            }
++            s_dyad_prev[local_id] = c;
++            s_dyad_init[local_id] = true;
++        }
++    }
+     txProcess();
+     rxProcess();
+ }
+ 
++
+ void Router::rxProcess()
+ {
+     if (reset.read()) {
+@@ -477,11 +623,100 @@
+ 
+ int Router::route(const RouteData & route_data)
+ {
+-
+     if (route_data.dst_id == local_id)
+-	return DIRECTION_LOCAL;
++        return DIRECTION_LOCAL;
+ 
+     power.routing();
++    const std::string &alg = GlobalParams::routing_algorithm;
++    if (is_hysteroc_alg(alg)) {
++        Coord cur = id2Coord(route_data.current_id);
++        Coord dst = id2Coord(route_data.dst_id);
++        Coord src = id2Coord(route_data.src_id);
++        int ex = dst.x - cur.x;
++        int ey = dst.y - cur.y; // y grows South
++        bool n_ok = false, s_ok = false, e_ok = false, w_ok = false;
++
++        if (ex == 0) {
++            if (ey > 0) s_ok = true;
++            else if (ey < 0) n_ok = true;
++        } else if (ex > 0) {
++            if (ey == 0) {
++                e_ok = true;
++            } else {
++                bool vert_ok = ((cur.x & 1) != 0) || (cur.x == src.x);
++                bool east_ok = ((dst.x & 1) != 0) || (ex != 1);
++                if (vert_ok) { if (ey > 0) s_ok = true; else n_ok = true; }
++                if (east_ok) e_ok = true;
++            }
++        } else { // ex < 0
++            w_ok = true;
++            if ((cur.x & 1) == 0) {
++                if (ey > 0) s_ok = true;
++                if (ey < 0) n_ok = true;
++            }
++        }
++
++        // Deterministic Odd-Even port (oe_fixed or oe_x21)
++        int det_port = -1;
++        bool use_x21 = (alg != "HYSTEROC_BASE");
++        bool x21 = use_x21 && (src.x == 2) && (dst.x == 1);
++        if (x21) {
++            if (n_ok) det_port = DIRECTION_NORTH;
++            else if (s_ok) det_port = DIRECTION_SOUTH;
++            else if (e_ok) det_port = DIRECTION_EAST;
++            else det_port = DIRECTION_WEST;
++        } else {
++            if (e_ok) det_port = DIRECTION_EAST;
++            else if (w_ok) det_port = DIRECTION_WEST;
++            else if (n_ok) det_port = DIRECTION_NORTH;
++            else det_port = DIRECTION_SOUTH;
++        }
++
++        power.selection();
++        if (!s_active_mode) {
++            return det_port;
++        }
++
++        // Adaptive Odd-Even selection (tie-break order: E, S, W, N)
++        static const int tb[4] = {DIRECTION_EAST, DIRECTION_SOUTH, DIRECTION_WEST, DIRECTION_NORTH};
++        bool ok[4] = {n_ok, e_ok, s_ok, w_ok};
++        auto get_occ = [&](int d) -> int {
++            int fs = free_slots_neighbor[d].read();
++            if (fs == NOT_VALID) return 999;
++            return GlobalParams::buffer_depth - fs;
++        };
++
++        int margin = (alg == "HYSTEROC_BASE") ? 0 : 2;
++        if (margin > 0) {
++            int det_occ = get_occ(det_port);
++            int best_d = -1, best_occ = 999;
++            for (int k = 0; k < 4; k++) {
++                int d = tb[k];
++                if (!ok[d] || d == det_port) continue;
++                int oc = get_occ(d);
++                if (oc + margin <= det_occ && oc < best_occ) {
++                    best_occ = oc;
++                    best_d = d;
++                }
++            }
++            return (best_d >= 0) ? best_d : det_port;
++        } else {
++            int best_d = det_port, best_occ = 999;
++            bool found = false;
++            for (int k = 0; k < 4; k++) {
++                int d = tb[k];
++                if (!ok[d]) continue;
++                int oc = get_occ(d);
++                if (!found || oc < best_occ) {
++                    best_occ = oc;
++                    best_d = d;
++                    found = true;
++                }
++            }
++            return best_d;
++        }
++    }
++
+     vector < int >candidate_channels = routingFunction(route_data);
+ 
+     power.selection();
+--- a/src/Main.cpp
++++ b/src/Main.cpp
+@@ -1,3 +1,7 @@
++#include <cstdint>
++extern uint64_t g_sw_global_flips, g_sw_global_pp50, g_sw_global_pp100;
++extern uint64_t g_sw_router_flips, g_sw_router_pp50, g_sw_router_pp100;
++extern uint64_t g_sw_global_adapt_cyc, g_sw_router_adapt_cyc;
+ /*
+  * Noxim - the NoC Simulator
+  *
+@@ -375,6 +379,14 @@
+ #ifdef DEADLOCK_AVOIDANCE
+ 	cout << "***** WARNING: DEADLOCK_AVOIDANCE ENABLED!" << endl;
+ #endif
++    cout << "% SW router_flips: " << g_sw_router_flips << endl
++         << "% SW router_pp50: " << g_sw_router_pp50 << endl
++         << "% SW router_pp100: " << g_sw_router_pp100 << endl
++         << "% SW global_flips: " << g_sw_global_flips << endl
++         << "% SW global_pp50: " << g_sw_global_pp50 << endl
++         << "% SW global_pp100: " << g_sw_global_pp100 << endl
++         << "% SW router_adapt_cyc: " << g_sw_router_adapt_cyc << endl
++         << "% SW global_adapt_cyc: " << g_sw_global_adapt_cyc << endl;
+     noxim::Logger::instance().shutdown();
+     return 0;
+ }
+--- a/bin/power.yaml
++++ b/bin/power.yaml
+@@ -64,6 +64,10 @@
+             default:     [1.20e-4, 6.00e-14]
+             XY:          [1.20e-4, 6.00e-14]
+             DYAD:        [1.35e-4, 6.75e-14]
++            HYSTEROC_V6:        [1.35e-4, 6.75e-14]
++            HYSTEROC_EWMA1T:        [1.35e-4, 6.75e-14]
++            HYSTEROC_RAW1T:        [1.35e-4, 6.75e-14]
++            HYSTEROC_BASE:        [1.35e-4, 6.75e-14]
+             NEGATIVE_FIRST: [1.28e-4, 6.30e-14]
+             NORTH_LAST:  [1.28e-4, 6.30e-14]
+             DELTA:  	 [1.28e-4, 6.30e-14]
