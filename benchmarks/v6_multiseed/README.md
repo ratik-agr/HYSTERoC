@@ -21,6 +21,7 @@ This folder holds the **actual multi-seed Verilator `v6` RTL sweep** (`63` runs,
 - `logs/<pattern>_l<load>_s<seed>.log` — individual command, config, JSON metrics, and `PASS/FAIL` status for every run.
 - `results.csv` — all `63` raw rows.
 - `summary.json` — mean ± SD across seeds for throughput, latency, switches, ping-pong (`≤50` cyc), adaptive fraction, drops, and errors.
+- `traces/` — cycle-by-cycle `v6` congestion/mode-switch CSVs (`uniform_l30_trace.csv`, `transpose_l30_trace.csv`), Verilator trace harness (`hy_trace_wrap.v`, `trace_main.cpp`), and `fig_hysteresis_trace.png`.
 
 ## Reproducing
 

@@ -320,6 +320,7 @@ HYSTERoC/
 │   └── v6_multiseed/          Multi-seed low/mid/high Verilator v6 sweep (63 runs), logs, traces
 ├── docs/                      Architecture, verification, experiments, Noxim, and FPGA docs
 ├── fpga/                      FPGA integration notes and constraints stub
+├── fpga_implementation/       Vivado builds, bitstreams, reports (Arty A7, Nexys A7, PYNQ-Z2)
 └── .github/workflows/ci.yml   Continuous integration workflow
 ```
 
@@ -333,6 +334,8 @@ HYSTERoC/
 | [docs/verification.md](docs/verification.md) | UVM testbench architecture, assertions, tests, and coverage |
 | [docs/experiments.md](docs/experiments.md) | Evaluation methodology, workloads, metrics, and comparisons |
 | [docs/noxim_benchmark.md](docs/noxim_benchmark.md) | v6-matched Noxim same-simulator (840 runs) and cross-simulator Verilator benchmarks |
+| [benchmarks/README.md](benchmarks/README.md) | Index of v6 Noxim and multi-seed Verilator benchmark suites, logs, and traces |
+| [fpga_implementation/README.md](fpga_implementation/README.md) | Arty A7, Nexys A7, and PYNQ-Z2 builds, bitstreams, reports, and hardware results |
 | [docs/fpga.md](docs/fpga.md) | Synthesis guidelines, resource usage, and clock constraints |
 | [docs/faq.md](docs/faq.md) | Frequently asked questions and troubleshooting |
 | [docs/glossary.md](docs/glossary.md) | Definitions of domain terms and abbreviations |
@@ -347,7 +350,7 @@ HYSTERoC/
 2. **Fixed packet length is a source contract:** Routers route flits based on flit type bits (header to tail). Routers do not count flits. Packet sinks detect malformed packets.
 3. **Congestion signal uses neighbour FIFO occupancy only:** The controller does not measure link utilisation or packet wait times.
 4. **No hardware protection against X propagation:** SVA assertions check for unknown (X) values in simulation, but RTL does not contain hardware recovery logic.
-5. **FPGA top is omitted:** The repository includes integration guidelines and constraints stubs, but excludes board-specific bitstream projects.
+5. **FPGA builds:** Board-specific Vivado scripts, bitstreams, timing/utilization reports, and Arty A7 hardware sweep results live in [fpga_implementation/](fpga_implementation/README.md) (`arty/`, `nexys/`, `z2/`, `common/`). Arty A7-specific OOC, power, and DRC reports are not yet checked in.
 6. **Modulo 16-bit latency counters:** Latency measurements roll over at 65536 cycles. Simulation runs must finish before this limit.
 
 ---
