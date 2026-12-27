@@ -21,6 +21,7 @@ This document describes how to integrate the design into an FPGA target.
 
 * **Input FIFOs**: The 16 routers contain 80 FIFOs total. Each FIFO has a depth of 4 and a width of 18 bits. Map these FIFOs to distributed LUT RAM or shift registers. Do not allocate block RAM (BRAM) for these shallow FIFOs.
 * **Transition Statistics**: Setting parameter `ENABLE_STATS = 0` removes thirteen 32-bit registers. Disable stats to evaluate core hardware resource overhead.
+* **Isolated OOC Overhead**: Because `noc_top` exposes debug/status outputs (`ewma_all`, `global_congestion`, `global_raw`, `network_drained`), synthesize through `fpga_implementation/common/scripts/noc_top_ooc_wrap.v` (`synth_ooc.tcl ... isolated`) to let Vivado prune unused control logic per configuration. On Artix-7 (`xc7a100tcsg324-1`), true `v6` (`p1p_nodrain_v6`) overhead over minimal XY (`p0_xy_only`) is **`+537` LUTs (`+8.9%`), `+286` FFs (`+26.7%`), and `−0.1%` `Fmax` (`83.42` vs. `83.53 MHz`)**; see [ISOLATED_OOC_REPORT.md](../fpga_implementation/common/ooc_reports/xc7a100tcsg324-1_isolated/ISOLATED_OOC_REPORT.md).
 * **Filter Logic**: With default parameter `SAMPLE_PERIOD = 1`, the EWMA filter updates every clock cycle without requiring a period counter. This eliminates 16 flip-flops per router.
 * **Comparators**: Threshold values (`THIGH`, `TLOW`) are parameters. Synthesis tools optimize comparators into simple logic gates.
 

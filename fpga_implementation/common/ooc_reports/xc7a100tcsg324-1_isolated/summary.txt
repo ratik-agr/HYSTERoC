@@ -1,0 +1,7 @@
+HYSTERoC OOC Synthesis Summary | Part: xc7a100tcsg324-1 | Top: noc_top_ooc_wrap (isolated) | Target Period: 10.0 ns
+Config           | LUTs     | LUTRAM   | FFs      | BRAM     | DSP      | WNS(ns)   | Fmax(MHz) | Power(W) 
+-----------------------------------------------------------------------------------------------------------
+p0_xy_only       | 6062     | 768      | 1071     | 0        | 0        | -1.972    | 83.53     | 0.127    
+p4_conv_hybrid   | 6281     | 768      | 1221     | 0        | 0        | -3.798    | 72.47     | 0.139    
+p1_hysteroc      | 6517     | 768      | 1396     | 0        | 0        | -4.020    | 71.33     | 0.142    
+p1p_nodrain_v6   | 6599     | 768      | 1357     | 0        | 0        | -1.987    | 83.42     | 0.154    

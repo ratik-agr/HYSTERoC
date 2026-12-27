@@ -7,7 +7,7 @@ Board-specific FPGA implementations for HYSTERoC (`p1p_nodrain_v6`, **80 MHz**, 
 * [`arty/`](arty/README.md) — **Digilent Arty A7-100T** (`xc7a100tcsg324-1`, also supports A7-35T): top RTL, `.xdc`, Vivado build Tcl, UART decoder, and [`arty/board_files/`](arty/board_files) (`.bit` + reports).
 * [`nexys/`](nexys/README.md) — **Digilent Nexys A7-100T** (`xc7a100tcsg324-1`, also supports A7-50T): top RTL, `.xdc`, Vivado build Tcl, UART decoder, and [`nexys/board_files/`](nexys/board_files) (`.bit` + reports).
 * [`z2/`](z2/README.md) — **TUL PYNQ-Z2** (`xc7z020clg400-1`): AXI4-Lite wrapper, `.xdc`, Block Design build Tcl, Python overlay script, and [`z2/board_files/`](z2/board_files) (`.bit`, `.hwh`, `run_pynq_overlay.py`, reports).
-* `common/` — Shared FPGA performance monitor (`fpga_perf_monitor.v`), BIST+UART controller (`hysteroc_bist_uart.v`, `uart_tx.v`), simulation testbenches (`tb/`), OOC synthesis script (`scripts/synth_ooc.tcl`), and OOC reports (`ooc_reports/`).
+* `common/` — Shared FPGA performance monitor (`fpga_perf_monitor.v`), BIST+UART controller (`hysteroc_bist_uart.v`, `uart_tx.v`), simulation testbenches (`tb/`), OOC synthesis script & isolated wrapper (`scripts/synth_ooc.tcl`, `scripts/noc_top_ooc_wrap.v`), and OOC reports (`ooc_reports/`, including isolated Artix-7 [`ISOLATED_OOC_REPORT.md`](common/ooc_reports/xc7a100tcsg324-1_isolated/ISOLATED_OOC_REPORT.md)).
 
 ## Summary Comparison (`p1p_nodrain_v6` @ 80 MHz)
 
