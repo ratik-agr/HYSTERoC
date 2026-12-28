@@ -54,6 +54,7 @@
 //   0xAC RO  STALL_MAX       stall_max[31:0]
 //   0xB0 RO  DROPPED_TOTAL   sum of dropped packets across all 16 generators
 //   0xB4 RO  THRESH_INFO     {8'd0, THIGH[7:0], TLOW[7:0], THRESH_SINGLE[7:0]}
+//   0xB8 RW  BTN_STATUS      [3:0]=debounced btn level (RO), [11:8]=press sticky latch (W1C)
 //
 // Verilog-2001.
 // =============================================================================
@@ -73,7 +74,8 @@ module hysteroc_axi_lite #(
     parameter       DRAIN_CONFIRM            = 2,
     parameter       ADAPT_MARGIN             = 2,
     parameter       DET_VARIANT              = 2,
-    parameter       SWITCH_POLICY            = 1
+    parameter       SWITCH_POLICY            = 1,
+    parameter       DEBOUNCE_BITS            = 20
 ) (
     // AXI4-Lite Slave interface
     input  wire        s_axi_aclk,
@@ -103,7 +105,8 @@ module hysteroc_axi_lite #(
     output wire        s_axi_rvalid,
     input  wire        s_axi_rready,
 
-    // Board status LEDs
+    // Board pushbuttons (active-high) and status LEDs
+    input  wire [3:0]  btn,
     output wire [3:0]  led
 );
 
@@ -250,6 +253,49 @@ module hysteroc_axi_lite #(
                 end
                 default: ;
             endcase
+        end
+    end
+
+    // ------------------------------------------------------------------
+    // Pushbutton synchronizer, debounce, and rising-edge sticky latch
+    // Clocked on s_axi_aresetn so soft_reset never drops a button press.
+    // ------------------------------------------------------------------
+    reg [3:0] btn_sync0, btn_sync1;
+    reg [3:0] btn_deb, btn_deb_q;
+    reg [3:0] btn_latched;
+    reg [DEBOUNCE_BITS-1:0] btn_cnt [0:3];
+    integer bi;
+
+    always @(posedge s_axi_aclk) begin
+        if (!s_axi_aresetn) begin
+            btn_sync0   <= 4'b0000;
+            btn_sync1   <= 4'b0000;
+            btn_deb     <= 4'b0000;
+            btn_deb_q   <= 4'b0000;
+            btn_latched <= 4'b0000;
+            for (bi = 0; bi < 4; bi = bi + 1) begin
+                btn_cnt[bi] <= {DEBOUNCE_BITS{1'b0}};
+            end
+        end else begin
+            btn_sync0 <= btn;
+            btn_sync1 <= btn_sync0;
+            btn_deb_q <= btn_deb;
+            for (bi = 0; bi < 4; bi = bi + 1) begin
+                if (btn_sync1[bi] == btn_deb[bi]) begin
+                    btn_cnt[bi] <= {DEBOUNCE_BITS{1'b0}};
+                end else if (&btn_cnt[bi]) begin
+                    btn_deb[bi] <= btn_sync1[bi];
+                    btn_cnt[bi] <= {DEBOUNCE_BITS{1'b0}};
+                end else begin
+                    btn_cnt[bi] <= btn_cnt[bi] + 1'b1;
+                end
+
+                if (btn_deb[bi] && !btn_deb_q[bi]) begin
+                    btn_latched[bi] <= 1'b1;
+                end else if (slv_reg_wren && (axi_awaddr[7:2] == 6'h2E) && s_axi_wstrb[1] && s_axi_wdata[8 + bi]) begin
+                    btn_latched[bi] <= 1'b0;
+                end
+            end
         end
     end
 
@@ -599,6 +645,7 @@ module hysteroc_axi_lite #(
                 6'h2B: axi_rdata <= stall_max;
                 6'h2C: axi_rdata <= dropped_total;
                 6'h2D: axi_rdata <= thresh_info;
+                6'h2E: axi_rdata <= {20'd0, btn_latched, 4'd0, btn_deb};
                 default: axi_rdata <= 32'd0;
             endcase
         end

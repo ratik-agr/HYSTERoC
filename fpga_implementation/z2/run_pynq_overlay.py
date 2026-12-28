@@ -2,11 +2,17 @@
 """
 run_pynq_overlay.py : Run HYSTERoC traffic sweeps on PYNQ-Z2 via pynq.Overlay.
 
+Supports both single-instance overlays and the dual-instance button overlay:
+  hysteroc_0 = p1p_nodrain_v6
+  hysteroc_1 = p4_conv_hybrid
+
 Usage on PYNQ-Z2 (as root / sudo):
-  sudo python3 run_pynq_overlay.py --bit hysteroc_pynq_z2.bit --warmup 2000 --measure 40000
+  sudo python3 run_pynq_overlay.py --bit hysteroc_pynq_z2.bit --btn-mode --csv-dir ./results
 """
 
 import argparse
+import csv
+import os
 import time
 
 PATTERNS = {
@@ -17,7 +23,7 @@ PATTERNS = {
     4: "neighbour",
 }
 
-# Register offsets matching fpga/rtl/hysteroc_axi_lite.v
+# Register offsets matching fpga_implementation/z2/hysteroc_axi_lite.v
 REG_CTRL          = 0x00
 REG_TRAFFIC_CFG   = 0x04
 REG_SINK_CFG      = 0x08
@@ -64,6 +70,13 @@ REG_INFLIGHT      = 0xA8
 REG_STALL_MAX     = 0xAC
 REG_DROPPED_TOTAL = 0xB0
 REG_THRESH_INFO   = 0xB4
+REG_BTN_STATUS    = 0xB8
+
+BTN_MASK_0 = 0x0100
+BTN_MASK_1 = 0x0200
+BTN_MASK_2 = 0x0400
+BTN_MASK_3 = 0x0800
+BTN_MASK_ALL = 0x0F00
 
 
 def parse_cfg_info(cfg, thresh):
@@ -132,7 +145,6 @@ def run_point(ip, pattern, load_permille, warmup, measure, hot_node=0, hot_pct=6
     lat_net_sum = read_u48(ip, REG_W_LAT_NET_LO, REG_W_LAT_NET_HI)
     lat_max = ip.read(REG_W_LAT_MAX)
     dropped = ip.read(REG_DROPPED_TOTAL)
-    err_bits = (status >> 5) & 0x3F  # drain_timeout, net_drained(ignore!), stall, proto, alloc, sink
     err_flags = ((status >> 5) & 0x1) | ((status >> 7) & 0xF)
 
     tput = w_ej / (16.0 * measure)
@@ -158,6 +170,69 @@ def run_point(ip, pattern, load_permille, warmup, measure, hot_node=0, hot_pct=6
     }
 
 
+def save_csv(rows, label, csv_dir):
+    if not csv_dir:
+        return
+    os.makedirs(csv_dir, exist_ok=True)
+    ts = time.strftime("%Y%m%d_%H%M%S")
+    path = os.path.join(csv_dir, f"{label}_{ts}.csv")
+    fieldnames = [
+        "pattern", "load", "tput", "mean_tot_lat", "mean_net_lat",
+        "max_tot_lat", "switches", "pp50", "pp100", "pp200", "pp400",
+        "blocked", "pkts", "dropped", "err_flags",
+    ]
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(rows)
+    print(f"Saved CSV: {path}")
+
+
+def run_sweep(ip, label, patterns, loads, warmup, measure, csv_dir=None):
+    cfg = parse_cfg_info(ip.read(REG_CFG_INFO), ip.read(REG_THRESH_INFO))
+    print(f"\n=== {label} | CFG={cfg} ===")
+    print(f"{'Pattern':<11} {'Load':>5} {'Tput':>7} {'TotLat':>8} {'NetLat':>8} {'Sw':>6} {'PP50':>6} {'Blk':>6} {'Drop':>7} {'Err':>4}")
+    print("-" * 80)
+    rows = []
+    for pat in patterns:
+        for ld in loads:
+            r = run_point(ip, pat, ld, warmup, measure)
+            rows.append(r)
+            print(
+                f"{r['pattern']:<11} {r['load']:>5.2f} {r['tput']:>7.3f} "
+                f"{r['mean_tot_lat']:>8.2f} {r['mean_net_lat']:>8.2f} "
+                f"{r['switches']:>6d} {r['pp50']:>6d} {r['blocked']:>6d} "
+                f"{r['dropped']:>7d} {r['err_flags']:>4d}"
+            )
+    save_csv(rows, label, csv_dir)
+    return rows
+
+
+def print_comparison(rows_p1p, rows_p4):
+    print("\n=== Comparison: p1p_nodrain_v6 vs p4_conv_hybrid ===")
+    print(
+        f"{'Pattern':<11} {'Load':>5} {'Tp_p1p':>7} {'Tp_p4':>7} "
+        f"{'Lat_p1p':>8} {'Lat_p4':>8} {'Sw_p1p':>7} {'Sw_p4':>7} "
+        f"{'PP_p1p':>7} {'PP_p4':>7} {'Blk_p1p':>7} {'Blk_p4':>7}"
+    )
+    print("-" * 102)
+    for a, b in zip(rows_p1p, rows_p4):
+        print(
+            f"{a['pattern']:<11} {a['load']:>5.2f} "
+            f"{a['tput']:>7.3f} {b['tput']:>7.3f} "
+            f"{a['mean_net_lat']:>8.2f} {b['mean_net_lat']:>8.2f} "
+            f"{a['switches']:>7d} {b['switches']:>7d} "
+            f"{a['pp50']:>7d} {b['pp50']:>7d} "
+            f"{a['blocked']:>7d} {b['blocked']:>7d}"
+        )
+
+
+def verify_magic(ip, name):
+    magic = ip.read(REG_MAGIC_VER)
+    if magic != 0x48595336:
+        raise RuntimeError(f"Unexpected MAGIC_VER on {name}: 0x{magic:08x}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bit", default="hysteroc_pynq_z2.bit", help="Path to PYNQ-Z2 .bit file")
@@ -165,33 +240,69 @@ def main():
     ap.add_argument("--measure", type=int, default=40000)
     ap.add_argument("--loads", default="200,300,450,600", help="Comma-separated per-mille loads")
     ap.add_argument("--patterns", default="0,2,3,1", help="Comma-separated pattern IDs")
+    ap.add_argument("--btn-mode", action="store_true", help="Wait for BTN0-BTN3 presses to trigger sweeps")
+    ap.add_argument("--csv-dir", default="", help="Optional directory to save CSV output tables")
     args = ap.parse_args()
 
     from pynq import Overlay
 
     ol = Overlay(args.bit)
-    ip = ol.hysteroc_0
-
-    magic = ip.read(REG_MAGIC_VER)
-    if magic != 0x48595336:
-        raise RuntimeError(f"Unexpected MAGIC_VER: 0x{magic:08x}")
-    cfg = parse_cfg_info(ip.read(REG_CFG_INFO), ip.read(REG_THRESH_INFO))
-    print(f"Loaded {args.bit} | MAGIC=0x{magic:08x} | CFG={cfg}")
+    ip0 = ol.hysteroc_0
+    verify_magic(ip0, "hysteroc_0")
+    is_dual = hasattr(ol, "hysteroc_1")
+    ip1 = ol.hysteroc_1 if is_dual else None
+    if is_dual:
+        verify_magic(ip1, "hysteroc_1")
 
     loads = [int(x) for x in args.loads.split(",")]
     patterns = [int(x) for x in args.patterns.split(",")]
+    csv_dir = args.csv_dir if args.csv_dir else None
 
-    print(f"{'Pattern':<11} {'Load':>5} {'Tput':>7} {'TotLat':>8} {'NetLat':>8} {'Sw':>6} {'PP50':>6} {'Blk':>6} {'Drop':>7} {'Err':>4}")
-    print("-" * 80)
-    for pat in patterns:
-        for ld in loads:
-            r = run_point(ip, pat, ld, args.warmup, args.measure)
-            print(
-                f"{r['pattern']:<11} {r['load']:>5.2f} {r['tput']:>7.3f} "
-                f"{r['mean_tot_lat']:>8.2f} {r['mean_net_lat']:>8.2f} "
-                f"{r['switches']:>6d} {r['pp50']:>6d} {r['blocked']:>6d} "
-                f"{r['dropped']:>7d} {r['err_flags']:>4d}"
-            )
+    if not args.btn_mode:
+        print(f"Loaded {args.bit} | dual={is_dual}")
+        r0 = run_sweep(ip0, "p1p_nodrain_v6" if is_dual else "hysteroc_0", patterns, loads, args.warmup, args.measure, csv_dir)
+        if is_dual:
+            r1 = run_sweep(ip1, "p4_conv_hybrid", patterns, loads, args.warmup, args.measure, csv_dir)
+            print_comparison(r0, r1)
+        return
+
+    if not is_dual:
+        raise RuntimeError("--btn-mode expects the dual-instance overlay (hysteroc_0 and hysteroc_1).")
+
+    # Clear any stale button latches before waiting
+    ip0.write(REG_BTN_STATUS, BTN_MASK_ALL)
+    print(f"Loaded dual overlay {args.bit}.")
+    print("Waiting for PYNQ-Z2 pushbuttons:")
+    print("  BTN0 -> p1p_nodrain_v6 sweep")
+    print("  BTN1 -> p4_conv_hybrid sweep")
+    print("  BTN2 -> run both + comparison table")
+    print("  BTN3 -> exit")
+
+    try:
+        while True:
+            btn_st = ip0.read(REG_BTN_STATUS)
+            latched = btn_st & BTN_MASK_ALL
+            if latched & BTN_MASK_3:
+                ip0.write(REG_BTN_STATUS, BTN_MASK_3)
+                print("\nBTN3 pressed — exiting.")
+                break
+            if latched & BTN_MASK_2:
+                r0 = run_sweep(ip0, "p1p_nodrain_v6", patterns, loads, args.warmup, args.measure, csv_dir)
+                r1 = run_sweep(ip1, "p4_conv_hybrid", patterns, loads, args.warmup, args.measure, csv_dir)
+                print_comparison(r0, r1)
+                ip0.write(REG_BTN_STATUS, BTN_MASK_ALL)
+                print("\nReady for next button press...")
+            elif latched & BTN_MASK_0:
+                run_sweep(ip0, "p1p_nodrain_v6", patterns, loads, args.warmup, args.measure, csv_dir)
+                ip0.write(REG_BTN_STATUS, BTN_MASK_0)
+                print("\nReady for next button press...")
+            elif latched & BTN_MASK_1:
+                run_sweep(ip1, "p4_conv_hybrid", patterns, loads, args.warmup, args.measure, csv_dir)
+                ip0.write(REG_BTN_STATUS, BTN_MASK_1)
+                print("\nReady for next button press...")
+            time.sleep(0.02)
+    except KeyboardInterrupt:
+        print("\nInterrupted — exiting.")
 
 
 if __name__ == "__main__":

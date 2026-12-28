@@ -1,29 +1,27 @@
 # =============================================================================
-# build_pynq_z2.tcl : Build PYNQ-Z2 Zynq PS + AXI-Lite HYSTERoC Overlay
+# build_pynq_z2.tcl : Build PYNQ-Z2 Dual-Instance Zynq PS + AXI-Lite Overlay
+#
+# Instantiates BOTH routing modes inside one bitstream:
+#   hysteroc_0 = p1p_nodrain_v6 (SWITCH_POLICY=1, DUAL=1, USE_EWMA=1, DET_VARIANT=2, ADAPT_MARGIN=2)
+#   hysteroc_1 = p4_conv_hybrid (SWITCH_POLICY=0, DUAL=0, USE_EWMA=0, DET_VARIANT=0, ADAPT_MARGIN=0, THRESH_SINGLE=128)
 #
 # Usage:
-#   vivado -mode batch -source fpga_implementation/z2/build_pynq_z2.tcl \
-#     -tclargs [config_name] [switch_policy] [dual] [use_ewma] [xy_only] [det_variant] [adapt_margin] [fclk_mhz]
+#   vivado -mode batch -nojournal -nolog -source fpga_implementation/z2/build_pynq_z2.tcl \
+#     -tclargs [out_subdir] [fclk_mhz]
 #
-# Default: p1p_nodrain_v6 (SWITCH_POLICY=1, DUAL=1, USE_EWMA=1, XY_ONLY=0, DET_VARIANT=2, ADAPT_MARGIN=2, 80 MHz)
-# Outputs: fpga_implementation/z2/board_files/hysteroc_pynq_z2.bit
-#          fpga_implementation/z2/board_files/hysteroc_pynq_z2.hwh
+# Default: dual_p1p_p4 at 70.0 MHz
+# Outputs: fpga_implementation/z2/board_files/dual_p1p_p4/hysteroc_pynq_z2.bit
+#          fpga_implementation/z2/board_files/dual_p1p_p4/hysteroc_pynq_z2.hwh
 # =============================================================================
 
 set script_dir [file dirname [file normalize [info script]]]
 set repo_root  [file normalize [file join $script_dir .. ..]]
 
-set cfg_name      [expr {$argc >= 1 ? [lindex $argv 0] : "p1p_nodrain_v6"}]
-set switch_policy [expr {$argc >= 2 ? [lindex $argv 1] : 1}]
-set dual          [expr {$argc >= 3 ? [lindex $argv 2] : 1}]
-set use_ewma      [expr {$argc >= 4 ? [lindex $argv 3] : 1}]
-set xy_only       [expr {$argc >= 5 ? [lindex $argv 4] : 0}]
-set det_variant   [expr {$argc >= 6 ? [lindex $argv 5] : 2}]
-set adapt_margin  [expr {$argc >= 7 ? [lindex $argv 6] : 2}]
-set fclk_mhz      [expr {$argc >= 8 ? [lindex $argv 7] : 80.0}]
+set cfg_name [expr {$argc >= 1 ? [lindex $argv 0] : "dual_p1p_p4"}]
+set fclk_mhz [expr {$argc >= 2 ? [lindex $argv 1] : 70.0}]
 
 set part     "xc7z020clg400-1"
-set out_dir  [expr {$argc >= 1 ? [file join $script_dir board_files $cfg_name] : [file join $script_dir board_files]}]
+set out_dir  [file join $script_dir board_files $cfg_name]
 set proj_dir [file join /tmp hysteroc_pynq_z2_proj $cfg_name]
 file mkdir $out_dir
 
@@ -54,6 +52,7 @@ set rtl_files [list \
     [file join $repo_root rtl bench packet_sink.v] \
     [file join $repo_root fpga_implementation common rtl fpga_perf_monitor.v] \
     [file join $script_dir hysteroc_axi_lite.v] \
+    [file join $script_dir hysteroc_dual_led_mux.v] \
 ]
 set inc_dir [file join $repo_root rtl common]
 
@@ -63,7 +62,7 @@ add_files -fileset constrs_1 [file join $script_dir pynq_z2.xdc]
 update_compile_order -fileset sources_1
 
 # -----------------------------------------------------------------------------
-# Create Block Design: Zynq7 PS + AXI-Lite HYSTERoC
+# Create Block Design: Zynq7 PS + Dual AXI-Lite HYSTERoC (p1p + p4)
 # -----------------------------------------------------------------------------
 set bd_name "hysteroc_bd"
 create_bd_design $bd_name
@@ -82,17 +81,34 @@ apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 -config { \
     Slave "Disable" \
 } $ps7
 
-set hy [create_bd_cell -type module -reference hysteroc_axi_lite hysteroc_0]
+# Instance 0: p1p_nodrain_v6
+set hy0 [create_bd_cell -type module -reference hysteroc_axi_lite hysteroc_0]
 set_property -dict [list \
-    CONFIG.XY_ONLY       $xy_only \
-    CONFIG.DUAL          $dual \
-    CONFIG.USE_EWMA      $use_ewma \
-    CONFIG.DET_VARIANT   $det_variant \
-    CONFIG.ADAPT_MARGIN  $adapt_margin \
-    CONFIG.SWITCH_POLICY $switch_policy \
+    CONFIG.XY_ONLY       {0} \
+    CONFIG.DUAL          {1} \
+    CONFIG.USE_EWMA      {1} \
+    CONFIG.DET_VARIANT   {2} \
+    CONFIG.ADAPT_MARGIN  {2} \
+    CONFIG.SWITCH_POLICY {1} \
     CONFIG.ENABLE_STATS  {0} \
-] $hy
+    CONFIG.DEBOUNCE_BITS {20} \
+] $hy0
 
+# Instance 1: p4_conv_hybrid
+set hy1 [create_bd_cell -type module -reference hysteroc_axi_lite hysteroc_1]
+set_property -dict [list \
+    CONFIG.XY_ONLY       {0} \
+    CONFIG.DUAL          {0} \
+    CONFIG.USE_EWMA      {0} \
+    CONFIG.DET_VARIANT   {0} \
+    CONFIG.ADAPT_MARGIN  {0} \
+    CONFIG.SWITCH_POLICY {0} \
+    CONFIG.THRESH_SINGLE {128} \
+    CONFIG.ENABLE_STATS  {0} \
+    CONFIG.DEBOUNCE_BITS {20} \
+] $hy1
+
+# Connect both AXI-Lite slaves to PS7 M_AXI_GP0
 apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config { \
     Clk_master {Auto} \
     Clk_slave  {Auto} \
@@ -104,9 +120,37 @@ apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config { \
     master_apm {0} \
 } [get_bd_intf_pins hysteroc_0/s_axi]
 
-# Export LEDs[3:0]
+apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config { \
+    Clk_master {Auto} \
+    Clk_slave  {Auto} \
+    Clk_xbar   {Auto} \
+    Master     {/ps7/M_AXI_GP0} \
+    Slave      {/hysteroc_1/s_axi} \
+    ddr_seg    {Auto} \
+    intc_ip    {Auto} \
+    master_apm {0} \
+} [get_bd_intf_pins hysteroc_1/s_axi]
+
+# Pushbuttons: external btn[3:0] -> hysteroc_0/btn; hysteroc_1/btn tied low
+create_bd_port -dir I -from 3 -to 0 btn
+connect_bd_net [get_bd_ports btn] [get_bd_pins hysteroc_0/btn]
+
+set btn_zero [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 btn_zero]
+set_property -dict [list \
+    CONFIG.CONST_WIDTH {4} \
+    CONFIG.CONST_VAL   {0} \
+] $btn_zero
+connect_bd_net [get_bd_pins btn_zero/dout] [get_bd_pins hysteroc_1/btn]
+
+# LED mux: shows active or most-recently-run core on LD0..LD3
+set led_mux [create_bd_cell -type module -reference hysteroc_dual_led_mux led_mux_0]
+connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins led_mux_0/clk]
+connect_bd_net [get_bd_pins rst_ps7_0_70M/peripheral_aresetn] [get_bd_pins led_mux_0/rst_n]
+connect_bd_net [get_bd_pins hysteroc_0/led] [get_bd_pins led_mux_0/led_0]
+connect_bd_net [get_bd_pins hysteroc_1/led] [get_bd_pins led_mux_0/led_1]
+
 create_bd_port -dir O -from 3 -to 0 led
-connect_bd_net [get_bd_pins hysteroc_0/led] [get_bd_ports led]
+connect_bd_net [get_bd_pins led_mux_0/led] [get_bd_ports led]
 
 assign_bd_address
 validate_bd_design
@@ -152,7 +196,7 @@ open_run impl_1
 report_utilization -file [file join $out_dir impl_utilization.rpt]
 report_timing_summary -file [file join $out_dir impl_timing.rpt]
 set wns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]]
-puts "=== PYNQ-Z2 Implementation ($cfg_name) WNS = $wns ns ==="
+puts "=== PYNQ-Z2 Dual Implementation ($cfg_name @ ${fclk_mhz} MHz) WNS = $wns ns ==="
 
 set bit_src [file join $proj_dir hysteroc_pynq_z2.runs impl_1 "${bd_name}_wrapper.bit"]
 file copy -force $bit_src [file join $out_dir hysteroc_pynq_z2.bit]
