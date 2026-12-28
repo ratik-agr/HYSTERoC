@@ -1,0 +1,21 @@
+=== p1p_nodrain_v6 | CFG={'xy_only': 0, 'dual': 1, 'use_ewma': 1, 'switch_policy': 1, 'det_variant': 2, 'adapt_margin': 2, 'enable_stats': 0, 'thresh_single': 128, 'tlow': 96, 'thigh': 160} ===
+Board: TUL PYNQ-Z2 (xc7z020clg400-1) @ 70 MHz (dual_p1p_p4 bitstream, warmup=2000, measure=40000)
+
+Pattern      Load    Tput   TotLat   NetLat     Sw   PP50    Blk    Drop  Err
+--------------------------------------------------------------------------------
+uniform      0.20   0.199    10.36     7.70    747    514      0       0    0
+uniform      0.30   0.299    11.93     8.70    751    493      0      27    0
+uniform      0.45   0.443    18.09    12.39      6      3      0    1380    0
+uniform      0.60   0.498    36.45    20.63      0      0      0   24419    0
+transpose    0.20   0.150    11.16     8.49    853    604      0       0    0
+transpose    0.30   0.224    12.93     9.62    848    600      0      13    0
+transpose    0.45   0.333    18.69    12.91     26     13      0     854    0
+transpose    0.60   0.406    30.08    17.77      0      0      0   10658    0
+complement   0.20   0.199    12.11     9.45    958    692      0       0    0
+complement   0.30   0.299    15.49    12.04    140     75      0      35    0
+complement   0.45   0.422    34.01    22.78      0      0      0    6255    0
+complement   0.60   0.484    47.30    27.54      0      0      0   27359    0
+hotspot      0.20   0.198    17.97    13.89    490    322      0     320    0
+hotspot      0.30   0.227    71.53    41.45      0      0      0   17601    0
+hotspot      0.45   0.238    92.36    46.74      0      0      0   50429    0
+hotspot      0.60   0.246    99.47    47.59      0      0      0   84435    0
