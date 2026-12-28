@@ -145,7 +145,15 @@ connect_bd_net [get_bd_pins btn_zero/dout] [get_bd_pins hysteroc_1/btn]
 # LED mux: shows active or most-recently-run core on LD0..LD3
 set led_mux [create_bd_cell -type module -reference hysteroc_dual_led_mux led_mux_0]
 connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins led_mux_0/clk]
-connect_bd_net [get_bd_pins rst_ps7_0_70M/peripheral_aresetn] [get_bd_pins led_mux_0/rst_n]
+set rst_pin [get_bd_pins -quiet -of_objects [get_bd_cells -quiet rst_ps7_*] -filter {NAME == peripheral_aresetn}]
+if {[llength $rst_pin] == 0} {
+    set rst_pin [get_bd_pins -quiet -of_objects [get_bd_cells -quiet -filter {VLNV =~ "*proc_sys_reset*"}] -filter {NAME == peripheral_aresetn}]
+}
+if {[llength $rst_pin] == 0} {
+    error "Could not locate peripheral_aresetn pin on proc_sys_reset cell (cells: [get_bd_cells])"
+}
+puts "=== Using reset pin: $rst_pin (actual FCLK_CLK0 = [get_property CONFIG.PCW_ACT_FPGA0_PERIPHERAL_FREQMHZ $ps7] MHz) ==="
+connect_bd_net [lindex $rst_pin 0] [get_bd_pins led_mux_0/rst_n]
 connect_bd_net [get_bd_pins hysteroc_0/led] [get_bd_pins led_mux_0/led_0]
 connect_bd_net [get_bd_pins hysteroc_1/led] [get_bd_pins led_mux_0/led_1]
 
